@@ -1,0 +1,29 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH aoex-acpc-certification-show 1  "aoex-acpc-certification-show " 
+.SH NAME
+aoex\-acpc\-certification\-show \- One certification in full: the courses, what is held first, the exam, the validity and how it is renewed
+.SH SYNOPSIS
+\fBaoex\-acpc\-certification\-show\fR [\fB\-\-output\fR] [\fB\-h\fR|\fB\-\-help\fR] <\fICERTIFICATION\fR> 
+.SH DESCRIPTION
+One certification in full: the courses, what is held first, the exam, the validity and how it is renewed
+.SH OPTIONS
+.TP
+\fB\-\-output\fR \fI<OUTPUT>\fR [default: text]
+text for a person, json for a program
+.br
+
+.br
+\fIPossible values:\fR
+.RS 14
+.IP \(bu 2
+text
+.IP \(bu 2
+json
+.RE
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help
+.TP
+<\fICERTIFICATION\fR>
+The certification\*(Aqs id (AOCP\-OPR, AOCP\-ADM, AOCP\-ADV)

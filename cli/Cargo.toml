@@ -1,0 +1,20 @@
+[package]
+name = "aoex-acpc"
+version = "1.0.0"
+edition = "2021"
+description = "aoex acpc — AO Academy partner certification on the command line: the certifications, their exams and practical tasks, the partner tiers and the partner support course"
+license = "Proprietary"
+publish = false
+
+[[bin]]
+name = "aoex-acpc"
+path = "src/main.rs"
+
+[dependencies]
+# THE FLEET POLICY: policy set | get, --policy P | none, the default policy
+command-spec = { git = "https://github.com/bs2910/ao-clap.git", tag = "v1.0.73", features = ["clap-bridge"] }
+# THE SUITE'S RENDERINGS of the shared verbs (curriculum, lab, video, check …)
+acds-lib = { git = "https://github.com/bs2910/ao-acad.git", branch = "main", features = ["clap"] }
+acpc-lib = { path = "../lib" }
+clap = { version = "4", features = ["derive", "env", "string"] }
+clap_mangen = "0.2"

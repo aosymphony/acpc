@@ -1,0 +1,29 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH aoex-acpc-curriculum-show 1  "aoex-acpc-curriculum-show " 
+.SH NAME
+aoex\-acpc\-curriculum\-show \- One course (its outline), module or lesson in full: objectives, families, prerequisites, sources, the lab or the quiz
+.SH SYNOPSIS
+\fBaoex\-acpc\-curriculum\-show\fR [\fB\-\-output\fR] [\fB\-h\fR|\fB\-\-help\fR] <\fIID\fR> 
+.SH DESCRIPTION
+One course (its outline), module or lesson in full: objectives, families, prerequisites, sources, the lab or the quiz
+.SH OPTIONS
+.TP
+\fB\-\-output\fR \fI<OUTPUT>\fR [default: text]
+text for a person, json for a program
+.br
+
+.br
+\fIPossible values:\fR
+.RS 14
+.IP \(bu 2
+text
+.IP \(bu 2
+json
+.RE
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help
+.TP
+<\fIID\fR>
+A course code, a module id or a lesson id

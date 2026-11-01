@@ -1,0 +1,29 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH aoex-acpc-lab-show 1  "aoex-acpc-lab-show " 
+.SH NAME
+aoex\-acpc\-lab\-show \- A lab: its setup, tasks and the check that grades it
+.SH SYNOPSIS
+\fBaoex\-acpc\-lab\-show\fR [\fB\-\-output\fR] [\fB\-h\fR|\fB\-\-help\fR] <\fIID\fR> 
+.SH DESCRIPTION
+A lab: its setup, tasks and the check that grades it
+.SH OPTIONS
+.TP
+\fB\-\-output\fR \fI<OUTPUT>\fR [default: text]
+text for a person, json for a program
+.br
+
+.br
+\fIPossible values:\fR
+.RS 14
+.IP \(bu 2
+text
+.IP \(bu 2
+json
+.RE
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help
+.TP
+<\fIID\fR>
+The lab lesson\*(Aqs id

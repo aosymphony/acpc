@@ -1,0 +1,83 @@
+# THE PARTNER CERTIFICATIONS AND TIERS (acpc) — what a partner's people
+# certify in, and what a partner organisation is by the certified people it
+# has. A certification names the courses that prepare it (any member's —
+# actr's AO… and acpc's own AOP121), what a candidate holds first, its exam
+# (certification/exams/<exam>.yaml: a written part drawn from pools and a
+# practical part graded by aoex commands), how long a certificate holds and
+# how it is renewed. `aoex acpc check` proves every course, exam and
+# requirement exists.
+#
+# The month counts and the people counts are the academy's proposal; the
+# commercial terms of a partnership (margins, fees) are not here.
+tiers:
+- id: registered
+  title: Registered partner
+  order: 1
+  description: >-
+    A partner that resells AO. No certified people yet; its customers are
+    supported by AO directly.
+- id: certified
+  title: Certified partner
+  order: 2
+  description: >-
+    A partner whose people install and run AO at its customers' sites and
+    take the customers' first-level support; it escalates to AO's second
+    level with the evidence the support course teaches to collect.
+  requires:
+  - {certification: AOCP-OPR, people: 2}
+  - {certification: AOCP-ADM, people: 1}
+  first-level-support: true
+- id: expert
+  title: Expert partner
+  order: 3
+  description: >-
+    A certified partner that also designs with AO — cards and workflows,
+    migration projects, conformance evidence — for its customers.
+  requires:
+  - {certification: AOCP-ADM, people: 2}
+  - {certification: AOCP-ADV, people: 1}
+  first-level-support: true
+certifications:
+- id: AOCP-OPR
+  title: AO Certified Partner — Operator
+  level: operator
+  description: >-
+    Runs AO day to day at a customer site from the GUI and the command line:
+    starts commands, reads runs and their messages, backs up and restores
+    and proves the restore, answers a held or failed run, and takes a
+    customer's first-level support case.
+  courses: [AO101, AO102, AO121, AO122, AO123, AO124, AOP121]
+  exam: AOCP-OPR-EXAM
+  validity-months: 24
+  recertification: >-
+    Pass the operator exam of the current release line again, or earn the
+    administrator certification, before the certificate expires.
+- id: AOCP-ADM
+  title: AO Certified Partner — Administrator
+  level: administrator
+  description: >-
+    Installs, configures and keeps a customer's AO estate: families and
+    their configuration, accounts, roles and segregation of duties, chains
+    and their stores, protection as a service, monitoring and discovery.
+  courses: [AO103, AO221, AO222, AO223, AO224, AO225, AO226]
+  requires: [AOCP-OPR]
+  exam: AOCP-ADM-EXAM
+  validity-months: 24
+  recertification: >-
+    Pass the administrator exam of the current release line again, or earn
+    the advanced certification, before the certificate expires; an expired
+    administrator certificate also lapses the tier that counts it.
+- id: AOCP-ADV
+  title: AO Certified Partner — Advanced
+  level: advanced
+  description: >-
+    Designs with AO for a customer: cards and workflows for the workflow
+    engine, the workload engine beyond one node, migration projects, and
+    conformance evidence for an auditor.
+  courses: [AO321, AO322, AO323, AO324]
+  requires: [AOCP-ADM]
+  exam: AOCP-ADV-EXAM
+  validity-months: 36
+  recertification: >-
+    Pass the advanced exam of the current release line again before the
+    certificate expires.

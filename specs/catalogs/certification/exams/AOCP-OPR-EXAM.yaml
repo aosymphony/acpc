@@ -1,0 +1,127 @@
+# THE OPERATOR EXAM (AOCP-OPR). The written part: a paper drawn by a seed
+# (`aoex acpc exam draw AOCP-OPR-EXAM --seed N`) from the two pools, graded
+# against the passing score (`aoex acpc exam grade --answers <sheet>`). The
+# practical part: every task passes its check (`aoex acpc exam lab
+# AOCP-OPR-EXAM <task>`). The pools are the exam's own — not the courses'
+# practice quizzes — and every answer cites where it is written.
+id: AOCP-OPR-EXAM
+certification: AOCP-OPR
+title: Operator exam
+minutes: 30
+passing-score: 75
+draws:
+- {pool: opr-concepts, questions: 4}
+- {pool: opr-operations, questions: 4}
+pools:
+- id: opr-concepts
+  title: How AO works
+  questions:
+  - id: opr-c1
+    q: A customer asks how to make `aoex prot backup` back up their home directories nightly. What do they give the activity?
+    choices: [a new command written for them, its parameters — on the call or as a stored parameter policy, a plug-in for prot, a change to prot's card]
+    answer: 1
+    explain: Every family offers activities; an activity is made concrete by its parameters, given on the call or kept as a policy.
+    source: ao-ao/docs/md/why-we-win.md#1.1
+  - id: opr-c2
+    q: How are the packages of a chain numbered?
+    choices: [by their timestamp, "1, 2, 3 …", by a random id, by the source's name]
+    answer: 1
+    explain: Package ids are numbers, counted from 1 in the chain.
+    source: ao-pkmg/docs/md/data-model.md
+  - id: opr-c3
+    q: Which command answers whether a directory is a chain, and in which state, without writing anything?
+    choices: [aoex pkmg chain init, aoex pkmg chain verify, aoex prot backup --dry-run, aoex pkcm finalize]
+    answer: 1
+    explain: chain verify reads the directory and reports its state; it writes nothing.
+    source: ao-pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--chain-verify--init
+  - id: opr-c4
+    q: Which steps of a run appear as child runs in the history?
+    choices: [every step, only the failed steps, the sub-workflows (composable commands); an atomic command is a step of the run itself, none — a run has no children]
+    answer: 2
+    explain: Only a sub-workflow becomes a child run with its own record.
+    source: ao-wfen/docs/md/processing.md#3.1
+  - id: opr-c5
+    q: What makes an archive an archive rather than a backup?
+    choices: [a different file format, a retention policy, a second copy, encryption]
+    answer: 1
+    explain: An archive is a backup kept under a retention policy.
+    source: ao-prot/README.md
+  - id: opr-c6
+    q: A synthetic full package is …
+    choices: [a full package made from a package's view without reading the source again, a copy of the first full package, a compressed delta, a package written by hand]
+    answer: 0
+    explain: The synthesize step builds a full package from what the chain already holds.
+    source: ao-pkmg/docs/md/commands.md#the-command-surface-index
+- id: opr-operations
+  title: Running and supporting an estate
+  questions:
+  - id: opr-o1
+    q: A customer's run failed at step 7 of 12 and the cause is fixed. Which verb continues it at step 7 without redoing steps 1 to 6?
+    choices: [aoex wfen history get, aoex wfen resume, aoex wfen queue submit, a new run of the same command]
+    answer: 1
+    explain: resume continues a failed run at its failed step.
+    source: ao-wfen/docs/md/commands.md#10.7
+  - id: opr-o2
+    q: A command is called with `--policy nightly`, whose mode is full, and also with `--mode delta`. Which mode runs?
+    choices: [full — the policy wins, delta — a flag on the call wins, the command refuses the call, whichever was stored last]
+    answer: 1
+    explain: The call's flag overrides the policy's value, and a warning says so.
+    source: ao-stnd/specs/msgs/messages.yaml
+  - id: opr-o3
+    q: Which command proves that a restore equals the source tree byte for byte?
+    choices: [aoex pkmg chain verify, aoex pkmg verify --reference <source>, aoex prot restore --check, aoex util testdata report]
+    answer: 1
+    explain: pkmg verify with a reference compares the restore with the source tree.
+    source: ao-prot/docs/md/demo-prot-ba-re-vf.md#what-the-demo-shows
+  - id: opr-o4
+    q: An operator submits a command from the GUI's command form. What happens to it?
+    choices: [the GUI runs it in the browser, "it is queued for the workflow engine, which runs it", it is mailed to an administrator, it runs on the operator's laptop]
+    answer: 1
+    explain: The GUI hands the command to the workflow engine's queue; the engine runs it and records the run.
+    source: ao-fgui/README.md
+  - id: opr-o5
+    q: A customer reads out a numbered message on the phone. Where is its meaning written?
+    choices: [in the family's message catalogue, only in AO's support tickets, in the operating system's log, nowhere — the number is random]
+    answer: 0
+    explain: Every family's numbered messages are its message catalogue; the number names the family, the message and its severity.
+    source: ao-msgh/README.md
+  - id: opr-o6
+    q: A legal hold stands on a chain. What does `housekeeping execute` do with a plan that names a held package?
+    choices: [deletes it anyway, refuses (E409), deletes it after a warning, moves it to another chain]
+    answer: 1
+    explain: A held package is never deleted; the plan is refused.
+    source: ao-prot/docs/md/commands.md#archive
+practical:
+- id: opr-backup-verify
+  title: Back up a test tree into a new chain and prove it is a chain
+  minutes: 20
+  families: [util, prot, pkmg]
+  sources:
+  - ao-prot/docs/md/commands.md#backup
+  - ao-pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--chain-verify--init
+  lab:
+    setup:
+    - mkdir -p ${LAB}
+    - aoex util testdata --target ${LAB}/src --tree-size 200M --tree-files 5000 --tree-seed 1 --need-free-gb 1
+    tasks:
+    - aoex prot backup --source ${LAB}/src --target ${LAB}/chain --mode full
+    - aoex pkmg chain verify --source ${LAB}/chain
+    check:
+      command: aoex pkmg chain verify --source ${LAB}/chain
+      proves: the candidate's backup wrote a chain (exit 0 is the state `chain`)
+- id: opr-restore-prove
+  title: Restore the chain and prove the restore byte for byte
+  minutes: 20
+  families: [prot, pkmg]
+  sources:
+  - ao-prot/docs/md/commands.md#restore
+  - ao-prot/docs/md/demo-prot-ba-re-vf.md#what-the-demo-shows
+  lab:
+    setup:
+    - the chain and the tree of opr-backup-verify in ${LAB}/chain and ${LAB}/src
+    tasks:
+    - aoex prot restore --source ${LAB}/chain --target ${LAB}/restore
+    - aoex pkmg verify --source ${LAB}/chain --target ${LAB}/restore --reference ${LAB}/src
+    check:
+      command: aoex pkmg verify --source ${LAB}/chain --target ${LAB}/restore --reference ${LAB}/src
+      proves: the candidate's restore is the chain's head and equals the source tree in every path, type, size, mode, mtime, link and byte

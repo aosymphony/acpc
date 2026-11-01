@@ -1,0 +1,110 @@
+# THE ADVANCED EXAM (AOCP-ADV). Written: a paper drawn by a seed from the
+# two pools, graded against the passing score. Practical: every task passes
+# its check. The candidate holds AOCP-ADM first.
+id: AOCP-ADV-EXAM
+certification: AOCP-ADV
+title: Advanced exam
+minutes: 40
+passing-score: 80
+draws:
+- {pool: adv-design, questions: 4}
+- {pool: adv-projects, questions: 4}
+pools:
+- id: adv-design
+  title: Designing work for the engines
+  questions:
+  - id: adv-d1
+    q: Which mode of the workflow engine runs Petri nets, event sources and rulebooks?
+    choices: [tiny, enterprise, both, neither]
+    answer: 1
+    explain: The enterprise mode runs Petri nets, event sources and rulebooks; tiny runs cards.
+    source: ao-ao/docs/md/editions.md#1
+  - id: adv-d2
+    q: How does the workflow engine run a step on an SAP system?
+    choices: [over SSH, "a step with `runner: sap` runs `aoex sapi step` through ao-sapi", by a database link, it cannot]
+    answer: 1
+    explain: The SAP runner hands the step to ao-sapi.
+    source: ao-sapi/README.md
+  - id: adv-d3
+    q: A compound command is …
+    choices: [a card whose steps call atomic or compound commands, a binary with two verbs, a shell script, a scheduled job]
+    answer: 0
+    explain: A compound card composes other commands step by step.
+    source: ao-ao/docs/md/single-source-verb-workflows.md#5a
+  - id: adv-d4
+    q: Where are a family's atomic cards kept?
+    choices: [specs/run/wf/atomic, docs/md, /etc/ao, the GUI's settings]
+    answer: 0
+    explain: The one-step cards of the atomic commands are generated into specs/run/wf/atomic.
+    source: ao-prot/docs/md/commands.md#1
+  - id: adv-d5
+    q: How many work units does the tiny mode of the workload engine run at once on its one node?
+    choices: [one, at most 64, unlimited, at most 8]
+    answer: 1
+    explain: The tiny mode caps the units it runs at once on its node.
+    source: ao-wlen/README.md
+- id: adv-projects
+  title: Migration and conformance
+  questions:
+  - id: adv-p1
+    q: Which family renders an intermediate representation back into a vendor-native workflow body?
+    choices: [extr, trfm (lower), emit, disc]
+    answer: 1
+    explain: trfm lifts a vendor body into the IR and lowers the IR into a vendor body.
+    source: ao-trfm/README.md
+  - id: adv-p2
+    q: Which phases does `aoex migr run` take?
+    choices: ["initial, delta, cutover", plan only, "copy, then delete", one pass]
+    answer: 0
+    explain: A migration runs an initial copy, deltas, and the cutover.
+    source: ao-migr/README.md
+  - id: adv-p3
+    q: A feature claims eu-dora:art-12 and names no tests. How does the conformance matrix report it?
+    choices: [as proven, as a claim, as missing, it refuses the feature]
+    answer: 1
+    explain: Without tests behind it, a requirement is reported as a claim.
+    source: ao-stnd/README.md
+  - id: adv-p4
+    q: Does ao-stnd assess a customer's estate against a standard?
+    choices: ["yes", "no — it is a catalogue; assessing an estate is a compliance tool's job", only for DORA, only with a licence]
+    answer: 1
+    explain: stnd is the catalogue of standards and requirements the families reference.
+    source: ao-stnd/README.md
+  - id: adv-p5
+    q: Does AO's discovery need an agent on the hosts it discovers?
+    choices: ["yes", "no — it is agentless", only on Windows, only for databases]
+    answer: 1
+    explain: Discovery reads the source systems without an agent.
+    source: ao-disc/docs/md/gap-analysis.md#D1
+practical:
+- id: adv-card
+  title: Write a compound card and validate it
+  minutes: 25
+  families: [wfen]
+  sources:
+  - ao-wfen/docs/md/commands.md#10.3
+  - ao-ao/docs/md/single-source-verb-workflows.md#1
+  lab:
+    setup:
+    - mkdir -p ${LAB}
+    tasks:
+    - Write ${LAB}/card.yaml — a card with a variable SOURCE and three steps, the third depending on the other two
+    - aoex wfen validate --file ${LAB}/card.yaml
+    check:
+      command: aoex wfen validate --file ${LAB}/card.yaml
+      proves: the candidate's card is structurally valid for the card engine
+- id: adv-conformance
+  title: The conformance evidence of a family, as a program reads it
+  minutes: 15
+  families: [stnd]
+  sources:
+  - ao-stnd/docs/md/conformance.md
+  - ao-ao/docs/md/conformance-matrix.md
+  lab:
+    setup:
+    - an installed stnd family and the families it reads
+    tasks:
+    - aoex stnd conformance --family prot --output json
+    check:
+      command: aoex stnd conformance --family prot --output json
+      proves: the candidate produces the conformance evidence an auditor asks for

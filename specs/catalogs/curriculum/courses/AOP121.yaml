@@ -1,0 +1,146 @@
+code: AOP121
+title: First-level support — taking a customer's case as a certified partner
+level: operator
+track: support
+audience: [partner, staff]
+prerequisites: [AO122, AO123]
+summary: >-
+  A certified partner takes its customers' first-level support. This course
+  is how: collect the facts of a case (the command, its numbered messages,
+  the run and its record), read the evidence the estate already keeps (the
+  run history and its report, the daemons' health, the AI window's
+  explanation of a message), fix what the evidence shows and continue the
+  failed run where it stopped — or escalate with the evidence attached. It
+  ends with the operator certification's support part (AOCP-OPR).
+modules:
+- id: aop121-m1
+  title: Taking the case
+  lessons:
+  - id: aop121-the-facts
+    title: The facts of a case — command, message, run
+    kind: reading
+    minutes: 10
+    families: [msgh, wfen]
+    objectives:
+    - Ask for the three facts every case starts with — the command as it was called, the numbered messages it printed, the run it made
+    - Read a numbered message — family, number, severity — and find it in the family's message catalogue
+    sources:
+    - ao-msgh/README.md
+    - ao-wfen/docs/md/commands.md#8
+    - ao-stnd/specs/msgs/messages.yaml
+  - id: aop121-json-for-a-case
+    title: Asking a command for JSON — the evidence a program can read
+    kind: reading
+    minutes: 6
+    families: [msgh]
+    prerequisites: [aop121-the-facts]
+    objectives:
+    - Ask a command for JSON (`--output json`) so its result can be attached to a case as it is
+    sources:
+    - ao-msgh/README.md
+    - ao-pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--chain-verify--init
+- id: aop121-m2
+  title: Reading the evidence
+  lessons:
+  - id: aop121-find-the-run
+    title: Find the customer's run and read its record
+    kind: lab
+    minutes: 15
+    families: [wfen]
+    prerequisites: [aop121-the-facts]
+    objectives:
+    - List the recent runs of the estate and find the one the customer means
+    - Show the run with its steps and its per-step messages; write its report
+    sources:
+    - ao-wfen/docs/md/commands.md#4
+    - ao-wfen/docs/md/commands.md#10.6
+    lab:
+      setup:
+      - the customer's estate (or a lab estate where a command has run)
+      tasks:
+      - aoex wfen history list --limit 20
+      - aoex wfen history get <run-id>
+      - aoex wfen history logs <run-id>
+      - aoex wfen history report <run-id> --out ${LAB}/report.md
+      check:
+        command: aoex wfen history list --limit 20
+        proves: the partner reads the estate's run history — the record every case starts from
+  - id: aop121-estate-health
+    title: Is the estate healthy? The daemons and their status
+    kind: lab
+    minutes: 10
+    families: [moni]
+    objectives:
+    - Show the status of every AO daemon of the estate before looking further
+    - Tell a daemon that is down from a command that failed
+    sources:
+    - ao-moni/docs/md/commands.md
+    - ao-moni/README.md
+    lab:
+      setup:
+      - an installed estate with moni
+      tasks:
+      - aoex moni daemon status --all
+      check:
+        command: aoex moni daemon status --all
+        proves: the partner reads the health of the estate's daemons
+  - id: aop121-ai-window
+    title: The AI window — a message explained, with its sources
+    kind: reading
+    minutes: 8
+    families: [fgui]
+    objectives:
+    - Ask the AI window what a message means and which activity answers it
+    - Explain that the AI window proposes and never runs anything — the person runs the command
+    sources:
+    - ao-fgui/docs/md/processing.md#8
+- id: aop121-m3
+  title: Solving or escalating
+  lessons:
+  - id: aop121-resume
+    title: Fix the cause, then continue the run where it stopped
+    kind: reading
+    minutes: 8
+    families: [wfen]
+    prerequisites: [aop121-find-the-run]
+    objectives:
+    - Continue a failed run at its failed step once the cause is fixed, without redoing the steps that passed
+    sources:
+    - ao-wfen/docs/md/commands.md#10.7
+  - id: aop121-escalate
+    title: Escalating with the evidence attached
+    kind: reading
+    minutes: 8
+    families: [wfen, msgh]
+    prerequisites: [aop121-find-the-run]
+    objectives:
+    - Hand a case on with the run's report, the numbered messages and the command as it was called, so the next level starts from the diagnosis
+    sources:
+    - ao-wfen/docs/md/commands.md#10.6
+    - ao-msgh/README.md
+  - id: aop121-quiz
+    title: First-level support — check yourself
+    kind: quiz
+    minutes: 8
+    families: [wfen, msgh, moni]
+    objectives:
+    - Answer the questions a first-level case asks
+    sources:
+    - ao-wfen/docs/md/commands.md#10.7
+    quiz:
+      questions:
+      - q: A customer's backup run failed at its fourth step; the full disk behind it is fixed now. What do you do?
+        choices: [run the backup again from the start, continue the run at its failed step (aoex wfen resume), delete the chain, wait for the next schedule]
+        answer: 1
+        explain: resume continues a failed run at the step that failed.
+        source: ao-wfen/docs/md/commands.md#10.7
+      - q: What do you ask a customer for first?
+        choices: [their password, "the command as it was called, its numbered messages and the run", a screenshot of the desktop, the estate's backups]
+        answer: 1
+        explain: The command, its messages and its run are the facts every case starts from.
+        source: ao-msgh/README.md
+      - q: Which command shows whether the estate's daemons are up?
+        choices: [aoex moni daemon status --all, aoex wfen history list, aoex prot backup, aoex user role list]
+        answer: 0
+        explain: moni reports every daemon's status.
+        source: ao-moni/docs/md/commands.md

@@ -1,0 +1,7 @@
+# Workspace for the acpc family — AO Academy, partner certification: a member product of
+# the academy suite acds. The partner certifications of the AO Academy (operator, administrator, advanced): the courses behind each, the exams — questions drawn from pools by a seed, a passing score, practical tasks graded by an aoex command — validity and recertification, the partner tiers and the partner first-level support course AOP121.
+# The data is the product (specs/catalogs, compiled into acpc-lib); the format,
+# its check and the renderings are the suite's (acds-lib).
+[workspace]
+resolver = "2"
+members = ["lib", "cli"]

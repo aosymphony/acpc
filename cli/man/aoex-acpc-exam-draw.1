@@ -1,0 +1,32 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH aoex-acpc-exam-draw 1  "aoex-acpc-exam-draw " 
+.SH NAME
+aoex\-acpc\-exam\-draw \- Draw a paper: the questions the seed picks from every pool, with their choices, never the answers. The same exam and seed give the same paper, so a paper is named by the two and never stored
+.SH SYNOPSIS
+\fBaoex\-acpc\-exam\-draw\fR <\fB\-\-seed\fR> [\fB\-\-output\fR] [\fB\-h\fR|\fB\-\-help\fR] <\fIEXAM\fR> 
+.SH DESCRIPTION
+Draw a paper: the questions the seed picks from every pool, with their choices, never the answers. The same exam and seed give the same paper, so a paper is named by the two and never stored
+.SH OPTIONS
+.TP
+\fB\-\-seed\fR \fI<SEED>\fR
+The paper\*(Aqs seed (the proctor chooses it)
+.TP
+\fB\-\-output\fR \fI<OUTPUT>\fR [default: text]
+text for a person, json for a program
+.br
+
+.br
+\fIPossible values:\fR
+.RS 14
+.IP \(bu 2
+text
+.IP \(bu 2
+json
+.RE
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help
+.TP
+<\fIEXAM\fR>
+The exam\*(Aqs id

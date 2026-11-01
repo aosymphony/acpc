@@ -1,0 +1,48 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH aoex-acpc 1  "aoex-acpc 1.0.0" 
+.SH NAME
+aoex\-acpc \- AO Platform — the acpc family CLI: AO Academy partner certification — the certifications, their exams and practical tasks, the partner tiers and the partner support course
+.SH SYNOPSIS
+\fBaoex acpc\fR [\fB\-\-catalogue\fR] [\fB\-h\fR|\fB\-\-help\fR] [\fB\-V\fR|\fB\-\-version\fR] <\fIsubcommands\fR>
+.SH DESCRIPTION
+The family executor: every `aoex acpc <verb> …` resolves to this binary.
+.PP
+The partner certification of AO Academy as data — the certifications by level (AOCP\-OPR operator, AOCP\-ADM administrator, AOCP\-ADV advanced) with the courses behind them, the partner tiers by certified people, and an exam per certification: a written part drawn from question pools by a seed and graded against a passing score, and a practical part whose tasks an aoex command grades; plus the partner first\-level support course AOP121. `aoex acpc check` proves every source and command exists in the fleet.
+.SH OPTIONS
+.TP
+\fB\-\-catalogue\fR \fI<CATALOGUE>\fR
+Read the catalogue from this directory (laid out like the repo\*(Aqs specs/catalogs, video scripts in ../video) instead of the one compiled in
+.RS
+May also be specified with the \fBAO_ACPC_CATALOGUE\fR environment variable. 
+.RE
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help (see a summary with \*(Aq\-h\*(Aq)
+.TP
+\fB\-V\fR, \fB\-\-version\fR
+Print version
+.SH SUBCOMMANDS
+.TP
+aoex\-acpc\-curriculum(1)
+The curriculum: courses, modules and lessons
+.TP
+aoex\-acpc\-check(1)
+THE GATE: check the catalogue (ids, levels, tracks, audiences, prerequisites — another member\*(Aqs through the fleet, certifications, tiers, exams) and every reference into the fleet (families, sources and their anchors, lab and exam commands)
+.TP
+aoex\-acpc\-lab(1)
+The labs: what to prepare and do, and the check that grades them
+.TP
+aoex\-acpc\-certification(1)
+The certifications and the partner tiers
+.TP
+aoex\-acpc\-exam(1)
+The exams: the outline, a paper drawn by its seed, the grading of an answer sheet, the grading of a practical task
+.TP
+aoex\-acpc\-policy(1)
+Set a parameter policy (one command\*(Aqs parameters with their values), or get the stored ones
+.TP
+aoex\-acpc\-help(1)
+Print this message or the help of the given subcommand(s)
+.SH VERSION
+v1.0.0

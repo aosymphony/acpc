@@ -1,0 +1,40 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH aoex-acpc-curriculum-list 1  "aoex-acpc-curriculum-list " 
+.SH NAME
+aoex\-acpc\-curriculum\-list \- The courses by level, one line each: code, track, lessons, minutes, title, audience; `\-\-lessons` lists the lessons instead
+.SH SYNOPSIS
+\fBaoex\-acpc\-curriculum\-list\fR [\fB\-\-level\fR] [\fB\-\-track\fR] [\fB\-\-audience\fR] [\fB\-\-lessons\fR] [\fB\-\-output\fR] [\fB\-h\fR|\fB\-\-help\fR] 
+.SH DESCRIPTION
+The courses by level, one line each: code, track, lessons, minutes, title, audience; `\-\-lessons` lists the lessons instead.
+.PP
+Filters combine: `\-\-level operator \-\-track protection`; `\-\-audience partner` keeps what is for partners (a lesson\*(Aqs own audience, else its course\*(Aqs).
+.SH OPTIONS
+.TP
+\fB\-\-level\fR \fI<LEVEL>\fR
+Only this level
+.TP
+\fB\-\-track\fR \fI<TRACK>\fR
+Only this track
+.TP
+\fB\-\-audience\fR \fI<AUDIENCE>\fR
+Only courses and lessons for this audience
+.TP
+\fB\-\-lessons\fR
+List the lessons, not the courses
+.TP
+\fB\-\-output\fR \fI<OUTPUT>\fR [default: text]
+text for a person, json for a program
+.br
+
+.br
+\fIPossible values:\fR
+.RS 14
+.IP \(bu 2
+text
+.IP \(bu 2
+json
+.RE
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help (see a summary with \*(Aq\-h\*(Aq)

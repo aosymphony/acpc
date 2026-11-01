@@ -1,0 +1,19 @@
+[package]
+name = "acpc-lib"
+version = "1.0.0"
+edition = "2021"
+description = "acpc — AO Academy, partner certification: the catalogue compiled in, read with the suite's vocabulary (acds-lib)"
+license = "Proprietary"
+publish = false
+# the catalogue (specs/catalogs) and the video scripts (specs/video) are
+# compiled in by build.rs (acds-embed), so `aoex acpc` answers without an
+# installed copy of the files
+build = "build.rs"
+
+[dependencies]
+# THE SUITE'S MACHINERY: the catalogue format, the check, the renderings
+# the suite has no cohort tag yet (new in the rename round): main until the next cut tags it
+acds-lib = { git = "https://github.com/bs2910/ao-acad.git", branch = "main" }
+
+[build-dependencies]
+acds-embed = { git = "https://github.com/bs2910/ao-acad.git", branch = "main" }

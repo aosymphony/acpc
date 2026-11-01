@@ -1,0 +1,23 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH aoex-acpc-lab 1  "aoex-acpc-lab " 
+.SH NAME
+aoex\-acpc\-lab \- The labs: what to prepare and do, and the check that grades them
+.SH SYNOPSIS
+\fBaoex\-acpc\-lab\fR [\fB\-h\fR|\fB\-\-help\fR] <\fIsubcommands\fR>
+.SH DESCRIPTION
+The labs: what to prepare and do, and the check that grades them
+.SH OPTIONS
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help
+.SH SUBCOMMANDS
+.TP
+aoex\-acpc\-lab\-show(1)
+A lab: its setup, tasks and the check that grades it
+.TP
+aoex\-acpc\-lab\-check(1)
+GRADE a lab: run its check command and compare the exit status (and the output, when the lab expects a text) — pass exits 0, fail 1
+.TP
+aoex\-acpc\-lab\-help(1)
+Print this message or the help of the given subcommand(s)
