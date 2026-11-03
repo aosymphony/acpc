@@ -21,4 +21,3 @@ tasks:
 - name: draw
   command: >-
     aoex acpc exam draw --output "${OUTPUT}" --seed "${SEED}" "${EXAM}"
-  timeout_secs: 28800

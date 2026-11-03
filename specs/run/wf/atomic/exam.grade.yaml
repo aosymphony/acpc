@@ -19,4 +19,3 @@ tasks:
 - name: grade
   command: >-
     aoex acpc exam grade --answers "${ANSWERS}" --output "${OUTPUT}"
-  timeout_secs: 28800

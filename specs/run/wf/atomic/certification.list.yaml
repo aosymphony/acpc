@@ -16,4 +16,3 @@ tasks:
 - name: list
   command: >-
     aoex acpc certification list --output "${OUTPUT}"
-  timeout_secs: 28800

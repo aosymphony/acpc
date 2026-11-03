@@ -24,4 +24,3 @@ tasks:
 - name: lab
   command: >-
     aoex acpc exam lab --aoex "${AOEX}" --dry-run "${DRY_RUN}" --lab-dir "${LAB_DIR}" --output "${OUTPUT}" "${EXAM}" "${TASK}"
-  timeout_secs: 28800

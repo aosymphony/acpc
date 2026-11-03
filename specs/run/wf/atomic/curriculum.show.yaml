@@ -19,4 +19,3 @@ tasks:
 - name: show
   command: >-
     aoex acpc curriculum show --output "${OUTPUT}" "${ID}"
-  timeout_secs: 28800

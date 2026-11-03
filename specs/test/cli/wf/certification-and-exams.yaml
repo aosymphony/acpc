@@ -32,7 +32,6 @@ tasks:
     assert any(t["first-level-support"] for t in v["tiers"]), v' "${WORK}"/certs.json
     && aoex acpc certification show AOCP-ADM > "${WORK}"/adm.txt
     && grep -q 'AOCP-OPR' "${WORK}"/adm.txt && grep -q 'AOCP-ADM-EXAM' "${WORK}"/adm.txt
-  timeout_secs: 600
 - name: an-outline-and-a-paper-without-answers
   command: >-
     aoex acpc exam show AOCP-OPR-EXAM --output json > "${WORK}"/outline.json
@@ -44,7 +43,6 @@ tasks:
     && cmp -s "${WORK}"/p1.json "${WORK}"/p2.json
     && python3 -c 'import json,sys; t=open(sys.argv[1]).read(); v=json.loads(t);
     assert len(v["questions"]) == 8 and "answer" not in t, v' "${WORK}"/p1.json
-  timeout_secs: 600
 - name: a-sheet-passes-and-fails
   command: >-
     mkdir -p "${WORK}"/cat/certification/exams
@@ -56,7 +54,6 @@ tasks:
     && python3 -c 'import json,sys; v=json.load(open(sys.argv[1])); assert v["passed"] and v["score"] == 100, v' "${WORK}"/g1.json
     && ! aoex acpc --catalogue "${WORK}"/cat exam grade --answers "${WORK}"/wrong.yaml > "${WORK}"/g2.txt
     && grep -q '^FAIL' "${WORK}"/g2.txt && grep -q 'wrong    q1, q2' "${WORK}"/g2.txt
-  timeout_secs: 600
 - name: a-practical-task-grades-like-a-lab
   command: >-
     mkdir -p "${WORK}"/ok "${WORK}"/bad "${WORK}"/lab
@@ -67,7 +64,6 @@ tasks:
     && grep -q "chain verify --source ${WORK}/lab/chain" "${WORK}"/lab/args
     && ! aoex acpc exam lab AOCP-OPR-EXAM opr-backup-verify --aoex "${WORK}"/bad/aoex --lab-dir "${WORK}"/lab > "${WORK}"/t2.txt
     && grep -q '^FAIL' "${WORK}"/t2.txt
-  timeout_secs: 600
 edges:
 - from: certifications-and-tiers
   to: an-outline-and-a-paper-without-answers

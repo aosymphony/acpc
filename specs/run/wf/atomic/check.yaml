@@ -17,4 +17,3 @@ tasks:
 - name: check
   command: >-
     aoex acpc check --fleet-root "${FLEET_ROOT}" --output "${OUTPUT}"
-  timeout_secs: 28800
