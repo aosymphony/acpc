@@ -6,7 +6,7 @@ name: check
 kind: atomic
 group: execute
 description: |-
-  THE GATE: check the catalogue (ids, levels, tracks, audiences, prerequisites — another member's through the fleet, certifications, tiers, exams) and every reference into the fleet (families, sources and their anchors, lab and exam commands)
+  Check the catalogue and every reference it makes into the fleet
 runner: shell
 variables:
   WORKFLOW: 'wfen'  # wfen | queue — the workflow engine that runs this card

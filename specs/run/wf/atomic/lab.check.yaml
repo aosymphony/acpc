@@ -6,7 +6,7 @@ name: lab check
 kind: atomic
 group: execute
 description: |-
-  GRADE a lab: run its check command and compare the exit status (and the output, when the lab expects a text) — pass exits 0, fail 1
+  Grade a lab by running its check command
 runner: shell
 parameters:
   ID: {required: true}

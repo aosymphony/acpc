@@ -2,11 +2,13 @@
 .el .ds Aq '
 .TH aoex-acpc-exam-grade 1  "aoex-acpc-exam-grade " 
 .SH NAME
-aoex\-acpc\-exam\-grade \- GRADE an answer sheet — `{exam, seed, answers: {<question id>: <letter or index>}}` (YAML or JSON) — against the paper it names: the score, the questions answered wrong or not at all; pass (the score reaches the passing score) exits 0, fail 1
+aoex\-acpc\-exam\-grade \- Grade an answer sheet against the exam paper it names
 .SH SYNOPSIS
 \fBaoex\-acpc\-exam\-grade\fR <\fB\-\-answers\fR> [\fB\-\-output\fR] [\fB\-h\fR|\fB\-\-help\fR] 
 .SH DESCRIPTION
-GRADE an answer sheet — `{exam, seed, answers: {<question id>: <letter or index>}}` (YAML or JSON) — against the paper it names: the score, the questions answered wrong or not at all; pass (the score reaches the passing score) exits 0, fail 1
+Grade an answer sheet against the exam paper it names.
+.PP
+GRADE an answer sheet — `{exam, seed, answers: {<question id>: <letter or index>}}` (YAML or JSON) — against the paper it names: the score, the questions answered wrong or not at all; pass (the score reaches the passing score) exits 0, fail 1.
 .SH OPTIONS
 .TP
 \fB\-\-answers\fR \fI<ANSWERS>\fR

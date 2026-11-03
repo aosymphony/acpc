@@ -6,7 +6,7 @@ name: exam show
 kind: atomic
 group: execute
 description: |-
-  An exam's outline: the time, the passing score, how many questions each pool gives, the practical tasks and their checks — never a question or an answer
+  Show an exam's outline: time, passing score, question pools and practical tasks
 runner: shell
 parameters:
   EXAM: {required: true}

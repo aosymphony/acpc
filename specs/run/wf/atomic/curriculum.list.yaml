@@ -6,7 +6,7 @@ name: curriculum list
 kind: atomic
 group: execute
 description: |-
-  The courses by level, one line each: code, track, lessons, minutes, title, audience; `--lessons` lists the lessons instead
+  List the courses by level, or their lessons
 runner: shell
 variables:
   WORKFLOW: 'wfen'  # wfen | queue — the workflow engine that runs this card

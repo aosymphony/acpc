@@ -39,10 +39,13 @@ commands:
     compiled: true
     commands:
       list:
-        about: |-
+        about: List the certifications and the partner tiers
+        about_long: |-
+          List the certifications and the partner tiers.
+
           The certifications (level, exam, courses, validity) and the
           partner tiers (the certified people each needs, first-level
-          support)
+          support).
         parameters:
           output:
             help: |-
@@ -74,12 +77,10 @@ commands:
           type: string
           required: true
   check:
-    about: |-
-      THE GATE: check the catalogue (ids, levels, tracks, audiences,
-      prerequisites — another member's through the fleet,
-      certifications, tiers, exams) and every reference into the fleet
-      (families, sources and their anchors, lab and exam commands)
+    about: Check the catalogue and every reference it makes into the fleet
     about_long: |-
+      Check the catalogue and every reference it makes into the fleet.
+
       THE GATE: check the catalogue (ids, levels, tracks, audiences,
       prerequisites — another member's through the fleet,
       certifications, tiers, exams) and every reference into the fleet
@@ -110,10 +111,10 @@ commands:
     compiled: true
     commands:
       list:
-        about: |-
-          The courses by level, one line each: code, track, lessons,
-          minutes, title, audience; `--lessons` lists the lessons instead
+        about: List the courses by level, or their lessons
         about_long: |-
+          List the courses by level, or their lessons.
+
           The courses by level, one line each: code, track, lessons,
           minutes, title, audience; `--lessons` lists the lessons instead.
 
@@ -206,11 +207,14 @@ commands:
           type: string
           required: true
       grade:
-        about: |-
+        about: Grade an answer sheet against the exam paper it names
+        about_long: |-
+          Grade an answer sheet against the exam paper it names.
+
           GRADE an answer sheet — `{exam, seed, answers: {<question id>:
           <letter or index>}}` (YAML or JSON) — against the paper it
           names: the score, the questions answered wrong or not at all;
-          pass (the score reaches the passing score) exits 0, fail 1
+          pass (the score reaches the passing score) exits 0, fail 1.
         parameters:
           answers:
             help: |-
@@ -229,9 +233,15 @@ commands:
             - json
       lab:
         about: |-
+          Grade a practical exam task like a lab, by running its check
+          command
+        about_long: |-
+          Grade a practical exam task like a lab, by running its check
+          command.
+
           GRADE a practical task of an exam like a lab: its check command
           with LAB set to the task's directory (`--lab-dir`, default
-          $AO_DATA/acpc/exams/<exam>/<task>) — pass exits 0, fail 1
+          $AO_DATA/acpc/exams/<exam>/<task>) — pass exits 0, fail 1.
         parameters:
           aoex:
             help: |-
@@ -275,9 +285,15 @@ commands:
           required: true
       show:
         about: |-
+          Show an exam's outline: time, passing score, question pools and
+          practical tasks
+        about_long: |-
+          Show an exam's outline: time, passing score, question pools and
+          practical tasks.
+
           An exam's outline: the time, the passing score, how many
           questions each pool gives, the practical tasks and their checks
-          — never a question or an answer
+          — never a question or an answer.
         parameters:
           output:
             help: |-
@@ -299,11 +315,10 @@ commands:
     compiled: true
     commands:
       check:
-        about: |-
-          GRADE a lab: run its check command and compare the exit status
-          (and the output, when the lab expects a text) — pass exits 0,
-          fail 1
+        about: Grade a lab by running its check command
         about_long: |-
+          Grade a lab by running its check command.
+
           GRADE a lab: run its check command and compare the exit status
           (and the output, when the lab expects a text) — pass exits 0,
           fail 1.
@@ -373,10 +388,13 @@ commands:
     compiled: true
     commands:
       get:
-        about: |-
+        about: Show the stored policies, or one of them by name
+        about_long: |-
+          Show the stored policies, or one of them by name.
+
           Show the stored policies — every one (name, command, version,
           the parameters it sets), or one with --name (`name`, or
-          `name@version` for a kept version). None stored is an error
+          `name@version` for a kept version). None stored is an error.
         parameters:
           command:
             help: |-
@@ -402,11 +420,14 @@ commands:
             type: string
             value: NAME
       set:
-        about: |-
+        about: Set a parameter policy as its next version
+        about_long: |-
+          Set a parameter policy as its next version.
+
           Set a parameter policy — its next version: the command
           (--command) and every parameter of it given a value; a parameter
           left out or given empty is not stored. `--help` lists every
-          parameter a policy of each command may hold
+          parameter a policy of each command may hold.
         parameters:
           command:
             help: |-
@@ -450,11 +471,7 @@ commands:
           certification:
             about: The certifications and the partner tiers
           check:
-            about: |-
-              THE GATE: check the catalogue (ids, levels, tracks, audiences,
-              prerequisites — another member's through the fleet,
-              certifications, tiers, exams) and every reference into the fleet
-              (families, sources and their anchors, lab and exam commands)
+            about: Check the catalogue and every reference it makes into the fleet
             parameters:
             - fleet-root
             - output

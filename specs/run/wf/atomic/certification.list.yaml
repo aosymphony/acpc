@@ -6,7 +6,7 @@ name: certification list
 kind: atomic
 group: execute
 description: |-
-  The certifications (level, exam, courses, validity) and the partner tiers (the certified people each needs, first-level support)
+  List the certifications and the partner tiers
 runner: shell
 variables:
   WORKFLOW: 'wfen'  # wfen | queue — the workflow engine that runs this card
