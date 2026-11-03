@@ -42,6 +42,8 @@ enum Top {
         #[command(subcommand)]
         command: CurriculumCmd,
     },
+    /// Check the catalogue and every reference it makes into the fleet.
+    ///
     /// THE GATE: check the catalogue (ids, levels, tracks, audiences,
     /// prerequisites — another member's through the fleet, certifications, tiers, exams) and every
     /// reference into the fleet (families, sources and their anchors, lab and exam
@@ -91,6 +93,8 @@ enum Top {
 
 #[derive(Subcommand)]
 enum CurriculumCmd {
+    /// List the courses by level, or their lessons.
+    ///
     /// The courses by level, one line each: code, track, lessons, minutes,
     /// title, audience; `--lessons` lists the lessons instead.
     ///
@@ -137,6 +141,8 @@ enum LabCmd {
         #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
         output: Output,
     },
+    /// Grade a lab by running its check command.
+    ///
     /// GRADE a lab: run its check command and compare the exit status (and
     /// the output, when the lab expects a text) — pass exits 0, fail 1.
     ///
@@ -166,6 +172,8 @@ enum LabCmd {
 
 #[derive(Subcommand)]
 enum CertificationCmd {
+    /// List the certifications and the partner tiers.
+    ///
     /// The certifications (level, exam, courses, validity) and the partner
     /// tiers (the certified people each needs, first-level support).
     List {
@@ -187,6 +195,9 @@ enum CertificationCmd {
 
 #[derive(Subcommand)]
 enum ExamCmd {
+    /// Show an exam's outline: time, passing score, question pools and
+    /// practical tasks.
+    ///
     /// An exam's outline: the time, the passing score, how many questions
     /// each pool gives, the practical tasks and their checks — never a
     /// question or an answer.
@@ -212,6 +223,8 @@ enum ExamCmd {
         #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
         output: Output,
     },
+    /// Grade an answer sheet against the exam paper it names.
+    ///
     /// GRADE an answer sheet — `{exam, seed, answers: {<question id>:
     /// <letter or index>}}` (YAML or JSON) — against the paper it names:
     /// the score, the questions answered wrong or not at all; pass (the
@@ -224,6 +237,8 @@ enum ExamCmd {
         #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
         output: Output,
     },
+    /// Grade a practical exam task like a lab, by running its check command.
+    ///
     /// GRADE a practical task of an exam like a lab: its check command with
     /// LAB set to the task's directory (`--lab-dir`, default
     /// $AO_DATA/acpc/exams/<exam>/<task>) — pass exits 0, fail 1.

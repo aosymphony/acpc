@@ -14,16 +14,16 @@ Print help
 .SH SUBCOMMANDS
 .TP
 aoex\-acpc\-exam\-show(1)
-An exam\*(Aqs outline: the time, the passing score, how many questions each pool gives, the practical tasks and their checks — never a question or an answer
+Show an exam\*(Aqs outline: time, passing score, question pools and practical tasks
 .TP
 aoex\-acpc\-exam\-draw(1)
 Draw a paper: the questions the seed picks from every pool, with their choices, never the answers. The same exam and seed give the same paper, so a paper is named by the two and never stored
 .TP
 aoex\-acpc\-exam\-grade(1)
-GRADE an answer sheet — `{exam, seed, answers: {<question id>: <letter or index>}}` (YAML or JSON) — against the paper it names: the score, the questions answered wrong or not at all; pass (the score reaches the passing score) exits 0, fail 1
+Grade an answer sheet against the exam paper it names
 .TP
 aoex\-acpc\-exam\-lab(1)
-GRADE a practical task of an exam like a lab: its check command with LAB set to the task\*(Aqs directory (`\-\-lab\-dir`, default $AO_DATA/acpc/exams/<exam>/<task>) — pass exits 0, fail 1
+Grade a practical exam task like a lab, by running its check command
 .TP
 aoex\-acpc\-exam\-help(1)
 Print this message or the help of the given subcommand(s)

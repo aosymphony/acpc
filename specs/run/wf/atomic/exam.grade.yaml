@@ -6,7 +6,7 @@ name: exam grade
 kind: atomic
 group: execute
 description: |-
-  GRADE an answer sheet — `{exam, seed, answers: {<question id>: <letter or index>}}` (YAML or JSON) — against the paper it names: the score, the questions answered wrong or not at all; pass (the score reaches the passing score) exits 0, fail 1
+  Grade an answer sheet against the exam paper it names
 runner: shell
 parameters:
   ANSWERS: {required: true}
