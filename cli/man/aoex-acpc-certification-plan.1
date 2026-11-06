@@ -1,0 +1,39 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH aoex-acpc-certification-plan 1  "aoex-acpc-certification-plan " 
+.SH NAME
+aoex\-acpc\-certification\-plan \- Write the certification plan of a certification or a partner tier as a document
+.SH SYNOPSIS
+\fBaoex\-acpc\-certification\-plan\fR [\fB\-\-fleet\-root\fR] [\fB\-\-out\fR] [\fB\-\-output\fR] [\fB\-h\fR|\fB\-\-help\fR] <\fICERTIFICATION\fR> 
+.SH DESCRIPTION
+Write the certification plan of a certification or a partner tier as a document.
+.PP
+The plan of a certification: what is held first, the courses in order with their lessons and time, the exam\*(Aqs written part (the questions each pool gives, the time, the passing score) and its practical tasks with the command that grades each, the validity and the renewal, the partner tiers it counts for. The plan of a partner tier (registered, certified, expert): the certified people it needs and the plan of every certification it counts.
+.PP
+The courses\*(Aq titles and times are read from the member that holds them in the fleet (`\-\-fleet\-root`, else the installation); a course not found there is named by its code. `\-\-out` writes the plan to a file (default: printed).
+.SH OPTIONS
+.TP
+\fB\-\-fleet\-root\fR \fI<FLEET_ROOT>\fR
+A directory of fleet checkouts (`<dir>/ao\-*`); empty = the installed families under $AO_HOME
+.TP
+\fB\-\-out\fR \fI<OUTPUT_FILE>\fR
+The file to write the document to (its directory is made); empty = printed
+.TP
+\fB\-\-output\fR \fI<OUTPUT>\fR [default: text]
+text for a person, json for a program
+.br
+
+.br
+\fIPossible values:\fR
+.RS 14
+.IP \(bu 2
+text
+.IP \(bu 2
+json
+.RE
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help (see a summary with \*(Aq\-h\*(Aq)
+.TP
+<\fICERTIFICATION\fR>
+A certification (AOCP\-OPR, AOCP\-ADM, AOCP\-ADV) or a partner tier (registered, certified, expert)

@@ -56,6 +56,55 @@ commands:
             possible_values:
             - text
             - json
+      plan:
+        about: |-
+          Write the certification plan of a certification or a partner
+          tier as a document
+        about_long: |-
+          Write the certification plan of a certification or a partner
+          tier as a document.
+
+          The plan of a certification: what is held first, the courses in
+          order with their lessons and time, the exam's written part (the
+          questions each pool gives, the time, the passing score) and its
+          practical tasks with the command that grades each, the validity
+          and the renewal, the partner tiers it counts for. The plan of a
+          partner tier (registered, certified, expert): the certified
+          people it needs and the plan of every certification it counts.
+
+          The courses' titles and times are read from the member that
+          holds them in the fleet (`--fleet-root`, else the installation);
+          a course not found there is named by its code. `--out` writes
+          the plan to a file (default: printed).
+        parameters:
+          fleet-root:
+            help: |-
+              A directory of fleet checkouts (`<dir>/ao-*`); empty =
+              the installed families under $AO_HOME
+            type: path
+            value: FLEET_ROOT
+          out:
+            help: |-
+              The file to write the document to (its directory is
+              made); empty = printed
+            type: path
+            value: OUTPUT_FILE
+          output:
+            help: |-
+              text for a person, json for a program
+            type: enum
+            value: OUTPUT
+            default: text
+            possible_values:
+            - text
+            - json
+        positionals:
+        - name: certification
+          help: |-
+            A certification (AOCP-OPR, AOCP-ADM, AOCP-ADV) or a
+            partner tier (registered, certified, expert)
+          type: string
+          required: true
       show:
         about: |-
           One certification in full: the courses, what is held first, the
@@ -153,6 +202,41 @@ commands:
               Only this track
             type: string
             value: TRACK
+      outline:
+        about: |-
+          Write a course as a document: its modules and lessons with their
+          objectives, families and sources, every lab's setup, tasks and
+          check, every quiz's questions — never an answer
+        about_long: |-
+          Write a course as a document: its modules and lessons with their
+          objectives, families and sources, every lab's setup, tasks and
+          check, every quiz's questions — never an answer.
+
+          The training material of one course as Markdown, for the trainer
+          who teaches it and the learner who works through it. `--out`
+          writes it to a file (default: printed).
+        parameters:
+          out:
+            help: |-
+              The file to write the document to (its directory is
+              made); empty = printed
+            type: path
+            value: OUTPUT_FILE
+          output:
+            help: |-
+              text for a person, json for a program
+            type: enum
+            value: OUTPUT
+            default: text
+            possible_values:
+            - text
+            - json
+        positionals:
+        - name: course
+          help: |-
+            The course's code (AOP121)
+          type: string
+          required: true
       show:
         about: |-
           One course (its outline), module or lesson in full: objectives,
@@ -471,7 +555,8 @@ commands:
           certification:
             about: The certifications and the partner tiers
           check:
-            about: Check the catalogue and every reference it makes into the fleet
+            about: |-
+              Check the catalogue and every reference it makes into the fleet
             parameters:
             - fleet-root
             - output

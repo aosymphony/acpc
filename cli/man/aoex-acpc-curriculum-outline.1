@@ -1,0 +1,34 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH aoex-acpc-curriculum-outline 1  "aoex-acpc-curriculum-outline " 
+.SH NAME
+aoex\-acpc\-curriculum\-outline \- Write a course as a document: its modules and lessons with their objectives, families and sources, every lab\*(Aqs setup, tasks and check, every quiz\*(Aqs questions — never an answer
+.SH SYNOPSIS
+\fBaoex\-acpc\-curriculum\-outline\fR [\fB\-\-out\fR] [\fB\-\-output\fR] [\fB\-h\fR|\fB\-\-help\fR] <\fICOURSE\fR> 
+.SH DESCRIPTION
+Write a course as a document: its modules and lessons with their objectives, families and sources, every lab\*(Aqs setup, tasks and check, every quiz\*(Aqs questions — never an answer.
+.PP
+The training material of one course as Markdown, for the trainer who teaches it and the learner who works through it. `\-\-out` writes it to a file (default: printed).
+.SH OPTIONS
+.TP
+\fB\-\-out\fR \fI<OUTPUT_FILE>\fR
+The file to write the document to (its directory is made); empty = printed
+.TP
+\fB\-\-output\fR \fI<OUTPUT>\fR [default: text]
+text for a person, json for a program
+.br
+
+.br
+\fIPossible values:\fR
+.RS 14
+.IP \(bu 2
+text
+.IP \(bu 2
+json
+.RE
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help (see a summary with \*(Aq\-h\*(Aq)
+.TP
+<\fICOURSE\fR>
+The course\*(Aqs code (AOP121)
