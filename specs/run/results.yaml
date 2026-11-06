@@ -1,0 +1,13 @@
+# THE RESULTS OF THE COMPILED COMMANDS — what a run leaves for a person,
+# folded into the atomic cards by ao-ao/scripts/build/gen-atomic-cards.py
+# (`results:`): kind, path pattern (variables expanded; a file counts when the
+# run wrote it), title. Opened in the family's Results window and with
+# `aoex acpc results list | show | open`.
+curriculum outline:
+- kind: curriculum
+  path: '${OUTPUT_FILE}'
+  title: course outline
+certification plan:
+- kind: document
+  path: '${OUTPUT_FILE}'
+  title: certification plan

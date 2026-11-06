@@ -7,11 +7,14 @@
 //! compiled into acpc-lib; `--catalogue DIR` reads another copy (a checkout's
 //! specs/catalogs while it is being edited). Every verb reads only, except
 //! the graders (`lab check`, `exam lab`), which run one
-//! read-only aoex command of the family they teach.
+//! read-only aoex command of the family they teach, and the documents
+//! (`curriculum outline`, `certification plan`), which write the file their
+//! `--out` names.
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
+use acds_lib::document;
 use acds_lib::render::{self, Output};
 use acds_lib::Catalogue;
 use clap::{Parser, Subcommand};
@@ -128,6 +131,25 @@ enum CurriculumCmd {
         #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
         output: Output,
     },
+    /// Write a course as a document: its modules and lessons with their
+    /// objectives, families and sources, every lab's setup, tasks and
+    /// check, every quiz's questions — never an answer.
+    ///
+    /// The training material of one course as Markdown, for the trainer who
+    /// teaches it and the learner who works through it. `--out` writes it
+    /// to a file (default: printed).
+    Outline {
+        /// The course's code (AOP121).
+        #[arg(value_name = "COURSE")]
+        course: String,
+        /// The file to write the document to (its directory is made);
+        /// empty = printed.
+        #[arg(long = "out", value_name = "OUTPUT_FILE")]
+        out: Option<PathBuf>,
+        /// text for a person, json for a program.
+        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
+        output: Output,
+    },
 }
 
 #[derive(Subcommand)]
@@ -187,6 +209,38 @@ enum CertificationCmd {
         /// The certification's id (AOCP-OPR, AOCP-ADM, AOCP-ADV).
         #[arg(value_name = "CERTIFICATION")]
         certification: String,
+        /// text for a person, json for a program.
+        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
+        output: Output,
+    },
+    /// Write the certification plan of a certification or a partner tier
+    /// as a document.
+    ///
+    /// The plan of a certification: what is held first, the courses in
+    /// order with their lessons and time, the exam's written part (the
+    /// questions each pool gives, the time, the passing score) and its
+    /// practical tasks with the command that grades each, the validity and
+    /// the renewal, the partner tiers it counts for. The plan of a partner
+    /// tier (registered, certified, expert): the certified people it needs
+    /// and the plan of every certification it counts.
+    ///
+    /// The courses' titles and times are read from the member that holds
+    /// them in the fleet (`--fleet-root`, else the installation); a course
+    /// not found there is named by its code. `--out` writes the plan to a
+    /// file (default: printed).
+    Plan {
+        /// A certification (AOCP-OPR, AOCP-ADM, AOCP-ADV) or a partner tier
+        /// (registered, certified, expert).
+        #[arg(value_name = "CERTIFICATION")]
+        certification: String,
+        /// A directory of fleet checkouts (`<dir>/ao-*`); empty = the
+        /// installed families under $AO_HOME.
+        #[arg(long, value_name = "FLEET_ROOT")]
+        fleet_root: Option<PathBuf>,
+        /// The file to write the document to (its directory is made);
+        /// empty = printed.
+        #[arg(long = "out", value_name = "OUTPUT_FILE")]
+        out: Option<PathBuf>,
         /// text for a person, json for a program.
         #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
         output: Output,
@@ -299,6 +353,9 @@ fn run(cli: Cli) -> Result<bool, String> {
             render::list(&cat, level, track, audience, lessons, output)
         }
         Top::Curriculum { command: CurriculumCmd::Show { id, output } } => render::show(&cat, &id, output),
+        Top::Curriculum { command: CurriculumCmd::Outline { course, out, output } } => {
+            document::curriculum_outline(&cat, &course, out.as_deref(), output)
+        }
         Top::Check { fleet_root, output } => render::do_check(&cat, &render::fleet_of(fleet_root.as_deref()), output),
         Top::Lab { command: LabCmd::Show { id, output } } => render::lab_show(&cat, &id, output),
         Top::Lab { command: LabCmd::Check { id, lab_dir, aoex, dry_run, output } } => {
@@ -307,6 +364,9 @@ fn run(cli: Cli) -> Result<bool, String> {
         Top::Certification { command: CertificationCmd::List { output } } => render::certification_list(&cat, output),
         Top::Certification { command: CertificationCmd::Show { certification, output } } => {
             render::certification_show(&cat, &certification, output)
+        }
+        Top::Certification { command: CertificationCmd::Plan { certification, fleet_root, out, output } } => {
+            document::certification_plan(&cat, &certification, &render::fleet_of(fleet_root.as_deref()), out.as_deref(), output)
         }
         Top::Exam { command: ExamCmd::Show { exam, output } } => render::exam_show(&cat, &exam, output),
         Top::Exam { command: ExamCmd::Draw { exam, seed, output } } => render::exam_draw(&cat, &exam, seed, output),
@@ -366,6 +426,15 @@ mod tests {
     fn the_cli_tree_is_consistent() {
         use clap::CommandFactory;
         Cli::command().debug_assert();
+    }
+
+    #[test]
+    fn every_course_outline_names_its_lessons() {
+        let cat = acpc_lib::catalogue();
+        for c in &cat.courses {
+            let d = document::course_outline(&cat, c);
+            assert!(c.modules.iter().flat_map(|m| &m.lessons).all(|l| d.contains(&format!("### {} — ", l.id))), "{}", c.code);
+        }
     }
 
     #[test]

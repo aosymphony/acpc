@@ -1,0 +1,96 @@
+# AO example workflow — the example IS this file: every step and
+# variable of the example is in it.
+# Run it with: aoex wfen run -f specs/example/wf/acpc-partner-certification.yaml
+#   (or the GUI: examples → acpc-partner-certification ▶).
+#
+# THE PARTNER CERTIFICATION MATERIAL: what acpc hands a partner — the plan
+# of a partner tier (the certified people it needs and the plan of every
+# certification it counts), the plan of one certification, the partner
+# support course AOP121 as training material, and a practice paper of an
+# exam. Every step is a command of acpc with all its parameters; what it
+# writes lands in $AO_DATA/acpc/example/partner-certification and is this
+# run's results (Results → Outputs).
+
+name: acpc-partner-certification
+# COMPLEX: every parameter of the file has its value
+kind: complex
+group: execute
+description: |-
+  ACPC — the partner certification material as documents: the plan of the partner tier DEMO_TIER, the certification plan of CERTIFICATION, the partner support course COURSE as a course outline, and a practice paper of EXAM drawn by SEED.
+
+  PARAMETERS  the tier and the certification whose plans are written, the course whose outline is written, the exam and the seed of the practice paper, the fleet the plans read the courses' titles from (FLEET_ROOT; empty = the installation), the output format of what each step prints, and where the documents land (DEMO_DOCS).
+
+  STEPS
+   1 the-partner-plan
+   2 the-certification-plan
+   3 the-support-course
+   4 a-practice-paper
+
+  EXPECTED  every run ok; four documents in DEMO_DOCS, written by this run: partner-plan-<tier>.md, certification-plan-<certification>.md, <course>-outline.md, <exam>-paper-<seed>.txt. The practice paper holds the questions and their choices, never the answers.
+
+  NEEDS  acpc; for the courses' titles in the plans, actr in the fleet (else the plans name the courses by their codes); a few kilobytes under $AO_DATA.
+runner: shell
+variables:
+  DEMO_TIER: 'certified'            # the partner tier whose plan is written — registered | certified | expert
+  CERTIFICATION: 'AOCP-ADV'         # the certification whose plan is written — AOCP-OPR | AOCP-ADM | AOCP-ADV
+  COURSE: 'AOP121'                  # the partner course written as training material
+  EXAM: 'AOCP-OPR-EXAM'             # the exam of the practice paper
+  SEED: '20261106'                  # the practice paper's seed: the same seed gives the same paper
+  FLEET_ROOT: ''                    # a directory of fleet checkouts the plans read the courses from; empty = the installation
+  OUTPUT: 'text'                    # what each step prints — text | json
+  DEMO_DOCS: '${AO_DATA}/acpc/example/partner-certification'  # where the documents land
+results:
+- kind: document
+  path: '${DEMO_DOCS}/partner-plan-${DEMO_TIER}.md'
+  title: partner plan of the tier
+  step: the-partner-plan
+- kind: document
+  path: '${DEMO_DOCS}/certification-plan-${CERTIFICATION}.md'
+  title: certification plan
+  step: the-certification-plan
+- kind: curriculum
+  path: '${DEMO_DOCS}/${COURSE}-outline.md'
+  title: partner training — the support course
+  step: the-support-course
+- kind: exam
+  path: '${DEMO_DOCS}/${EXAM}-paper-${SEED}.txt'
+  title: practice paper (no answers)
+  step: a-practice-paper
+- class: status
+  kind: run
+  title: how the example ended
+- class: event
+  select: [W, E]
+tasks:
+- name: the-partner-plan
+  # the tier: the certified people it needs, then the plan of every
+  # certification it counts (held first, courses, exam, validity, renewal)
+  command: >-
+    aoex acpc certification plan "${DEMO_TIER}" --fleet-root "${FLEET_ROOT}"
+    --out "${DEMO_DOCS}/partner-plan-${DEMO_TIER}.md" --output "${OUTPUT}"
+- name: the-certification-plan
+  # one certification: what is held first, the path, the courses in order,
+  # the written and practical exam, the tiers it counts for
+  command: >-
+    aoex acpc certification plan "${CERTIFICATION}" --fleet-root "${FLEET_ROOT}"
+    --out "${DEMO_DOCS}/certification-plan-${CERTIFICATION}.md" --output "${OUTPUT}"
+- name: the-support-course
+  # the partner first-level support course as training material: modules,
+  # lessons, objectives, labs with their checks, the quiz without answers
+  command: >-
+    aoex acpc curriculum outline "${COURSE}"
+    --out "${DEMO_DOCS}/${COURSE}-outline.md" --output "${OUTPUT}"
+- name: a-practice-paper
+  # a paper the seed draws: its questions with their choices, never the
+  # answers (`aoex acpc exam grade --answers <sheet>` grades a filled-in one);
+  # text, the paper as a person reads it
+  command: >-
+    aoex acpc exam draw "${EXAM}" --seed "${SEED}" --output text
+    > "${DEMO_DOCS}/${EXAM}-paper-${SEED}.txt"
+edges:
+- from: the-partner-plan
+  to: the-certification-plan
+- from: the-certification-plan
+  to: the-support-course
+- from: the-support-course
+  to: a-practice-paper
