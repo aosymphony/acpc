@@ -320,7 +320,47 @@ enum ExamCmd {
 }
 
 
+/// THE FAMILY'S REST API (`aoex acpc serve [--listen ADDR]`, the fleet's
+/// REST doctrine, ao-ao docs/md/rest-api.md): the activities of the command
+/// spec over HTTP — acpc is not on the shared router, so it answers `serve`
+/// itself, before its parser.
+fn rest_family() -> command_spec::router::Family {
+    command_spec::router::Family {
+        name: "acpc",
+        env_prefix: "ACPC",
+        share_dir: "ao-acpc",
+        spec_path: "specs/run/cli/cli.yaml",
+        routable_verbs: &[],
+        workflow_verbs: &[],
+        mode_defaults: &[],
+        compiled_verbs: &[],
+        restart_verbs: &[],
+        idempotent_verbs: &[],
+        surface: &[],
+        source_wf_dir: Some(concat!(env!("CARGO_MANIFEST_DIR"), "/../specs/run/wf")),
+        inline_flag: None,
+    }
+}
+
+/// `aoex acpc serve …` → the server, else `None` (the parser's turn).
+fn serve_if_asked() -> Option<ExitCode> {
+    let argv: Vec<String> = std::env::args().skip(1).collect();
+    if argv.first().map(String::as_str) != Some(command_spec::rest::SERVE_VERB) {
+        return None;
+    }
+    Some(match command_spec::rest::server::serve_main(&rest_family(), &argv[1..], command_spec::rest::server::Options::default()) {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("{e}");
+            ExitCode::from(1)
+        }
+    })
+}
+
 fn main() -> ExitCode {
+    if let Some(code) = serve_if_asked() {
+        return code;
+    }
     // THE SHARED PARSER (every family binary): the fleet policy (policy set |
     // get, --policy P | none, the default policy), an empty value = not given
     let cli = command_spec::clap_bridge::parse_nested_help::<Cli>();
