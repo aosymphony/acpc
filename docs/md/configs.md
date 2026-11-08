@@ -1,5 +1,6 @@
 ---
 kind: reference
+topic: configs
 ---
 
 # AO Academy, partner certification — configuration

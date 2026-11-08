@@ -1,5 +1,6 @@
 ---
 kind: reference
+topic: commands
 ---
 
 # AO Academy, partner certification — commands
