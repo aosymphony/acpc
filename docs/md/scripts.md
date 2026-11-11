@@ -9,14 +9,7 @@ topic: scripts
 
 ## The entry point
 
-- `scripts/aoex.sh` — the family's one shell entry point over every developer verb: `run`, `install`, `uninstall`, `verify`, `generate`, `list`, `example`, `test`.
-- It delegates to the fleet driver in `ao-ao/scripts`; every argument passes through (`--help` for the surface).
-
-```sh
-scripts/aoex.sh acpc install host      # install the family on this host
-scripts/aoex.sh acpc verify host       # every installed file as written
-scripts/aoex.sh acpc example --list    # the examples this family ships
-```
+- `scripts/aoex.sh` delegates every verb to the fleet driver: [the entry point](../../../ao-ao/docs/md/scripts.md#the-entry-point).
 
 ## No generator of its own
 
