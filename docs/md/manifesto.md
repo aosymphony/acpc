@@ -14,8 +14,8 @@ area: common
 - **Certified people** over certified logos
 - **A certificate renewed** over a certificate kept
 
-*Tools come as guests and leave as friends.*  
-*The work remains: a promise kept.*
+*Tools come as guests, and leave as friends.*  
+*The work stays: our promise.*
 
 **Substance decides; appearance serves.**
 
