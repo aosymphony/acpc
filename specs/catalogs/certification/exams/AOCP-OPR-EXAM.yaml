@@ -72,7 +72,7 @@ pools:
     choices: [aoex pkmg chain verify, aoex pkmg verify --reference <source>, aoex prot restore --check, aoex util testdata report]
     answer: 1
     explain: pkmg verify with a reference compares the restore with the source tree.
-    source: ao-prot/docs/md/demo-prot-ba-re-vf.md#what-the-demo-shows
+    source: ao-prot/docs/md/demo-ba-re-vf.md#what-the-demo-shows
   - id: opr-o4
     q: An operator submits a command from the GUI's command form. What happens to it?
     choices: [the GUI runs it in the browser, "it is queued for the workflow engine, which runs it", it is mailed to an administrator, it runs on the operator's laptop]
@@ -102,7 +102,7 @@ practical:
   lab:
     setup:
     - mkdir -p ${LAB}
-    - aoex util testdata --target ${LAB}/src --tree-size 200M --tree-files 5000 --tree-seed 1 --need-free-gb 1
+    - aoex util testdata --target ${LAB}/src --size 200M --files 5000 --seed 1 --need-free-gb 1
     tasks:
     - aoex prot backup --source ${LAB}/src --target ${LAB}/chain --mode full
     - aoex pkmg chain verify --source ${LAB}/chain
@@ -115,7 +115,7 @@ practical:
   families: [prot, pkmg]
   sources:
   - ao-prot/docs/md/commands.md#restore
-  - ao-prot/docs/md/demo-prot-ba-re-vf.md#what-the-demo-shows
+  - ao-prot/docs/md/demo-ba-re-vf.md#what-the-demo-shows
   lab:
     setup:
     - the chain and the tree of opr-backup-verify in ${LAB}/chain and ${LAB}/src
