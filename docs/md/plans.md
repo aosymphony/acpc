@@ -5,16 +5,16 @@ topic: plans
 
 # ACPC plans
 
-*What AO Academy partner certification will run, and when — as the workflow engine plans it. ACPC ships no plan and no project of its own; its scheduled commands stand in the engine's plan with every other family's ([`ao-wfen/docs/md/plans.md`](../../../ao-wfen/docs/md/plans.md)).*
+*What AO Academy partner certification will run, and when — as the workflow engine plans it. ACPC ships no plan and no project of its own; its scheduled commands stand in the engine's plan with every other family's ([`wfen/docs/md/plans.md`](../../../wfen/docs/md/plans.md)).*
 
 ## The plan
 
-- `aoex wfen plan`, what a planned run shows and the Plans windows: [the plan](../../../ao-ao/docs/md/plans.md#the-plan).
+- `aoex wfen plan`, what a planned run shows and the Plans windows: [the plan](../../../ao/docs/md/plans.md#the-plan).
 
 ## Projects and manual work
 
 - A training or certification campaign is a **project** of the engine: one or more families, a start, an end and its milestones (`aoex wfen project define`).
-- A step a person does — a learner's lab, a trainer's sign-off — is a `work:` step of a card, planned in `ao-proj` ([`ao-proj/docs/md/commands.md`](../../../ao-proj/docs/md/commands.md)).
+- A step a person does — a learner's lab, a trainer's sign-off — is a `work:` step of a card, planned in `ao-proj` ([`proj/docs/md/commands.md`](../../../proj/docs/md/commands.md)).
 - ACPC's cards have no `work:` step: its commands run unattended.
 
 ## Certification plans are documents
