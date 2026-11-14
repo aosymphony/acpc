@@ -23,12 +23,12 @@ fn the_embedded_catalogue_parses_and_checks_clean_alone() {
 }
 
 /// THE GATE against the fleet of checkouts this repo sits in (skipped in a
-/// standalone clone, where ../ao-ao is not there): sources, commands,
+/// standalone clone, where ../ao is not there): sources, commands,
 /// citations — and another member's courses this one names.
 #[test]
 fn the_embedded_catalogue_checks_clean_against_the_fleet() {
     let root = fleet_root();
-    if !root.join("ao-ao").join("REPOS.toml").exists() {
+    if !root.join("ao").join("REPOS.toml").exists() {
         eprintln!("no fleet beside this checkout — skipped");
         return;
     }
