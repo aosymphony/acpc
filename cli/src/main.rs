@@ -56,7 +56,7 @@ enum Top {
     /// (`<dir>/ao-prot/docs/md/…`), else the installation
     /// (`$AO_HOME/prot/docs/md/…`). Errors exit 1; warnings are listed.
     Check {
-        /// A directory of fleet checkouts (`<dir>/ao-*`); empty = the
+        /// A directory of fleet checkouts (`<dir>/*`); empty = the
         /// installed families under $AO_HOME.
         #[arg(long, value_name = "FLEET_ROOT")]
         fleet_root: Option<PathBuf>,
@@ -233,7 +233,7 @@ enum CertificationCmd {
         /// (registered, certified, expert).
         #[arg(value_name = "CERTIFICATION")]
         certification: String,
-        /// A directory of fleet checkouts (`<dir>/ao-*`); empty = the
+        /// A directory of fleet checkouts (`<dir>/*`); empty = the
         /// installed families under $AO_HOME.
         #[arg(long, value_name = "FLEET_ROOT")]
         fleet_root: Option<PathBuf>,

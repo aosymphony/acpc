@@ -79,7 +79,7 @@ commands:
         parameters:
           fleet-root:
             help: |-
-              A directory of fleet checkouts (`<dir>/ao-*`); empty =
+              A directory of fleet checkouts (`<dir>/*`); empty =
               the installed families under $AO_HOME
             type: path
             value: FLEET_ROOT
@@ -142,7 +142,7 @@ commands:
     parameters:
       fleet-root:
         help: |-
-          A directory of fleet checkouts (`<dir>/ao-*`); empty =
+          A directory of fleet checkouts (`<dir>/*`); empty =
           the installed families under $AO_HOME
         type: path
         value: FLEET_ROOT

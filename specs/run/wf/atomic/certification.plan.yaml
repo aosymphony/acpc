@@ -17,7 +17,7 @@ results:
 variables:
   WORKFLOW: 'wfen'  # wfen | queue — the workflow engine that runs this card
   WORKLOAD: 'wlen'  # wlen | slurm — the workload engine that places its work
-  FLEET_ROOT: ''  # A directory of fleet checkouts (`<dir>/ao-*`); empty = the installed families under $AO_HOME
+  FLEET_ROOT: ''  # A directory of fleet checkouts (`<dir>/*`); empty = the installed families under $AO_HOME
   OUTPUT_FILE: ''  # The file to write the document to (its directory is made); empty = printed
   OUTPUT: 'text'  # text for a person, json for a program — text | json
   CERTIFICATION: ''  # A certification (AOCP-OPR, AOCP-ADM, AOCP-ADV) or a partner tier (registered, certified, expert)
