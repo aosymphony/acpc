@@ -13,7 +13,10 @@ variables:
   WORKLOAD: 'wlen'  # wlen | slurm — the workload engine that places its work
   FLEET_ROOT: ''  # A directory of fleet checkouts (`<dir>/*`); empty = the installed families under $AO_HOME
   OUTPUT: 'text'  # text for a person, json for a program — text | json
+  TIME_LIMIT: ''  # the step's time limit (90s, 30m, 2h); empty = none — wlen ends the step at it
+  MEMORY_LIMIT: ''  # the step's memory limit (512MiB, 8GiB); empty = none
 tasks:
 - name: check
   command: >-
     aoex acpc check --fleet-root "${FLEET_ROOT}" --output "${OUTPUT}"
+  constraints: {time: '${TIME_LIMIT}', memory: '${MEMORY_LIMIT}'}

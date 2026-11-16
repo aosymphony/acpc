@@ -20,7 +20,10 @@ variables:
   OUTPUT_FILE: ''  # The file to write the document to (its directory is made); empty = printed
   OUTPUT: 'text'  # text for a person, json for a program — text | json
   COURSE: ''  # The course's code (AOP121)
+  TIME_LIMIT: ''  # the step's time limit (90s, 30m, 2h); empty = none — wlen ends the step at it
+  MEMORY_LIMIT: ''  # the step's memory limit (512MiB, 8GiB); empty = none
 tasks:
 - name: outline
   command: >-
-    aoex acpc curriculum outline --out "${OUTPUT_FILE}" --output "${OUTPUT}" "${COURSE}"
+    aoex acpc curriculum outline "${COURSE}" --out "${OUTPUT_FILE}" --output "${OUTPUT}"
+  constraints: {time: '${TIME_LIMIT}', memory: '${MEMORY_LIMIT}'}

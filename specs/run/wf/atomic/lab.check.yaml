@@ -18,7 +18,10 @@ variables:
   LAB_DIR: ''  # The learner's lab directory (`${LAB}` in the lab's commands)
   OUTPUT: 'text'  # text for a person, json for a program — text | json
   ID: ''  # The lab lesson's id
+  TIME_LIMIT: ''  # the step's time limit (90s, 30m, 2h); empty = none — wlen ends the step at it
+  MEMORY_LIMIT: ''  # the step's memory limit (512MiB, 8GiB); empty = none
 tasks:
 - name: check
   command: >-
-    aoex acpc lab check --aoex "${AOEX}" --dry-run "${DRY_RUN}" --lab-dir "${LAB_DIR}" --output "${OUTPUT}" "${ID}"
+    aoex acpc lab check "${ID}" --aoex "${AOEX}" --dry-run "${DRY_RUN}" --lab-dir "${LAB_DIR}" --output "${OUTPUT}"
+  constraints: {time: '${TIME_LIMIT}', memory: '${MEMORY_LIMIT}'}

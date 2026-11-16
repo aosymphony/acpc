@@ -21,7 +21,10 @@ variables:
   OUTPUT_FILE: ''  # The file to write the document to (its directory is made); empty = printed
   OUTPUT: 'text'  # text for a person, json for a program — text | json
   CERTIFICATION: ''  # A certification (AOCP-OPR, AOCP-ADM, AOCP-ADV) or a partner tier (registered, certified, expert)
+  TIME_LIMIT: ''  # the step's time limit (90s, 30m, 2h); empty = none — wlen ends the step at it
+  MEMORY_LIMIT: ''  # the step's memory limit (512MiB, 8GiB); empty = none
 tasks:
 - name: plan
   command: >-
-    aoex acpc certification plan --fleet-root "${FLEET_ROOT}" --out "${OUTPUT_FILE}" --output "${OUTPUT}" "${CERTIFICATION}"
+    aoex acpc certification plan "${CERTIFICATION}" --fleet-root "${FLEET_ROOT}" --out "${OUTPUT_FILE}" --output "${OUTPUT}"
+  constraints: {time: '${TIME_LIMIT}', memory: '${MEMORY_LIMIT}'}

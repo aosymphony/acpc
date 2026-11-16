@@ -20,7 +20,10 @@ variables:
   OUTPUT: 'text'  # text for a person, json for a program — text | json
   EXAM: ''  # The exam's id
   TASK: ''  # The practical task's id
+  TIME_LIMIT: ''  # the step's time limit (90s, 30m, 2h); empty = none — wlen ends the step at it
+  MEMORY_LIMIT: ''  # the step's memory limit (512MiB, 8GiB); empty = none
 tasks:
 - name: lab
   command: >-
-    aoex acpc exam lab --aoex "${AOEX}" --dry-run "${DRY_RUN}" --lab-dir "${LAB_DIR}" --output "${OUTPUT}" "${EXAM}" "${TASK}"
+    aoex acpc exam lab "${EXAM}" "${TASK}" --aoex "${AOEX}" --dry-run "${DRY_RUN}" --lab-dir "${LAB_DIR}" --output "${OUTPUT}"
+  constraints: {time: '${TIME_LIMIT}', memory: '${MEMORY_LIMIT}'}
