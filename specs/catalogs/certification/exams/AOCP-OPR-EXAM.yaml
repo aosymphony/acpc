@@ -30,10 +30,10 @@ pools:
     source: ao-pkmg/docs/md/data-model.md
   - id: opr-c3
     q: Which command answers whether a directory is a chain, and in which state, without writing anything?
-    choices: [aoex pkmg chain init, aoex pkmg chain verify, aoex prot backup --dry-run, aoex pkcm finalize]
+    choices: [aoex pkmg init chain, aoex pkmg check chain, aoex prot backup --dry-run, aoex pkcm finalize]
     answer: 1
     explain: chain verify reads the directory and reports its state; it writes nothing.
-    source: ao-pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--chain-verify--init
+    source: ao-pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--check-chain--init-chain
   - id: opr-c4
     q: Which steps of a run appear as child runs in the history?
     choices: [every step, only the failed steps, the sub-workflows (composable commands); an atomic command is a step of the run itself, none — a run has no children]
@@ -69,7 +69,7 @@ pools:
     source: ao-stnd/specs/msgs/messages.yaml
   - id: opr-o3
     q: Which command proves that a restore equals the source tree byte for byte?
-    choices: [aoex pkmg chain verify, aoex pkmg verify --reference <source>, aoex prot restore --check, aoex util testdata report]
+    choices: [aoex pkmg check chain, aoex pkmg verify --reference <source>, aoex prot restore --check, aoex util testdata report]
     answer: 1
     explain: pkmg verify with a reference compares the restore with the source tree.
     source: ao-prot/docs/md/demo-ba-re-vf.md#what-the-demo-shows
@@ -98,16 +98,16 @@ practical:
   families: [util, prot, pkmg]
   sources:
   - ao-prot/docs/md/commands.md#backup
-  - ao-pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--chain-verify--init
+  - ao-pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--check-chain--init-chain
   lab:
     setup:
     - mkdir -p ${LAB}
     - aoex util testdata --target ${LAB}/src --size 200M --files 5000 --seed 1 --need-free-gb 1
     tasks:
     - aoex prot backup --source ${LAB}/src --target ${LAB}/chain --mode full
-    - aoex pkmg chain verify --source ${LAB}/chain
+    - aoex pkmg check chain --source ${LAB}/chain
     check:
-      command: aoex pkmg chain verify --source ${LAB}/chain
+      command: aoex pkmg check chain --source ${LAB}/chain
       proves: the candidate's backup wrote a chain (exit 0 is the state `chain`)
 - id: opr-restore-prove
   title: Restore the chain and prove the restore byte for byte
