@@ -32,7 +32,7 @@ pools:
     q: Which command answers whether a directory is a chain, and in which state, without writing anything?
     choices: [aoex pkmg init chain, aoex pkmg check chain, aoex prot backup --dry-run, aoex pkcm finalize]
     answer: 1
-    explain: chain verify reads the directory and reports its state; it writes nothing.
+    explain: check chain reads the directory and reports its state; it writes nothing.
     source: ao-pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--check-chain--init-chain
   - id: opr-c4
     q: Which steps of a run appear as child runs in the history?

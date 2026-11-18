@@ -61,7 +61,7 @@ tasks:
     && printf '#!/bin/sh\nexit 13\n' > "${WORK}"/bad/aoex && chmod +x "${WORK}"/bad/aoex
     && aoex acpc exam lab AOCP-OPR-EXAM opr-backup-verify --aoex "${WORK}"/ok/aoex --lab-dir "${WORK}"/lab --output json > "${WORK}"/t1.json
     && python3 -c 'import json,sys; v=json.load(open(sys.argv[1])); assert v["passed"], v' "${WORK}"/t1.json
-    && grep -q "chain verify --source ${WORK}/lab/chain" "${WORK}"/lab/args
+    && grep -q "check chain --source ${WORK}/lab/chain" "${WORK}"/lab/args
     && ! aoex acpc exam lab AOCP-OPR-EXAM opr-backup-verify --aoex "${WORK}"/bad/aoex --lab-dir "${WORK}"/lab > "${WORK}"/t2.txt
     && grep -q '^FAIL' "${WORK}"/t2.txt
 edges:
