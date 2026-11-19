@@ -12,7 +12,7 @@ path = "src/main.rs"
 
 [dependencies]
 # THE FLEET POLICY: policy set | get, --policy P | none, the default policy
-command-spec = { git = "https://github.com/aosymphony/clap.git", tag = "v1.0.74", features = ["clap-bridge"] }
+command-spec = { git = "https://github.com/aosymphony/clap.git", tag = "v1.0.75", features = ["clap-bridge"] }
 # THE SUITE'S RENDERINGS of the shared verbs (curriculum, lab, video, check …)
 acds-lib = { git = "https://github.com/aosymphony/acds.git", branch = "main", features = ["clap"] }
 acpc-lib = { path = "../lib" }
