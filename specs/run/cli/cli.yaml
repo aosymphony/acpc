@@ -327,7 +327,7 @@ commands:
             - text
             - json
   list:
-    about: 'List: curriculums (the courses or their lessons), certifications'
+    about: 'List: curricula (the courses or their lessons), certifications'
     compiled: true
     commands:
       certifications:
@@ -348,7 +348,7 @@ commands:
             possible_values:
             - text
             - json
-      curriculums:
+      curricula:
         about: List the courses by level, or their lessons
         about_long: |-
           List the courses by level, or their lessons.
@@ -532,7 +532,7 @@ commands:
             about: List the certifications and the partner tiers
             parameters:
             - output
-          list curriculums:
+          list curricula:
             about: List the courses by level, or their lessons
             parameters:
             - audience

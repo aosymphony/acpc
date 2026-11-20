@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# list curriculums.sh — standalone shell form of ../../../specs/run/wf/atomic/list.curriculums.yaml.
+# list curricula.sh — standalone shell form of ../../../specs/run/wf/atomic/list.curricula.yaml.
 # List the courses by level, or their lessons
 # 1 step(s).
 # Optional (--flag, or environment variable): --workflow, --workload,
@@ -37,7 +37,7 @@ done
 
 log() { printf '[%s] %s\n' "$(date -u +%FT%TZ)" "$*" >&2; }
 
-log "Step 1/1: curriculums"
-${TIME_LIMIT:+timeout ${TIME_LIMIT}} aoex acpc list curriculums --audience "${AUDIENCE}" --lessons "${LESSONS}" --level "${LEVEL}" --output "${OUTPUT}" --track "${TRACK}"
+log "Step 1/1: curricula"
+${TIME_LIMIT:+timeout ${TIME_LIMIT}} aoex acpc list curricula --audience "${AUDIENCE}" --lessons "${LESSONS}" --level "${LEVEL}" --output "${OUTPUT}" --track "${TRACK}"
 
-log "list curriculums complete."
+log "list curricula complete."

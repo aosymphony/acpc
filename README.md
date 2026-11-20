@@ -24,7 +24,7 @@ audiences — is the suite's, compiled in with it.
 
 | command | what it does |
 |---|---|
-| `aoex acpc list curriculums [--level L] [--track T] [--audience A] [--lessons]` | the courses by level — code, track, lessons, time, title, audience; `--lessons` lists the lessons |
+| `aoex acpc list curricula [--level L] [--track T] [--audience A] [--lessons]` | the courses by level — code, track, lessons, time, title, audience; `--lessons` lists the lessons |
 | `aoex acpc show curriculum <id>` | a course (its outline), a module or a lesson in full: objectives, families, prerequisites, sources, the lab or the quiz |
 | `aoex acpc outline curriculum <course> [--out FILE]` | a course as a document (Markdown): its modules and lessons with objectives, families and sources, every lab's setup, tasks and check, every quiz's questions — never an answer; written to `--out`, else printed |
 | `aoex acpc show lab <lab>` | a lab: its setup, its tasks and the check that grades it |
