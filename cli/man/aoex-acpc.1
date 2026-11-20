@@ -24,23 +24,35 @@ Print help (see a summary with \*(Aq\-h\*(Aq)
 Print version
 .SH SUBCOMMANDS
 .TP
-aoex\-acpc\-curriculum(1)
-The curriculum: courses, modules and lessons
+aoex\-acpc\-list(1)
+List: curriculums (the courses or their lessons), certifications
+.TP
+aoex\-acpc\-show(1)
+Show: curriculum (a course, module or lesson), lab, certification, exam
+.TP
+aoex\-acpc\-outline(1)
+Write a document: curriculum (a course\*(Aqs outline)
 .TP
 aoex\-acpc\-check(1)
-Check the catalogue and every reference it makes into the fleet
+Check the catalogue and every reference it makes into the fleet; `check lab` grades a lab
 .TP
-aoex\-acpc\-lab(1)
-The labs: what to prepare and do, and the check that grades them
+aoex\-acpc\-draw(1)
+Draw: exam (a paper drawn by its seed)
+.TP
+aoex\-acpc\-grade(1)
+Grade: exam (an answer sheet)
 .TP
 aoex\-acpc\-certification(1)
-The certifications and the partner tiers
+The certifications: the certification plan
 .TP
 aoex\-acpc\-exam(1)
-The exams: the outline, a paper drawn by its seed, the grading of an answer sheet, the grading of a practical task
+The exams: the grading of a practical task
 .TP
-aoex\-acpc\-policy(1)
-Set a parameter policy (one command\*(Aqs parameters with their values), or get the stored ones
+aoex\-acpc\-set(1)
+Set a parameter policy (`set policy`)
+.TP
+aoex\-acpc\-get(1)
+Show the stored parameter policies (`get policy`)
 .TP
 aoex\-acpc\-help(1)
 Print this message or the help of the given subcommand(s)

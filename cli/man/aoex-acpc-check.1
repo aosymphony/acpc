@@ -2,11 +2,11 @@
 .el .ds Aq '
 .TH aoex-acpc-check 1  "aoex-acpc-check " 
 .SH NAME
-aoex\-acpc\-check \- Check the catalogue and every reference it makes into the fleet
+aoex\-acpc\-check \- Check the catalogue and every reference it makes into the fleet; `check lab` grades a lab
 .SH SYNOPSIS
-\fBaoex\-acpc\-check\fR [\fB\-\-fleet\-root\fR] [\fB\-\-output\fR] [\fB\-h\fR|\fB\-\-help\fR] 
+\fBaoex\-acpc\-check\fR [\fB\-\-fleet\-root\fR] [\fB\-\-output\fR] [\fB\-h\fR|\fB\-\-help\fR] [\fIsubcommands\fR]
 .SH DESCRIPTION
-Check the catalogue and every reference it makes into the fleet.
+Check the catalogue and every reference it makes into the fleet; `check lab` grades a lab.
 .PP
 THE GATE: check the catalogue (ids, levels, tracks, audiences, prerequisites — another member\*(Aqs through the fleet, certifications, tiers, exams) and every reference into the fleet (families, sources and their anchors, lab and exam commands).
 .PP
@@ -31,3 +31,10 @@ json
 .TP
 \fB\-h\fR, \fB\-\-help\fR
 Print help (see a summary with \*(Aq\-h\*(Aq)
+.SH SUBCOMMANDS
+.TP
+aoex\-acpc\-check\-lab(1)
+Grade a lab by running its check command
+.TP
+aoex\-acpc\-check\-help(1)
+Print this message or the help of the given subcommand(s)

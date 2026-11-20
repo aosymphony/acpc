@@ -1,9 +1,9 @@
 # AO workflow — scenario: certification-and-exams
 #
 # THE CERTIFICATIONS READ AND AN EXAM GRADES: `aoex acpc certification`
-# lists the three certifications and the partner tiers; `exam show` gives an
-# exam's outline and never a question or an answer; `exam draw` gives the
-# same paper for the same seed, without answers; `exam grade` passes a sheet
+# lists the three certifications and the partner tiers; `show exam` gives an
+# exam's outline and never a question or an answer; `draw exam` gives the
+# same paper for the same seed, without answers; `grade exam` passes a sheet
 # whose answers are right and fails one that is not — shown with a small
 # catalogue of the work directory (`--catalogue`) whose answers the scenario
 # knows, so no shipped answer is ever written down here; a practical task
@@ -26,20 +26,20 @@ audience: quick
 tasks:
 - name: certifications-and-tiers
   command: >-
-    aoex acpc certification list --output json > "${WORK}"/certs.json
+    aoex acpc list certifications --output json > "${WORK}"/certs.json
     && python3 -c 'import json,sys; v=json.load(open(sys.argv[1]));
     assert [c["id"] for c in v["certifications"]] == ["AOCP-OPR", "AOCP-ADM", "AOCP-ADV"], v;
     assert any(t["first-level-support"] for t in v["tiers"]), v' "${WORK}"/certs.json
-    && aoex acpc certification show AOCP-ADM > "${WORK}"/adm.txt
+    && aoex acpc show certification AOCP-ADM > "${WORK}"/adm.txt
     && grep -q 'AOCP-OPR' "${WORK}"/adm.txt && grep -q 'AOCP-ADM-EXAM' "${WORK}"/adm.txt
 - name: an-outline-and-a-paper-without-answers
   command: >-
-    aoex acpc exam show AOCP-OPR-EXAM --output json > "${WORK}"/outline.json
+    aoex acpc show exam AOCP-OPR-EXAM --output json > "${WORK}"/outline.json
     && python3 -c 'import json,sys; t=open(sys.argv[1]).read(); v=json.loads(t);
     assert v["passing-score"] == 75 and len(v["practical"]) == 2, v;
     assert "answer" not in t and "choices" not in t, t' "${WORK}"/outline.json
-    && aoex acpc exam draw AOCP-OPR-EXAM --seed 7 --output json > "${WORK}"/p1.json
-    && aoex acpc exam draw AOCP-OPR-EXAM --seed 7 --output json > "${WORK}"/p2.json
+    && aoex acpc draw exam AOCP-OPR-EXAM --seed 7 --output json > "${WORK}"/p1.json
+    && aoex acpc draw exam AOCP-OPR-EXAM --seed 7 --output json > "${WORK}"/p2.json
     && cmp -s "${WORK}"/p1.json "${WORK}"/p2.json
     && python3 -c 'import json,sys; t=open(sys.argv[1]).read(); v=json.loads(t);
     assert len(v["questions"]) == 8 and "answer" not in t, v' "${WORK}"/p1.json
@@ -50,9 +50,9 @@ tasks:
     && printf 'id: T-EXAM\ncertification: T-CERT\ntitle: T\nminutes: 10\npassing-score: 50\ndraws: [{pool: p, questions: 2}]\npools:\n- id: p\n  title: P\n  questions:\n  - {id: q1, q: a, choices: [x, y], answer: 0, explain: e, source: ao-ao/README.md}\n  - {id: q2, q: b, choices: [x, y], answer: 1, explain: e, source: ao-ao/README.md}\npractical: []\n' > "${WORK}"/cat/certification/exams/T-EXAM.yaml
     && printf 'exam: T-EXAM\nseed: 1\nanswers: {q1: a, q2: b}\n' > "${WORK}"/right.yaml
     && printf 'exam: T-EXAM\nseed: 1\nanswers: {q1: b, q2: a}\n' > "${WORK}"/wrong.yaml
-    && aoex acpc --catalogue "${WORK}"/cat exam grade --answers "${WORK}"/right.yaml --output json > "${WORK}"/g1.json
+    && aoex acpc --catalogue "${WORK}"/cat grade exam --answers "${WORK}"/right.yaml --output json > "${WORK}"/g1.json
     && python3 -c 'import json,sys; v=json.load(open(sys.argv[1])); assert v["passed"] and v["score"] == 100, v' "${WORK}"/g1.json
-    && ! aoex acpc --catalogue "${WORK}"/cat exam grade --answers "${WORK}"/wrong.yaml > "${WORK}"/g2.txt
+    && ! aoex acpc --catalogue "${WORK}"/cat grade exam --answers "${WORK}"/wrong.yaml > "${WORK}"/g2.txt
     && grep -q '^FAIL' "${WORK}"/g2.txt && grep -q 'wrong    q1, q2' "${WORK}"/g2.txt
 - name: a-practical-task-grades-like-a-lab
   command: >-

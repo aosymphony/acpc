@@ -13,4 +13,4 @@ topic: providers
 |---|---|
 | the fleet's documents and commands | `check` proves every source and command the catalogue names — the checkouts under `--fleet-root`, else the installation under `$AO_HOME` |
 | actr | the customer courses this catalogue names, read from actr in the fleet |
-| `aoex` | `lab check` and `exam lab` run a lab's check command with it (`--aoex`, `AO_ACPC_AOEX`) |
+| `aoex` | `check lab` and `exam lab` run a lab's check command with it (`--aoex`, `AO_ACPC_AOEX`) |

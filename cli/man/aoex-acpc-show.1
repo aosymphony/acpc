@@ -1,0 +1,29 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH aoex-acpc-show 1  "aoex-acpc-show " 
+.SH NAME
+aoex\-acpc\-show \- Show: curriculum (a course, module or lesson), lab, certification, exam
+.SH SYNOPSIS
+\fBaoex\-acpc\-show\fR [\fB\-h\fR|\fB\-\-help\fR] <\fIsubcommands\fR>
+.SH DESCRIPTION
+Show: curriculum (a course, module or lesson), lab, certification, exam
+.SH OPTIONS
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help
+.SH SUBCOMMANDS
+.TP
+aoex\-acpc\-show\-curriculum(1)
+One course (its outline), module or lesson in full: objectives, families, prerequisites, sources, the lab or the quiz
+.TP
+aoex\-acpc\-show\-lab(1)
+A lab: its setup, tasks and the check that grades it
+.TP
+aoex\-acpc\-show\-certification(1)
+One certification in full: the courses, what is held first, the exam, the validity and how it is renewed
+.TP
+aoex\-acpc\-show\-exam(1)
+Show an exam\*(Aqs outline: time, passing score, question pools and practical tasks
+.TP
+aoex\-acpc\-show\-help(1)
+Print this message or the help of the given subcommand(s)

@@ -78,14 +78,14 @@ tasks:
   # the partner first-level support course as training material: modules,
   # lessons, objectives, labs with their checks, the quiz without answers
   command: >-
-    aoex acpc curriculum outline "${COURSE}"
+    aoex acpc outline curriculum "${COURSE}"
     --out "${DEMO_DOCS}/${COURSE}-outline.md" --output "${OUTPUT}"
 - name: a-practice-paper
   # a paper the seed draws: its questions with their choices, never the
-  # answers (`aoex acpc exam grade --answers <sheet>` grades a filled-in one);
+  # answers (`aoex acpc grade exam --answers <sheet>` grades a filled-in one);
   # text, the paper as a person reads it
   command: >-
-    aoex acpc exam draw "${EXAM}" --seed "${SEED}" --output text
+    aoex acpc draw exam "${EXAM}" --seed "${SEED}" --output text
     > "${DEMO_DOCS}/${EXAM}-paper-${SEED}.txt"
 edges:
 - from: the-partner-plan

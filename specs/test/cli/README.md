@@ -7,7 +7,7 @@ sandbox each, reporting by name — exit 77 from a case means SKIP.
 Scenarios are WORKFLOWS: `wf/<name>.yaml` is the scenario, and the shell
 half is a thin launcher. Every scenario runs in its own `$CASE_TMP` with a
 scratch AO_HOME and AO_DATA (ao-util's lib.sh). `aoex acpc` writes nothing;
-`exam grade` is shown with a small catalogue of the scenario's own whose
+`grade exam` is shown with a small catalogue of the scenario's own whose
 answers it knows — no shipped answer is written into a scenario — and
 `exam lab` runs a practical task's check against a stand-in `aoex`
 (`--aoex`). The check of the catalogue against the fleet (actr's courses

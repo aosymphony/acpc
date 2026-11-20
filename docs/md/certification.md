@@ -16,7 +16,7 @@ kind: reference
 
 A certificate is renewed before it expires by passing the exam of the
 current release line again, or by earning the next level's certification
-(`aoex acpc certification show <id>` says it per certification). The
+(`aoex acpc show certification <id>` says it per certification). The
 courses are actr's (AO…) and acpc's own (AOP121, first-level support); the
 learning paths `partner-operator`, `partner-administrator` and
 `partner-advanced` of the suite (`aoex acds path show <path>`) take them in
@@ -32,7 +32,7 @@ Every exam has two parts, and a candidate passes both.
   give the same paper, so a paper is named by the two and never stored; it
   never carries the answers. The candidate's answer sheet names the exam,
   the seed and an answer per question (`{exam, seed, answers: {<id>:
-  <letter>}}`); `aoex acpc exam grade --answers <sheet>` draws the paper
+  <letter>}}`); `aoex acpc grade exam --answers <sheet>` draws the paper
   again and scores the sheet. It passes when the score reaches the exam's
   passing score.
 - **The practical part.** Every task is done in a directory of the
@@ -47,7 +47,7 @@ Every exam has two parts, and a candidate passes both.
 
 The pools are the exam's own — not the courses' practice quizzes — and every
 answer cites the document it rests on, which `aoex acpc check` proves
-exists. `aoex acpc exam show <exam>` gives the outline, never a question.
+exists. `aoex acpc show exam <exam>` gives the outline, never a question.
 
 ## The partner tiers
 

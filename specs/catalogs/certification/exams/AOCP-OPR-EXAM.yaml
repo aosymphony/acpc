@@ -1,6 +1,6 @@
 # THE OPERATOR EXAM (AOCP-OPR). The written part: a paper drawn by a seed
-# (`aoex acpc exam draw AOCP-OPR-EXAM --seed N`) from the two pools, graded
-# against the passing score (`aoex acpc exam grade --answers <sheet>`). The
+# (`aoex acpc draw exam AOCP-OPR-EXAM --seed N`) from the two pools, graded
+# against the passing score (`aoex acpc grade exam --answers <sheet>`). The
 # practical part: every task passes its check (`aoex acpc exam lab
 # AOCP-OPR-EXAM <task>`). The pools are the exam's own — not the courses'
 # practice quizzes — and every answer cites where it is written.

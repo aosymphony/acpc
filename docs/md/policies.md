@@ -14,6 +14,6 @@ topic: policies
 - The other commands are subcommand-first verbs; a policy of one holds no parameter, and a parameter given is refused (`unknown key … not a parameter of <command>`).
 
 ```sh
-aoex acpc policy set --command check --name check --output json   # change check's default policy (merged)
-aoex acpc policy get --command check --name check
+aoex acpc set policy --command check --name check --output json   # change check's default policy (merged)
+aoex acpc get policy --command check --name check
 ```

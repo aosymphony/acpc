@@ -5,13 +5,13 @@ topic: results
 
 # ACPC results
 
-*What a run of AO Academy partner certification leaves behind for a person, in the three classes of results: outputs, statuses and events. The GUI shows them in Results; `aoex acpc results list | show | open` reads them.*
+*What a run of AO Academy partner certification leaves behind for a person, in the three classes of results: outputs, statuses and events. The GUI shows them in Results; `aoex acpc list | show | open results` reads them.*
 
 ## Outputs
 
 | Command | Result | Where |
 |---|---|---|
-| `curriculum outline <course> --out FILE` | **the course outline** (Markdown) | `--out` |
+| `outline curriculum <course> --out FILE` | **the course outline** (Markdown) | `--out` |
 | `certification plan <certification|tier> --out FILE` | **the certification plan** (Markdown) | `--out` |
 
 - They are declared in `specs/run/results.yaml` and folded into the cards' `results:`.
@@ -21,8 +21,8 @@ topic: results
 ## Statuses
 
 - **check** — the gate: errors exit 1, warnings are listed.
-- **lab check** — a lab graded: pass exits 0, fail 1.
-- **exam grade** — an answer sheet graded: the score and the questions wrong or missing; pass exits 0, fail 1.
+- **check lab** — a lab graded: pass exits 0, fail 1.
+- **grade exam** — an answer sheet graded: the score and the questions wrong or missing; pass exits 0, fail 1.
 - **exam lab** — a practical task graded: pass exits 0, fail 1.
 
 ## Events

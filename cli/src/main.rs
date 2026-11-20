@@ -6,9 +6,9 @@
 //! The catalogue (specs/catalogs) and the video scripts (specs/video) are
 //! compiled into acpc-lib; `--catalogue DIR` reads another copy (a checkout's
 //! specs/catalogs while it is being edited). Every verb reads only, except
-//! the graders (`lab check`, `exam lab`), which run one
+//! the graders (`check lab`, `exam lab`), which run one
 //! read-only aoex command of the family they teach, and the documents
-//! (`curriculum outline`, `certification plan`), which write the file their
+//! (`outline curriculum`, `certification plan`), which write the file their
 //! `--out` names.
 
 use std::path::{Path, PathBuf};
@@ -40,12 +40,24 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Top {
-    /// The curriculum: courses, modules and lessons.
-    Curriculum {
+    /// List: curriculums (the courses or their lessons), certifications.
+    List {
         #[command(subcommand)]
-        command: CurriculumCmd,
+        command: ListCmd,
     },
-    /// Check the catalogue and every reference it makes into the fleet.
+    /// Show: curriculum (a course, module or lesson), lab, certification,
+    /// exam.
+    Show {
+        #[command(subcommand)]
+        command: ShowCmd,
+    },
+    /// Write a document: curriculum (a course's outline).
+    Outline {
+        #[command(subcommand)]
+        command: OutlineCmd,
+    },
+    /// Check the catalogue and every reference it makes into the fleet;
+    /// `check lab` grades a lab.
     ///
     /// THE GATE: check the catalogue (ids, levels, tracks, audiences,
     /// prerequisites — another member's through the fleet, certifications, tiers, exams) and every
@@ -55,7 +67,10 @@ enum Top {
     /// The fleet is a directory of checkouts with `--fleet-root`
     /// (`<dir>/ao-prot/docs/md/…`), else the installation
     /// (`$AO_HOME/prot/docs/md/…`). Errors exit 1; warnings are listed.
+    #[command(args_conflicts_with_subcommands = true)]
     Check {
+        #[command(subcommand)]
+        command: Option<CheckCmd>,
         /// A directory of fleet checkouts (`<dir>/*`); empty = the
         /// installed families under $AO_HOME.
         #[arg(long, value_name = "FLEET_ROOT")]
@@ -64,18 +79,22 @@ enum Top {
         #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
         output: Output,
     },
-    /// The labs: what to prepare and do, and the check that grades them.
-    Lab {
+    /// Draw: exam (a paper drawn by its seed).
+    Draw {
         #[command(subcommand)]
-        command: LabCmd,
+        command: DrawCmd,
     },
-    /// The certifications and the partner tiers.
+    /// Grade: exam (an answer sheet).
+    Grade {
+        #[command(subcommand)]
+        command: GradeCmd,
+    },
+    /// The certifications: the certification plan.
     Certification {
         #[command(subcommand)]
         command: CertificationCmd,
     },
-    /// The exams: the outline, a paper drawn by its seed, the grading of an
-    /// answer sheet, the grading of a practical task.
+    /// The exams: the grading of a practical task.
     Exam {
         #[command(subcommand)]
         command: ExamCmd,
@@ -95,7 +114,7 @@ enum Top {
 }
 
 #[derive(Subcommand)]
-enum CurriculumCmd {
+enum ListCmd {
     /// List the courses by level, or their lessons.
     ///
     /// The courses by level, one line each: code, track, lessons, minutes,
@@ -104,7 +123,7 @@ enum CurriculumCmd {
     /// Filters combine: `--level operator --track protection`;
     /// `--audience partner` keeps what is for partners (a lesson's own
     /// audience, else its course's).
-    List {
+    Curriculums {
         /// Only this level.
         #[arg(long, value_name = "LEVEL")]
         level: Option<String>,
@@ -121,9 +140,22 @@ enum CurriculumCmd {
         #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
         output: Output,
     },
+    /// List the certifications and the partner tiers.
+    ///
+    /// The certifications (level, exam, courses, validity) and the partner
+    /// tiers (the certified people each needs, first-level support).
+    Certifications {
+        /// text for a person, json for a program.
+        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
+        output: Output,
+    },
+}
+
+#[derive(Subcommand)]
+enum ShowCmd {
     /// One course (its outline), module or lesson in full: objectives,
     /// families, prerequisites, sources, the lab or the quiz.
-    Show {
+    Curriculum {
         /// A course code, a module id or a lesson id.
         #[arg(value_name = "ID")]
         id: String,
@@ -131,6 +163,43 @@ enum CurriculumCmd {
         #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
         output: Output,
     },
+    /// A lab: its setup, tasks and the check that grades it.
+    Lab {
+        /// The lab lesson's id.
+        #[arg(value_name = "ID")]
+        id: String,
+        /// text for a person, json for a program.
+        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
+        output: Output,
+    },
+    /// One certification in full: the courses, what is held first, the
+    /// exam, the validity and how it is renewed.
+    Certification {
+        /// The certification's id (AOCP-OPR, AOCP-ADM, AOCP-ADV).
+        #[arg(value_name = "CERTIFICATION")]
+        certification: String,
+        /// text for a person, json for a program.
+        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
+        output: Output,
+    },
+    /// Show an exam's outline: time, passing score, question pools and
+    /// practical tasks.
+    ///
+    /// An exam's outline: the time, the passing score, how many questions
+    /// each pool gives, the practical tasks and their checks — never a
+    /// question or an answer.
+    Exam {
+        /// The exam's id (AOCP-OPR-EXAM …).
+        #[arg(value_name = "EXAM")]
+        exam: String,
+        /// text for a person, json for a program.
+        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
+        output: Output,
+    },
+}
+
+#[derive(Subcommand)]
+enum OutlineCmd {
     /// Write a course as a document: its modules and lessons with their
     /// objectives, families and sources, every lab's setup, tasks and
     /// check, every quiz's questions — never an answer.
@@ -138,7 +207,7 @@ enum CurriculumCmd {
     /// The training material of one course as Markdown, for the trainer who
     /// teaches it and the learner who works through it. `--out` writes it
     /// to a file (default: printed).
-    Outline {
+    Curriculum {
         /// The course's code (AOP121).
         #[arg(value_name = "COURSE")]
         course: String,
@@ -153,16 +222,7 @@ enum CurriculumCmd {
 }
 
 #[derive(Subcommand)]
-enum LabCmd {
-    /// A lab: its setup, tasks and the check that grades it.
-    Show {
-        /// The lab lesson's id.
-        #[arg(value_name = "ID")]
-        id: String,
-        /// text for a person, json for a program.
-        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
-        output: Output,
-    },
+enum CheckCmd {
     /// Grade a lab by running its check command.
     ///
     /// GRADE a lab: run its check command and compare the exit status (and
@@ -171,7 +231,7 @@ enum LabCmd {
     /// The command runs through `sh -c` with LAB set to the lab directory
     /// (`--lab-dir`, default $AO_DATA/acpc/labs/<id>); `--aoex` puts that
     /// aoex first on PATH. `--dry-run` prints the command and runs nothing.
-    Check {
+    Lab {
         /// The lab lesson's id.
         #[arg(value_name = "ID")]
         id: String,
@@ -191,28 +251,44 @@ enum LabCmd {
     },
 }
 
+#[derive(Subcommand)]
+enum DrawCmd {
+    /// Draw a paper: the questions the seed picks from every pool, with
+    /// their choices, never the answers. The same exam and seed give the
+    /// same paper, so a paper is named by the two and never stored.
+    Exam {
+        /// The exam's id.
+        #[arg(value_name = "EXAM")]
+        exam: String,
+        /// The paper's seed (the proctor chooses it).
+        #[arg(long, value_name = "SEED")]
+        seed: u64,
+        /// text for a person, json for a program.
+        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
+        output: Output,
+    },
+}
+
+#[derive(Subcommand)]
+enum GradeCmd {
+    /// Grade an answer sheet against the exam paper it names.
+    ///
+    /// GRADE an answer sheet — `{exam, seed, answers: {<question id>:
+    /// <letter or index>}}` (YAML or JSON) — against the paper it names:
+    /// the score, the questions answered wrong or not at all; pass (the
+    /// score reaches the passing score) exits 0, fail 1.
+    Exam {
+        /// The answer sheet.
+        #[arg(long, value_name = "ANSWERS")]
+        answers: PathBuf,
+        /// text for a person, json for a program.
+        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
+        output: Output,
+    },
+}
 
 #[derive(Subcommand)]
 enum CertificationCmd {
-    /// List the certifications and the partner tiers.
-    ///
-    /// The certifications (level, exam, courses, validity) and the partner
-    /// tiers (the certified people each needs, first-level support).
-    List {
-        /// text for a person, json for a program.
-        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
-        output: Output,
-    },
-    /// One certification in full: the courses, what is held first, the
-    /// exam, the validity and how it is renewed.
-    Show {
-        /// The certification's id (AOCP-OPR, AOCP-ADM, AOCP-ADV).
-        #[arg(value_name = "CERTIFICATION")]
-        certification: String,
-        /// text for a person, json for a program.
-        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
-        output: Output,
-    },
     /// Write the certification plan of a certification or a partner tier
     /// as a document.
     ///
@@ -249,48 +325,6 @@ enum CertificationCmd {
 
 #[derive(Subcommand)]
 enum ExamCmd {
-    /// Show an exam's outline: time, passing score, question pools and
-    /// practical tasks.
-    ///
-    /// An exam's outline: the time, the passing score, how many questions
-    /// each pool gives, the practical tasks and their checks — never a
-    /// question or an answer.
-    Show {
-        /// The exam's id (AOCP-OPR-EXAM …).
-        #[arg(value_name = "EXAM")]
-        exam: String,
-        /// text for a person, json for a program.
-        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
-        output: Output,
-    },
-    /// Draw a paper: the questions the seed picks from every pool, with
-    /// their choices, never the answers. The same exam and seed give the
-    /// same paper, so a paper is named by the two and never stored.
-    Draw {
-        /// The exam's id.
-        #[arg(value_name = "EXAM")]
-        exam: String,
-        /// The paper's seed (the proctor chooses it).
-        #[arg(long, value_name = "SEED")]
-        seed: u64,
-        /// text for a person, json for a program.
-        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
-        output: Output,
-    },
-    /// Grade an answer sheet against the exam paper it names.
-    ///
-    /// GRADE an answer sheet — `{exam, seed, answers: {<question id>:
-    /// <letter or index>}}` (YAML or JSON) — against the paper it names:
-    /// the score, the questions answered wrong or not at all; pass (the
-    /// score reaches the passing score) exits 0, fail 1.
-    Grade {
-        /// The answer sheet.
-        #[arg(long, value_name = "ANSWERS")]
-        answers: PathBuf,
-        /// text for a person, json for a program.
-        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
-        output: Output,
-    },
     /// Grade a practical exam task like a lab, by running its check command.
     ///
     /// GRADE a practical task of an exam like a lab: its check command with
@@ -319,10 +353,9 @@ enum ExamCmd {
     },
 }
 
-
 fn main() -> ExitCode {
-    // THE SHARED PARSER (every family binary): the fleet policy (policy set |
-    // get, --policy P | none, the default policy), an empty value = not given
+    // THE SHARED PARSER (every family binary): the fleet policy (set policy |
+    // get policy, --policy P | none, the default policy), an empty value = not given
     let cli = command_spec::clap_bridge::parse_nested_help::<Cli>();
     match run(cli) {
         Ok(true) => ExitCode::SUCCESS,
@@ -349,28 +382,28 @@ fn run(cli: Cli) -> Result<bool, String> {
         None => acpc_lib::catalogue(),
     };
     match cli.command {
-        Top::Curriculum { command: CurriculumCmd::List { level, track, audience, lessons, output } } => {
+        Top::List { command: ListCmd::Curriculums { level, track, audience, lessons, output } } => {
             render::list(&cat, level, track, audience, lessons, output)
         }
-        Top::Curriculum { command: CurriculumCmd::Show { id, output } } => render::show(&cat, &id, output),
-        Top::Curriculum { command: CurriculumCmd::Outline { course, out, output } } => {
+        Top::Show { command: ShowCmd::Curriculum { id, output } } => render::show(&cat, &id, output),
+        Top::Outline { command: OutlineCmd::Curriculum { course, out, output } } => {
             document::curriculum_outline(&cat, &course, out.as_deref(), output)
         }
-        Top::Check { fleet_root, output } => render::do_check(&cat, &render::fleet_of(fleet_root.as_deref()), output),
-        Top::Lab { command: LabCmd::Show { id, output } } => render::lab_show(&cat, &id, output),
-        Top::Lab { command: LabCmd::Check { id, lab_dir, aoex, dry_run, output } } => {
+        Top::Check { command: None, fleet_root, output } => render::do_check(&cat, &render::fleet_of(fleet_root.as_deref()), output),
+        Top::Show { command: ShowCmd::Lab { id, output } } => render::lab_show(&cat, &id, output),
+        Top::Check { command: Some(CheckCmd::Lab { id, lab_dir, aoex, dry_run, output }), .. } => {
             render::lab_check(&cat, &id, lab_dir, aoex.as_deref(), dry_run, output)
         }
-        Top::Certification { command: CertificationCmd::List { output } } => render::certification_list(&cat, output),
-        Top::Certification { command: CertificationCmd::Show { certification, output } } => {
+        Top::List { command: ListCmd::Certifications { output } } => render::certification_list(&cat, output),
+        Top::Show { command: ShowCmd::Certification { certification, output } } => {
             render::certification_show(&cat, &certification, output)
         }
         Top::Certification { command: CertificationCmd::Plan { certification, fleet_root, out, output } } => {
             document::certification_plan(&cat, &certification, &render::fleet_of(fleet_root.as_deref()), out.as_deref(), output)
         }
-        Top::Exam { command: ExamCmd::Show { exam, output } } => render::exam_show(&cat, &exam, output),
-        Top::Exam { command: ExamCmd::Draw { exam, seed, output } } => render::exam_draw(&cat, &exam, seed, output),
-        Top::Exam { command: ExamCmd::Grade { answers, output } } => render::exam_grade(&cat, &answers, output),
+        Top::Show { command: ShowCmd::Exam { exam, output } } => render::exam_show(&cat, &exam, output),
+        Top::Draw { command: DrawCmd::Exam { exam, seed, output } } => render::exam_draw(&cat, &exam, seed, output),
+        Top::Grade { command: GradeCmd::Exam { answers, output } } => render::exam_grade(&cat, &answers, output),
         Top::Exam { command: ExamCmd::Lab { exam, task, lab_dir, aoex, dry_run, output } } => {
             render::exam_lab(&cat, &exam, &task, lab_dir, aoex.as_deref(), dry_run, output)
         }
