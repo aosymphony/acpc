@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # check.sh — standalone shell form of ../../../specs/run/wf/atomic/check.yaml.
-# Check the catalogue and every reference it makes into the fleet
+# Check the catalogue and every reference it makes into the fleet;
+# `check lab` grades a lab
 # 1 step(s).
 # Optional (--flag, or environment variable): --workflow, --workload,
 # --fleet-root, --output, --time-limit, --memory-limit

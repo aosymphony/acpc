@@ -2,24 +2,23 @@
 # — do not edit; regenerate. An ATOMIC command's card (user-ruled 2026-10-01):
 # one step, the compiled command itself, so it runs under a workflow engine
 # (and a workload engine's resource control) like every other command.
-name: curriculum list
+name: show curriculum
 kind: atomic
 group: execute
 description: |-
-  List the courses by level, or their lessons
+  One course (its outline), module or lesson in full: objectives, families, prerequisites, sources, the lab or the quiz
 runner: shell
+parameters:
+  ID: {required: true}
 variables:
   WORKFLOW: 'wfen'  # wfen | queue — the workflow engine that runs this card
   WORKLOAD: 'wlen'  # wlen | slurm — the workload engine that places its work
-  AUDIENCE: ''  # Only courses and lessons for this audience
-  LESSONS: 'false'  # List the lessons, not the courses — true | false
-  LEVEL: ''  # Only this level
   OUTPUT: 'text'  # text for a person, json for a program — text | json
-  TRACK: ''  # Only this track
+  ID: ''  # A course code, a module id or a lesson id
   TIME_LIMIT: ''  # the step's time limit (90s, 30m, 2h); empty = none — wlen ends the step at it
   MEMORY_LIMIT: ''  # the step's memory limit (512MiB, 8GiB); empty = none
 tasks:
-- name: list
+- name: curriculum
   command: >-
-    aoex acpc curriculum list --audience "${AUDIENCE}" --lessons "${LESSONS}" --level "${LEVEL}" --output "${OUTPUT}" --track "${TRACK}"
+    aoex acpc show curriculum "${ID}" --output "${OUTPUT}"
   constraints: {time: '${TIME_LIMIT}', memory: '${MEMORY_LIMIT}'}

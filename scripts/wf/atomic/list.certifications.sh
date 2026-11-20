@@ -1,16 +1,12 @@
 #!/usr/bin/env bash
-# exam show.sh — standalone shell form of ../../../specs/run/wf/atomic/exam.show.yaml.
-# Show an exam's outline: time, passing score, question pools and
-# practical tasks
+# list certifications.sh — standalone shell form of ../../../specs/run/wf/atomic/list.certifications.yaml.
+# List the certifications and the partner tiers
 # 1 step(s).
-# Required (export as environment variables): EXAM
 # Optional (--flag, or environment variable): --workflow, --workload,
 # --output, --time-limit, --memory-limit
 # Generated from the wfen workflow by ao/gen-wf-scripts.py — edit the yaml.
 
 set -euo pipefail
-
-: "${EXAM:?required — set the EXAM environment variable}"
 
 WORKFLOW="${WORKFLOW:-wfen}"
 WORKLOAD="${WORKLOAD:-wlen}"
@@ -32,7 +28,7 @@ done
 
 log() { printf '[%s] %s\n' "$(date -u +%FT%TZ)" "$*" >&2; }
 
-log "Step 1/1: show"
-${TIME_LIMIT:+timeout ${TIME_LIMIT}} aoex acpc exam show "${EXAM}" --output "${OUTPUT}"
+log "Step 1/1: certifications"
+${TIME_LIMIT:+timeout ${TIME_LIMIT}} aoex acpc list certifications --output "${OUTPUT}"
 
-log "exam show complete."
+log "list certifications complete."

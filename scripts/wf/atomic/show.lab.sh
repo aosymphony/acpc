@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# lab show.sh — standalone shell form of ../../../specs/run/wf/atomic/lab.show.yaml.
+# show lab.sh — standalone shell form of ../../../specs/run/wf/atomic/show.lab.yaml.
 # A lab: its setup, tasks and the check that grades it
 # 1 step(s).
 # Required (export as environment variables): ID
@@ -31,7 +31,7 @@ done
 
 log() { printf '[%s] %s\n' "$(date -u +%FT%TZ)" "$*" >&2; }
 
-log "Step 1/1: show"
-${TIME_LIMIT:+timeout ${TIME_LIMIT}} aoex acpc lab show "${ID}" --output "${OUTPUT}"
+log "Step 1/1: lab"
+${TIME_LIMIT:+timeout ${TIME_LIMIT}} aoex acpc show lab "${ID}" --output "${OUTPUT}"
 
-log "lab show complete."
+log "show lab complete."

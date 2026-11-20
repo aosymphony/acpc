@@ -1,21 +1,22 @@
 #!/usr/bin/env bash
-# policy set.sh — standalone shell form of ../../../specs/run/wf/atomic/policy.set.yaml.
-# Set a parameter policy as its next version
+# check lab.sh — standalone shell form of ../../../specs/run/wf/atomic/check.lab.yaml.
+# Grade a lab by running its check command
 # 1 step(s).
-# Required (export as environment variables): COMMAND, NAME
+# Required (export as environment variables): ID
 # Optional (--flag, or environment variable): --workflow, --workload,
-# --description, --dry-run, --time-limit, --memory-limit
+# --aoex, --dry-run, --lab-dir, --output, --time-limit, --memory-limit
 # Generated from the wfen workflow by ao/gen-wf-scripts.py — edit the yaml.
 
 set -euo pipefail
 
-: "${COMMAND:?required — set the COMMAND environment variable}"
-: "${NAME:?required — set the NAME environment variable}"
+: "${ID:?required — set the ID environment variable}"
 
 WORKFLOW="${WORKFLOW:-wfen}"
 WORKLOAD="${WORKLOAD:-wlen}"
-DESCRIPTION="${DESCRIPTION:-}"
+AOEX="${AOEX:-}"
 DRY_RUN="${DRY_RUN:-false}"
+LAB_DIR="${LAB_DIR:-}"
+OUTPUT="${OUTPUT:-text}"
 TIME_LIMIT="${TIME_LIMIT:-}"
 MEMORY_LIMIT="${MEMORY_LIMIT:-}"
 
@@ -23,8 +24,10 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --workflow) WORKFLOW="$2"; shift 2 ;;
     --workload) WORKLOAD="$2"; shift 2 ;;
-    --description) DESCRIPTION="$2"; shift 2 ;;
+    --aoex) AOEX="$2"; shift 2 ;;
     --dry-run) DRY_RUN="$2"; shift 2 ;;
+    --lab-dir) LAB_DIR="$2"; shift 2 ;;
+    --output) OUTPUT="$2"; shift 2 ;;
     --time-limit) TIME_LIMIT="$2"; shift 2 ;;
     --memory-limit) MEMORY_LIMIT="$2"; shift 2 ;;
     -h | --help) grep "^# " "$0" | sed "s/^# //"; exit 0 ;;
@@ -34,7 +37,7 @@ done
 
 log() { printf '[%s] %s\n' "$(date -u +%FT%TZ)" "$*" >&2; }
 
-log "Step 1/1: set"
-${TIME_LIMIT:+timeout ${TIME_LIMIT}} aoex acpc policy set --command "${COMMAND}" --description "${DESCRIPTION}" --dry-run "${DRY_RUN}" --name "${NAME}"
+log "Step 1/1: lab"
+${TIME_LIMIT:+timeout ${TIME_LIMIT}} aoex acpc check lab "${ID}" --aoex "${AOEX}" --dry-run "${DRY_RUN}" --lab-dir "${LAB_DIR}" --output "${OUTPUT}"
 
-log "policy set complete."
+log "check lab complete."

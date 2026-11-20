@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
-# exam grade.sh — standalone shell form of ../../../specs/run/wf/atomic/exam.grade.yaml.
-# Grade an answer sheet against the exam paper it names
+# show certification.sh — standalone shell form of ../../../specs/run/wf/atomic/show.certification.yaml.
+# One certification in full: the courses, what is held first, the
+# exam, the validity and how it is renewed
 # 1 step(s).
-# Required (export as environment variables): ANSWERS
+# Required (export as environment variables): CERTIFICATION
 # Optional (--flag, or environment variable): --workflow, --workload,
 # --output, --time-limit, --memory-limit
 # Generated from the wfen workflow by ao/gen-wf-scripts.py — edit the yaml.
 
 set -euo pipefail
 
-: "${ANSWERS:?required — set the ANSWERS environment variable}"
+: "${CERTIFICATION:?required — set the CERTIFICATION environment variable}"
 
 WORKFLOW="${WORKFLOW:-wfen}"
 WORKLOAD="${WORKLOAD:-wlen}"
@@ -31,7 +32,7 @@ done
 
 log() { printf '[%s] %s\n' "$(date -u +%FT%TZ)" "$*" >&2; }
 
-log "Step 1/1: grade"
-${TIME_LIMIT:+timeout ${TIME_LIMIT}} aoex acpc exam grade --answers "${ANSWERS}" --output "${OUTPUT}"
+log "Step 1/1: certification"
+${TIME_LIMIT:+timeout ${TIME_LIMIT}} aoex acpc show certification "${CERTIFICATION}" --output "${OUTPUT}"
 
-log "exam grade complete."
+log "show certification complete."

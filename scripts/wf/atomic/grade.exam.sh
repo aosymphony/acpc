@@ -1,18 +1,15 @@
 #!/usr/bin/env bash
-# exam draw.sh — standalone shell form of ../../../specs/run/wf/atomic/exam.draw.yaml.
-# Draw a paper: the questions the seed picks from every pool, with
-# their choices, never the answers. The same exam and seed give the
-# same paper, so a paper is named by the two and never stored
+# grade exam.sh — standalone shell form of ../../../specs/run/wf/atomic/grade.exam.yaml.
+# Grade an answer sheet against the exam paper it names
 # 1 step(s).
-# Required (export as environment variables): SEED, EXAM
+# Required (export as environment variables): ANSWERS
 # Optional (--flag, or environment variable): --workflow, --workload,
 # --output, --time-limit, --memory-limit
 # Generated from the wfen workflow by ao/gen-wf-scripts.py — edit the yaml.
 
 set -euo pipefail
 
-: "${SEED:?required — set the SEED environment variable}"
-: "${EXAM:?required — set the EXAM environment variable}"
+: "${ANSWERS:?required — set the ANSWERS environment variable}"
 
 WORKFLOW="${WORKFLOW:-wfen}"
 WORKLOAD="${WORKLOAD:-wlen}"
@@ -34,7 +31,7 @@ done
 
 log() { printf '[%s] %s\n' "$(date -u +%FT%TZ)" "$*" >&2; }
 
-log "Step 1/1: draw"
-${TIME_LIMIT:+timeout ${TIME_LIMIT}} aoex acpc exam draw "${EXAM}" --output "${OUTPUT}" --seed "${SEED}"
+log "Step 1/1: exam"
+${TIME_LIMIT:+timeout ${TIME_LIMIT}} aoex acpc grade exam --answers "${ANSWERS}" --output "${OUTPUT}"
 
-log "exam draw complete."
+log "grade exam complete."

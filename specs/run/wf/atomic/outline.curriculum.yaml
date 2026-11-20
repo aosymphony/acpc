@@ -2,22 +2,28 @@
 # — do not edit; regenerate. An ATOMIC command's card (user-ruled 2026-10-01):
 # one step, the compiled command itself, so it runs under a workflow engine
 # (and a workload engine's resource control) like every other command.
-name: policy get
+name: outline curriculum
 kind: atomic
-group: govern
+group: execute
 description: |-
-  Show the stored policies, or one of them by name
+  Write a course as a document: its modules and lessons with their objectives, families and sources, every lab's setup, tasks and check, every quiz's questions — never an answer
 runner: shell
+parameters:
+  COURSE: {required: true}
+results:
+- kind: curriculum
+  path: '${OUTPUT_FILE}'
+  title: 'course outline'
 variables:
   WORKFLOW: 'wfen'  # wfen | queue — the workflow engine that runs this card
   WORKLOAD: 'wlen'  # wlen | slurm — the workload engine that places its work
-  COMMAND: ''  # One command's policies (a policy is keyed by command and name): with --name the one policy, alone every policy of the command
-  JSON: 'false'  # Machine-readable: one JSON object (`{family, policies: […]}`) — true | false
-  NAME: ''  # One policy: `name`, or `name@version` for a kept version (none = every stored policy; without --command every command's of that name — `--name default` shows every command's default policy, each named like its command)
+  OUTPUT_FILE: ''  # The file to write the document to (its directory is made); empty = printed
+  OUTPUT: 'text'  # text for a person, json for a program — text | json
+  COURSE: ''  # The course's code (AOP121)
   TIME_LIMIT: ''  # the step's time limit (90s, 30m, 2h); empty = none — wlen ends the step at it
   MEMORY_LIMIT: ''  # the step's memory limit (512MiB, 8GiB); empty = none
 tasks:
-- name: get
+- name: curriculum
   command: >-
-    aoex acpc policy get --command "${COMMAND}" --json "${JSON}" --name "${NAME}"
+    aoex acpc outline curriculum "${COURSE}" --out "${OUTPUT_FILE}" --output "${OUTPUT}"
   constraints: {time: '${TIME_LIMIT}', memory: '${MEMORY_LIMIT}'}

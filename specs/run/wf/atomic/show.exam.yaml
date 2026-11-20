@@ -2,28 +2,23 @@
 # — do not edit; regenerate. An ATOMIC command's card (user-ruled 2026-10-01):
 # one step, the compiled command itself, so it runs under a workflow engine
 # (and a workload engine's resource control) like every other command.
-name: curriculum outline
+name: show exam
 kind: atomic
 group: execute
 description: |-
-  Write a course as a document: its modules and lessons with their objectives, families and sources, every lab's setup, tasks and check, every quiz's questions — never an answer
+  Show an exam's outline: time, passing score, question pools and practical tasks
 runner: shell
 parameters:
-  COURSE: {required: true}
-results:
-- kind: curriculum
-  path: '${OUTPUT_FILE}'
-  title: 'course outline'
+  EXAM: {required: true}
 variables:
   WORKFLOW: 'wfen'  # wfen | queue — the workflow engine that runs this card
   WORKLOAD: 'wlen'  # wlen | slurm — the workload engine that places its work
-  OUTPUT_FILE: ''  # The file to write the document to (its directory is made); empty = printed
   OUTPUT: 'text'  # text for a person, json for a program — text | json
-  COURSE: ''  # The course's code (AOP121)
+  EXAM: ''  # The exam's id (AOCP-OPR-EXAM …)
   TIME_LIMIT: ''  # the step's time limit (90s, 30m, 2h); empty = none — wlen ends the step at it
   MEMORY_LIMIT: ''  # the step's memory limit (512MiB, 8GiB); empty = none
 tasks:
-- name: outline
+- name: exam
   command: >-
-    aoex acpc curriculum outline "${COURSE}" --out "${OUTPUT_FILE}" --output "${OUTPUT}"
+    aoex acpc show exam "${EXAM}" --output "${OUTPUT}"
   constraints: {time: '${TIME_LIMIT}', memory: '${MEMORY_LIMIT}'}

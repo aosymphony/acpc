@@ -6,7 +6,7 @@ name: check
 kind: atomic
 group: execute
 description: |-
-  Check the catalogue and every reference it makes into the fleet
+  Check the catalogue and every reference it makes into the fleet; `check lab` grades a lab
 runner: shell
 variables:
   WORKFLOW: 'wfen'  # wfen | queue — the workflow engine that runs this card

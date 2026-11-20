@@ -1,20 +1,18 @@
 #!/usr/bin/env bash
-# curriculum show.sh — standalone shell form of ../../../specs/run/wf/atomic/curriculum.show.yaml.
-# One course (its outline), module or lesson in full: objectives,
-# families, prerequisites, sources, the lab or the quiz
+# get policy.sh — standalone shell form of ../../../specs/run/wf/atomic/get.policy.yaml.
+# Show the stored policies, or one of them by name
 # 1 step(s).
-# Required (export as environment variables): ID
 # Optional (--flag, or environment variable): --workflow, --workload,
-# --output, --time-limit, --memory-limit
+# --command, --json, --name, --time-limit, --memory-limit
 # Generated from the wfen workflow by ao/gen-wf-scripts.py — edit the yaml.
 
 set -euo pipefail
 
-: "${ID:?required — set the ID environment variable}"
-
 WORKFLOW="${WORKFLOW:-wfen}"
 WORKLOAD="${WORKLOAD:-wlen}"
-OUTPUT="${OUTPUT:-text}"
+COMMAND="${COMMAND:-}"
+JSON="${JSON:-false}"
+NAME="${NAME:-}"
 TIME_LIMIT="${TIME_LIMIT:-}"
 MEMORY_LIMIT="${MEMORY_LIMIT:-}"
 
@@ -22,7 +20,9 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --workflow) WORKFLOW="$2"; shift 2 ;;
     --workload) WORKLOAD="$2"; shift 2 ;;
-    --output) OUTPUT="$2"; shift 2 ;;
+    --command) COMMAND="$2"; shift 2 ;;
+    --json) JSON="$2"; shift 2 ;;
+    --name) NAME="$2"; shift 2 ;;
     --time-limit) TIME_LIMIT="$2"; shift 2 ;;
     --memory-limit) MEMORY_LIMIT="$2"; shift 2 ;;
     -h | --help) grep "^# " "$0" | sed "s/^# //"; exit 0 ;;
@@ -32,7 +32,7 @@ done
 
 log() { printf '[%s] %s\n' "$(date -u +%FT%TZ)" "$*" >&2; }
 
-log "Step 1/1: show"
-${TIME_LIMIT:+timeout ${TIME_LIMIT}} aoex acpc curriculum show "${ID}" --output "${OUTPUT}"
+log "Step 1/1: policy"
+${TIME_LIMIT:+timeout ${TIME_LIMIT}} aoex acpc get policy --command "${COMMAND}" --json "${JSON}" --name "${NAME}"
 
-log "curriculum show complete."
+log "get policy complete."
