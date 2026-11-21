@@ -104,7 +104,7 @@ practical:
     - mkdir -p ${LAB}
     - aoex util testdata --target ${LAB}/src --size 200M --files 5000 --seed 1 --need-free-gb 1
     tasks:
-    - aoex prot backup --source ${LAB}/src --target ${LAB}/chain --mode full
+    - aoex prot backup --source ${LAB}/src --source-type fs --target ${LAB}/chain --target-type fs --target-copy-policy none --mode full
     - aoex pkmg check chain --source ${LAB}/chain
     check:
       command: aoex pkmg check chain --source ${LAB}/chain
