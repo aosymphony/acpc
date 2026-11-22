@@ -354,6 +354,8 @@ enum ExamCmd {
 }
 
 fn main() -> ExitCode {
+    // the release this binary was built from: `--version`, `info`, the GUI
+    command_spec::release_main!();
     // THE SHARED PARSER (every family binary): the fleet policy (set policy |
     // get policy, --policy P | none, the default policy), an empty value = not given
     let cli = command_spec::clap_bridge::parse_nested_help::<Cli>();
