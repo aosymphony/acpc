@@ -7,3 +7,4 @@
 # TIER ∈ single | journey | subcommand, + `-fake` when the scenario runs
 # against a stand-in rather than the real component.
 certification-and-exams  single  wf/certification-and-exams.yaml
+curriculum-and-labs      single  wf/curriculum-and-labs.yaml

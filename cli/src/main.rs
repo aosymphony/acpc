@@ -472,6 +472,149 @@ mod tests {
         }
     }
 
+    /// One call of the compiled command against the compiled-in catalogue.
+    fn go(args: &[&str]) -> Result<bool, String> {
+        let argv = ["aoex-acpc"].iter().chain(args).copied();
+        run(Cli::try_parse_from(argv).map_err(|e| e.to_string())?)
+    }
+
+    fn scratch(name: &str) -> PathBuf {
+        let d = std::env::temp_dir().join(format!("acpc-unit-{}-{name}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        d
+    }
+
+    // tests: list curricula
+    #[test]
+    fn list_curricula_lists_the_partner_course_and_refuses_an_unknown_level() {
+        assert_eq!(go(&["list", "curricula", "--output", "json"]), Ok(true));
+        assert_eq!(go(&["list", "curricula", "--lessons", "--level", "operator", "--audience", "partner"]), Ok(true));
+        let e = go(&["list", "curricula", "--level", "no-such-level"]).expect_err("an unknown level is refused");
+        assert!(e.contains("no-such-level"), "{e}");
+        let cat = acpc_lib::catalogue();
+        assert!(cat.courses.iter().any(|c| c.code == "AOP121"));
+    }
+
+    // tests: show curriculum
+    #[test]
+    fn show_curriculum_takes_a_course_or_a_lesson_and_refuses_an_unknown_id() {
+        assert_eq!(go(&["show", "curriculum", "AOP121"]), Ok(true));
+        assert_eq!(go(&["show", "curriculum", "aop121-find-the-run", "--output", "json"]), Ok(true));
+        assert_ne!(go(&["show", "curriculum", "AOP999"]), Ok(true));
+        assert!(go(&["show", "curriculum"]).is_err(), "the id is a must");
+    }
+
+    // tests: show lab
+    #[test]
+    fn show_lab_shows_a_lab_and_refuses_a_lesson_that_is_none() {
+        assert_eq!(go(&["show", "lab", "aop121-find-the-run"]), Ok(true));
+        let e = go(&["show", "lab", "aop121-the-facts"]).expect_err("a reading is no lab");
+        assert!(e.contains("not a lab"), "{e}");
+    }
+
+    // tests: outline curriculum
+    #[test]
+    fn outline_curriculum_writes_the_course_document() {
+        let d = scratch("outline");
+        let f = d.join("sub/aop121.md");
+        assert_eq!(go(&["outline", "curriculum", "AOP121", "--out", f.to_str().unwrap()]), Ok(true));
+        let doc = std::fs::read_to_string(&f).expect("the document is written, its directory made");
+        assert!(doc.starts_with("# AOP121 — ") && doc.contains("### aop121-find-the-run — "), "{doc}");
+        assert_ne!(go(&["outline", "curriculum", "AOP999"]), Ok(true));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    // tests: check lab
+    #[test]
+    fn check_lab_dry_run_runs_nothing_and_a_reading_is_refused() {
+        let d = scratch("lab");
+        assert_eq!(go(&["check", "lab", "aop121-find-the-run", "--lab-dir", d.to_str().unwrap(), "--dry-run"]), Ok(true));
+        assert!(std::fs::read_dir(&d).unwrap().next().is_none(), "a dry run writes nothing");
+        let e = go(&["check", "lab", "aop121-the-facts", "--dry-run"]).expect_err("a reading is no lab");
+        assert!(e.contains("not a lab"), "{e}");
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    // tests: list certifications
+    #[test]
+    fn list_certifications_lists_the_three_levels_in_order() {
+        assert_eq!(go(&["list", "certifications", "--output", "json"]), Ok(true));
+        let cat = acpc_lib::catalogue();
+        let ids: Vec<&str> = cat.certifications.iter().flat_map(|c| &c.certifications).map(|c| c.id.as_str()).collect();
+        assert_eq!(ids, ["AOCP-OPR", "AOCP-ADM", "AOCP-ADV"]);
+    }
+
+    // tests: show certification
+    #[test]
+    fn show_certification_shows_one_and_refuses_an_unknown_id() {
+        assert_eq!(go(&["show", "certification", "AOCP-ADM"]), Ok(true));
+        assert_ne!(go(&["show", "certification", "NO-SUCH-CERT"]), Ok(true));
+    }
+
+    // tests: certification plan
+    #[test]
+    fn certification_plan_writes_the_plan_with_its_courses_and_exam() {
+        let d = scratch("plan");
+        let f = d.join("opr.md");
+        assert_eq!(go(&["certification", "plan", "AOCP-OPR", "--out", f.to_str().unwrap()]), Ok(true));
+        let doc = std::fs::read_to_string(&f).unwrap();
+        assert!(doc.starts_with("# Certification plan — AOCP-OPR"), "{doc}");
+        assert!(doc.contains("\n- AOP121") && doc.contains("AOCP-OPR-EXAM"), "{doc}");
+        assert_ne!(go(&["certification", "plan", "NO-SUCH-CERT"]), Ok(true));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    // tests: show exam
+    #[test]
+    fn show_exam_shows_the_outline_and_refuses_an_unknown_exam() {
+        assert_eq!(go(&["show", "exam", "AOCP-OPR-EXAM", "--output", "json"]), Ok(true));
+        assert_ne!(go(&["show", "exam", "NO-SUCH-EXAM"]), Ok(true));
+    }
+
+    // tests: draw exam
+    #[test]
+    fn draw_exam_takes_a_seed_and_refuses_an_unknown_exam() {
+        assert_eq!(go(&["draw", "exam", "AOCP-OPR-EXAM", "--seed", "7", "--output", "json"]), Ok(true));
+        assert!(go(&["draw", "exam", "AOCP-OPR-EXAM", "--seed", "seven"]).is_err(), "the seed is a number");
+        assert_ne!(go(&["draw", "exam", "NO-SUCH-EXAM", "--seed", "7"]), Ok(true));
+    }
+
+    // tests: grade exam
+    #[test]
+    fn grade_exam_passes_a_right_sheet_and_fails_a_wrong_one() {
+        let d = scratch("grade");
+        let cat = d.join("cat");
+        std::fs::create_dir_all(cat.join("certification/exams")).unwrap();
+        std::fs::write(
+            cat.join("certification/certifications.yaml"),
+            "tiers: []\ncertifications:\n- {id: T-CERT, title: T, level: operator, description: d, courses: [AOP121], exam: T-EXAM, validity-months: 12, recertification: r}\n",
+        )
+        .unwrap();
+        std::fs::write(
+            cat.join("certification/exams/T-EXAM.yaml"),
+            "id: T-EXAM\ncertification: T-CERT\ntitle: T\nminutes: 10\npassing-score: 50\ndraws: [{pool: p, questions: 2}]\npools:\n- id: p\n  title: P\n  questions:\n  - {id: q1, q: a, choices: [x, y], answer: 0, explain: e, source: ao-ao/README.md}\n  - {id: q2, q: b, choices: [x, y], answer: 1, explain: e, source: ao-ao/README.md}\npractical: []\n",
+        )
+        .unwrap();
+        std::fs::write(d.join("right.yaml"), "exam: T-EXAM\nseed: 1\nanswers: {q1: a, q2: b}\n").unwrap();
+        std::fs::write(d.join("wrong.yaml"), "exam: T-EXAM\nseed: 1\nanswers: {q1: b, q2: a}\n").unwrap();
+        let (c, right, wrong) = (cat.to_str().unwrap(), d.join("right.yaml"), d.join("wrong.yaml"));
+        assert_eq!(go(&["--catalogue", c, "grade", "exam", "--answers", right.to_str().unwrap(), "--output", "json"]), Ok(true));
+        assert_eq!(go(&["--catalogue", c, "grade", "exam", "--answers", wrong.to_str().unwrap()]), Ok(false));
+        assert!(go(&["--catalogue", c, "grade", "exam", "--answers", d.join("none.yaml").to_str().unwrap()]).is_err());
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    // tests: exam lab
+    #[test]
+    fn exam_lab_dry_run_runs_nothing_and_refuses_an_unknown_task() {
+        let d = scratch("examlab");
+        assert_eq!(go(&["exam", "lab", "AOCP-OPR-EXAM", "opr-backup-verify", "--lab-dir", d.to_str().unwrap(), "--dry-run"]), Ok(true));
+        assert!(std::fs::read_dir(&d).unwrap().next().is_none(), "a dry run writes nothing");
+        assert_ne!(go(&["exam", "lab", "AOCP-OPR-EXAM", "no-such-task", "--dry-run"]), Ok(true));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
     #[test]
     fn every_lesson_renders() {
         let cat = acpc_lib::catalogue();

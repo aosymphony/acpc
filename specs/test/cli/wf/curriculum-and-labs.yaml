@@ -1,0 +1,86 @@
+# AO workflow — scenario: curriculum-and-labs
+#
+# THE PARTNER CURRICULUM READS AND ITS LABS GRADE: `aoex acpc list
+# curricula` lists the partner course (AOP121) and its lessons, `show
+# curriculum` gives the course and a lesson, `outline curriculum` and
+# `certification plan` write their documents, `show lab` shows a lab and
+# `check lab` grades it with a stand-in aoex of the work directory — once
+# answering 0, once 13 — so no installed family is touched.
+name: curriculum-and-labs
+description: |-
+  Scenario: the compiled-in partner curriculum lists, shows and outlines;
+  the certification plan is written as a document; a lab is graded by its
+  check command with a stand-in aoex. Subject and assertions are all steps.
+runner: shell
+variables:
+  WORK: ''        # the documents, the stand-in aoex and the answers. Required.
+sandbox:
+  dirs: ['$WORK']
+tier: single
+audience: quick
+tasks:
+- name: list-the-courses-and-lessons
+  command: >-
+    aoex acpc list curricula --output json > "${WORK}"/courses.json
+    && python3 -c 'import json,sys; v=json.load(open(sys.argv[1]));
+    assert [c["code"] for c in v] == ["AOP121"], v;
+    assert all(c["member"] == "acpc" for c in v), v' "${WORK}"/courses.json
+    && aoex acpc list curricula --lessons --level operator > "${WORK}"/lessons.txt
+    && grep -q 'aop121-find-the-run  *lab' "${WORK}"/lessons.txt
+    && grep -q '^8 lesson(s)' "${WORK}"/lessons.txt
+    && ! aoex acpc list curricula --level no-such-level 2> "${WORK}"/level.txt
+    && grep -q 'no-such-level' "${WORK}"/level.txt
+- name: show-a-course-and-a-lesson
+  command: >-
+    aoex acpc show curriculum AOP121 > "${WORK}"/aop121.txt
+    && grep -q 'take first: AO122, AO123' "${WORK}"/aop121.txt
+    && grep -q 'aop121-find-the-run' "${WORK}"/aop121.txt
+    && aoex acpc show curriculum aop121-find-the-run --output json > "${WORK}"/lesson.json
+    && grep -q 'aop121-find-the-run' "${WORK}"/lesson.json
+    && ! aoex acpc show curriculum AOP999 2> "${WORK}"/no-course.txt
+    && grep -q 'AOP999' "${WORK}"/no-course.txt
+- name: outline-a-course
+  command: >-
+    aoex acpc outline curriculum AOP121 --out "${WORK}"/doc/aop121.md
+    && grep -q '^# AOP121 — ' "${WORK}"/doc/aop121.md
+    && grep -q '^### aop121-find-the-run — ' "${WORK}"/doc/aop121.md
+    && ! aoex acpc outline curriculum AOP999 2> "${WORK}"/no-outline.txt
+    && grep -q 'AOP999' "${WORK}"/no-outline.txt
+- name: a-certification-plan
+  command: >-
+    aoex acpc certification plan AOCP-OPR --out "${WORK}"/doc/opr-plan.md
+    && grep -q '^# Certification plan — AOCP-OPR' "${WORK}"/doc/opr-plan.md
+    && grep -q '^- AOP121' "${WORK}"/doc/opr-plan.md
+    && grep -q 'AOCP-OPR-EXAM' "${WORK}"/doc/opr-plan.md
+    && ! aoex acpc certification plan NO-SUCH-CERT 2> "${WORK}"/no-cert.txt
+    && grep -q 'NO-SUCH-CERT' "${WORK}"/no-cert.txt
+- name: show-a-lab
+  command: >-
+    aoex acpc show lab aop121-find-the-run > "${WORK}"/lab.txt
+    && grep -q 'aoex wfen history list --limit 20' "${WORK}"/lab.txt
+    && grep -q 'passes on exit 0' "${WORK}"/lab.txt
+    && ! aoex acpc show lab aop121-the-facts 2> "${WORK}"/reading.txt
+    && grep -q 'not a lab' "${WORK}"/reading.txt
+- name: a-lab-passes-and-fails
+  command: >-
+    mkdir -p "${WORK}"/ok "${WORK}"/bad "${WORK}"/lab
+    && printf '#!/bin/sh\necho "$@" > "$LAB/args"\nexit 0\n' > "${WORK}"/ok/aoex && chmod +x "${WORK}"/ok/aoex
+    && printf '#!/bin/sh\necho "no history" >&2\nexit 13\n' > "${WORK}"/bad/aoex && chmod +x "${WORK}"/bad/aoex
+    && aoex acpc check lab aop121-find-the-run --lab-dir "${WORK}"/lab --dry-run > "${WORK}"/dry.txt
+    && grep -q 'aoex wfen history list --limit 20' "${WORK}"/dry.txt && test ! -e "${WORK}"/lab/args
+    && aoex acpc check lab aop121-find-the-run --aoex "${WORK}"/ok/aoex --lab-dir "${WORK}"/lab --output json > "${WORK}"/pass.json
+    && python3 -c 'import json,sys; v=json.load(open(sys.argv[1])); assert v["passed"] and v["exit"] == 0, v' "${WORK}"/pass.json
+    && grep -q 'wfen history list --limit 20' "${WORK}"/lab/args
+    && ! aoex acpc check lab aop121-find-the-run --aoex "${WORK}"/bad/aoex --lab-dir "${WORK}"/lab > "${WORK}"/fail.txt
+    && grep -q '^FAIL' "${WORK}"/fail.txt
+edges:
+- from: list-the-courses-and-lessons
+  to: show-a-course-and-a-lesson
+- from: show-a-course-and-a-lesson
+  to: outline-a-course
+- from: outline-a-course
+  to: a-certification-plan
+- from: a-certification-plan
+  to: show-a-lab
+- from: show-a-lab
+  to: a-lab-passes-and-fails
