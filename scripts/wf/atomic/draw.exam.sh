@@ -35,6 +35,6 @@ done
 log() { printf '[%s] %s\n' "$(date -u +%FT%TZ)" "$*" >&2; }
 
 log "Step 1/1: exam"
-${TIME_LIMIT:+timeout ${TIME_LIMIT}} aoex acpc draw exam "${EXAM}" --output "${OUTPUT}" --seed "${SEED}"
+${TIME_LIMIT:+timeout ${TIME_LIMIT}} aoex acpc draw exam "${EXAM}" --seed "${SEED}" --output "${OUTPUT}"
 
 log "draw exam complete."

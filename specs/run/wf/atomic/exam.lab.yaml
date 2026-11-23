@@ -14,9 +14,9 @@ parameters:
 variables:
   WORKFLOW: 'wfen'  # wfen | queue — the workflow engine that runs this card
   WORKLOAD: 'wlen'  # wlen | slurm — the workload engine that places its work
+  LAB_DIR: ''  # The candidate's task directory (`${LAB}` in the task's commands)
   AOEX: ''  # The aoex to grade with (its directory goes first on PATH); empty = the aoex on PATH
   DRY_RUN: 'false'  # Print the command, run nothing — true | false
-  LAB_DIR: ''  # The candidate's task directory (`${LAB}` in the task's commands)
   OUTPUT: 'text'  # text for a person, json for a program — text | json
   EXAM: ''  # The exam's id
   TASK: ''  # The practical task's id
@@ -25,5 +25,5 @@ variables:
 tasks:
 - name: lab
   command: >-
-    aoex acpc exam lab "${EXAM}" "${TASK}" --aoex "${AOEX}" --dry-run "${DRY_RUN}" --lab-dir "${LAB_DIR}" --output "${OUTPUT}"
+    aoex acpc exam lab "${EXAM}" "${TASK}" --lab-dir "${LAB_DIR}" --aoex "${AOEX}" --dry-run "${DRY_RUN}" --output "${OUTPUT}"
   constraints: {time: '${TIME_LIMIT}', memory: '${MEMORY_LIMIT}'}

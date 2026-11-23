@@ -136,6 +136,12 @@ commands:
           `--aoex` puts that aoex first on PATH. `--dry-run` prints the
           command and runs nothing.
         parameters:
+          lab-dir:
+            help: |-
+              The learner's lab directory (`${LAB}` in the lab's
+              commands)
+            type: path
+            value: LAB_DIR
           aoex:
             help: |-
               The aoex to grade with (its directory goes first on
@@ -150,12 +156,6 @@ commands:
             possible_values:
             - 'true'
             - 'false'
-          lab-dir:
-            help: |-
-              The learner's lab directory (`${LAB}` in the lab's
-              commands)
-            type: path
-            value: LAB_DIR
           output:
             help: |-
               text for a person, json for a program
@@ -181,6 +181,12 @@ commands:
           their choices, never the answers. The same exam and seed give
           the same paper, so a paper is named by the two and never stored
         parameters:
+          seed:
+            help: |-
+              The paper's seed (the proctor chooses it)
+            type: uint
+            value: SEED
+            required: true
           output:
             help: |-
               text for a person, json for a program
@@ -190,12 +196,6 @@ commands:
             possible_values:
             - text
             - json
-          seed:
-            help: |-
-              The paper's seed (the proctor chooses it)
-            type: uint
-            value: SEED
-            required: true
         positionals:
         - name: exam
           help: |-
@@ -218,6 +218,12 @@ commands:
           with LAB set to the task's directory (`--lab-dir`, default
           $AO_DATA/acpc/exams/<exam>/<task>) — pass exits 0, fail 1.
         parameters:
+          lab-dir:
+            help: |-
+              The candidate's task directory (`${LAB}` in the task's
+              commands)
+            type: path
+            value: LAB_DIR
           aoex:
             help: |-
               The aoex to grade with (its directory goes first on
@@ -232,12 +238,6 @@ commands:
             possible_values:
             - 'true'
             - 'false'
-          lab-dir:
-            help: |-
-              The candidate's task directory (`${LAB}` in the task's
-              commands)
-            type: path
-            value: LAB_DIR
           output:
             help: |-
               text for a person, json for a program
@@ -274,6 +274,14 @@ commands:
         compiled: true
         router: true
         parameters:
+          name:
+            help: |-
+              One policy: `name`, or `name@version` for a kept version
+              (none = every stored policy; without --command every
+              command's of that name — `--name default` shows every
+              command's default policy, each named like its command)
+            type: string
+            value: NAME
           command:
             help: |-
               One command's policies (a policy is keyed by command and
@@ -289,14 +297,6 @@ commands:
             possible_values:
             - 'true'
             - 'false'
-          name:
-            help: |-
-              One policy: `name`, or `name@version` for a kept version
-              (none = every stored policy; without --command every
-              command's of that name — `--name default` shows every
-              command's default policy, each named like its command)
-            type: string
-            value: NAME
   grade:
     about: 'Grade: exam (an answer sheet)'
     compiled: true
@@ -360,6 +360,16 @@ commands:
           `--audience partner` keeps what is for partners (a lesson's own
           audience, else its course's).
         parameters:
+          level:
+            help: |-
+              Only this level
+            type: string
+            value: LEVEL
+          track:
+            help: |-
+              Only this track
+            type: string
+            value: TRACK
           audience:
             help: |-
               Only courses and lessons for this audience
@@ -372,11 +382,6 @@ commands:
             possible_values:
             - 'true'
             - 'false'
-          level:
-            help: |-
-              Only this level
-            type: string
-            value: LEVEL
           output:
             help: |-
               text for a person, json for a program
@@ -386,11 +391,6 @@ commands:
             possible_values:
             - text
             - json
-          track:
-            help: |-
-              Only this track
-            type: string
-            value: TRACK
   outline:
     about: 'Write a document: curriculum (a course''s outline)'
     compiled: true
@@ -455,24 +455,6 @@ commands:
             type: string
             value: COMMAND
             required: true
-          description:
-            help: |-
-              What the policy is for — kept with it, shown by `get
-              policy`
-            type: string
-            value: DESCRIPTION
-          dry-run:
-            help: |-
-              true = a DRY RUN: the policy checked as a set checks it,
-              the version it would write and every parameter it would
-              change reported — nothing written (`--dry-run`,
-              `--dry-run true|false`)
-            type: enum
-            value: DRY_RUN
-            default: 'false'
-            possible_values:
-            - 'true'
-            - 'false'
           name:
             help: |-
               The policy's name (the next version is written; a set
@@ -485,6 +467,24 @@ commands:
             type: string
             value: NAME
             required: true
+          dry-run:
+            help: |-
+              true = a DRY RUN: the policy checked as a set checks it,
+              the version it would write and every parameter it would
+              change reported — nothing written (`--dry-run`,
+              `--dry-run true|false`)
+            type: enum
+            value: DRY_RUN
+            default: 'false'
+            possible_values:
+            - 'true'
+            - 'false'
+          description:
+            help: |-
+              What the policy is for — kept with it, shown by `get
+              policy`
+            type: string
+            value: DESCRIPTION
         by_command:
           certification plan:
             about: |-
@@ -504,8 +504,8 @@ commands:
           check lab:
             about: Grade a lab by running its check command
             parameters:
-            - aoex
             - lab-dir
+            - aoex
             - output
           draw exam:
             about: |-
@@ -513,15 +513,15 @@ commands:
               their choices, never the answers. The same exam and seed give
               the same paper, so a paper is named by the two and never stored
             parameters:
-            - output
             - seed
+            - output
           exam lab:
             about: |-
               Grade a practical exam task like a lab, by running its check
               command
             parameters:
-            - aoex
             - lab-dir
+            - aoex
             - output
           grade exam:
             about: Grade an answer sheet against the exam paper it names
@@ -535,11 +535,11 @@ commands:
           list curricula:
             about: List the courses by level, or their lessons
             parameters:
+            - level
+            - track
             - audience
             - lessons
-            - level
             - output
-            - track
           outline curriculum:
             about: |-
               Write a course as a document: its modules and lessons with their

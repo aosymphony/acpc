@@ -11,15 +11,15 @@ runner: shell
 variables:
   WORKFLOW: 'wfen'  # wfen | queue — the workflow engine that runs this card
   WORKLOAD: 'wlen'  # wlen | slurm — the workload engine that places its work
+  LEVEL: ''  # Only this level
+  TRACK: ''  # Only this track
   AUDIENCE: ''  # Only courses and lessons for this audience
   LESSONS: 'false'  # List the lessons, not the courses — true | false
-  LEVEL: ''  # Only this level
   OUTPUT: 'text'  # text for a person, json for a program — text | json
-  TRACK: ''  # Only this track
   TIME_LIMIT: ''  # the step's time limit (90s, 30m, 2h); empty = none — wlen ends the step at it
   MEMORY_LIMIT: ''  # the step's memory limit (512MiB, 8GiB); empty = none
 tasks:
 - name: curricula
   command: >-
-    aoex acpc list curricula --audience "${AUDIENCE}" --lessons "${LESSONS}" --level "${LEVEL}" --output "${OUTPUT}" --track "${TRACK}"
+    aoex acpc list curricula --level "${LEVEL}" --track "${TRACK}" --audience "${AUDIENCE}" --lessons "${LESSONS}" --output "${OUTPUT}"
   constraints: {time: '${TIME_LIMIT}', memory: '${MEMORY_LIMIT}'}
