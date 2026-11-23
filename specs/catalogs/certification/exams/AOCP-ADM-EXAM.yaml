@@ -72,9 +72,9 @@ pools:
     source: ao-user/README.md
   - id: adm-o4
     q: Which housekeeping step cannot be undone?
-    choices: [plan, prune-execute, report, list]
+    choices: [plan, prune execute, report, list]
     answer: 1
-    explain: prune-execute deletes; the plan before it changes nothing.
+    explain: prune execute deletes; the plan before it changes nothing.
     source: ao-prot/docs/md/commands.md#housekeeping
   - id: adm-o5
     q: What does `governance check` report as a stale recovery point?
