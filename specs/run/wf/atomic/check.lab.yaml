@@ -13,11 +13,11 @@ parameters:
 variables:
   WORKFLOW: 'wfen'  # wfen | queue — the workflow engine that runs this card
   WORKLOAD: 'wlen'  # wlen | slurm — the workload engine that places its work
+  ID: ''  # The lab lesson's id
   LAB_DIR: ''  # The learner's lab directory (`${LAB}` in the lab's commands)
   AOEX: ''  # The aoex to grade with (its directory goes first on PATH); empty = the aoex on PATH
   DRY_RUN: 'false'  # Print the command, run nothing — true | false
   OUTPUT: 'text'  # text for a person, json for a program — text | json
-  ID: ''  # The lab lesson's id
   TIME_LIMIT: ''  # the step's time limit (90s, 30m, 2h); empty = none — wlen ends the step at it
   MEMORY_LIMIT: ''  # the step's memory limit (512MiB, 8GiB); empty = none
 tasks:

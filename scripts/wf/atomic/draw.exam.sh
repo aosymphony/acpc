@@ -4,15 +4,15 @@
 # their choices, never the answers. The same exam and seed give the
 # same paper, so a paper is named by the two and never stored
 # 1 step(s).
-# Required (export as environment variables): SEED, EXAM
+# Required (export as environment variables): EXAM, SEED
 # Optional (--flag, or environment variable): --workflow, --workload,
 # --output, --time-limit, --memory-limit
 # Generated from the wfen workflow by ao/gen-wf-scripts.py — edit the yaml.
 
 set -euo pipefail
 
-: "${SEED:?required — set the SEED environment variable}"
 : "${EXAM:?required — set the EXAM environment variable}"
+: "${SEED:?required — set the SEED environment variable}"
 
 WORKFLOW="${WORKFLOW:-wfen}"
 WORKLOAD="${WORKLOAD:-wlen}"

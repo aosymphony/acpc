@@ -17,10 +17,10 @@ results:
 variables:
   WORKFLOW: 'wfen'  # wfen | queue — the workflow engine that runs this card
   WORKLOAD: 'wlen'  # wlen | slurm — the workload engine that places its work
+  CERTIFICATION: ''  # A certification (AOCP-OPR, AOCP-ADM, AOCP-ADV) or a partner tier (registered, certified, expert)
   FLEET_ROOT: ''  # A directory of fleet checkouts (`<dir>/*`); empty = the installed families under $AO_HOME
   OUTPUT_FILE: ''  # The file to write the document to (its directory is made); empty = printed
   OUTPUT: 'text'  # text for a person, json for a program — text | json
-  CERTIFICATION: ''  # A certification (AOCP-OPR, AOCP-ADM, AOCP-ADV) or a partner tier (registered, certified, expert)
   TIME_LIMIT: ''  # the step's time limit (90s, 30m, 2h); empty = none — wlen ends the step at it
   MEMORY_LIMIT: ''  # the step's memory limit (512MiB, 8GiB); empty = none
 tasks:

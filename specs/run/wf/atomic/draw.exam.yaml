@@ -9,14 +9,14 @@ description: |-
   Draw a paper: the questions the seed picks from every pool, with their choices, never the answers. The same exam and seed give the same paper, so a paper is named by the two and never stored
 runner: shell
 parameters:
-  SEED: {required: true}
   EXAM: {required: true}
+  SEED: {required: true}
 variables:
   WORKFLOW: 'wfen'  # wfen | queue — the workflow engine that runs this card
   WORKLOAD: 'wlen'  # wlen | slurm — the workload engine that places its work
+  EXAM: ''  # The exam's id
   SEED: ''  # The paper's seed (the proctor chooses it)
   OUTPUT: 'text'  # text for a person, json for a program — text | json
-  EXAM: ''  # The exam's id
   TIME_LIMIT: ''  # the step's time limit (90s, 30m, 2h); empty = none — wlen ends the step at it
   MEMORY_LIMIT: ''  # the step's memory limit (512MiB, 8GiB); empty = none
 tasks:
