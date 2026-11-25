@@ -13,7 +13,7 @@ build = "build.rs"
 [dependencies]
 # THE SUITE'S MACHINERY: the catalogue format, the check, the renderings
 # the suite has no cohort tag yet (new in the rename round): main until the next cut tags it
-acds-lib = { git = "https://github.com/aosymphony/acds.git", tag = "v1.0.98" }
+acds-lib = { git = "https://github.com/aosymphony/acds.git", tag = "v1.0.99" }
 
 [build-dependencies]
-acds-embed = { git = "https://github.com/aosymphony/acds.git", tag = "v1.0.98" }
+acds-embed = { git = "https://github.com/aosymphony/acds.git", tag = "v1.0.99" }
