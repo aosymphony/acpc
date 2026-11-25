@@ -18,37 +18,37 @@ pools:
     choices: [in the account's home directory, $AO_HOME/config/<area>, /etc/ao only, inside the family's binary]
     answer: 1
     explain: Configuration, state and secrets of AO live under the estate's own directories, never an account's home.
-    source: ao-ao/docs/md/deployment-layout.md#config-state-and-secrets--never-an-accounts-home
+    source: ao/docs/md/deployment-layout.md#config-state-and-secrets--never-an-accounts-home
   - id: adm-e2
     q: What does `aoex install prot` install?
     choices: [prot alone, "prot and every family it requires, the engines included", every family of the fleet, only prot's documents]
     answer: 1
     explain: The install closure brings what the family requires, the workflow and workload engines included.
-    source: ao-ao/specs/deploy/family-deps.yaml
+    source: ao/specs/deploy/family-deps.yaml
   - id: adm-e3
     q: The global configuration marks a value FORCED. What happens to a family's own value for the same item?
     choices: [the family's value wins, the FORCED global value holds over it, both are used, the item is refused]
     answer: 1
     explain: A FORCED global value holds over every family's own value.
-    source: ao-ao/docs/md/configuration.md#2
+    source: ao/docs/md/configuration.md#2
   - id: adm-e4
     q: Which file of a package is written last?
     choices: [the first container, the files metadata, package-meta, the chain marker]
     answer: 2
     explain: package-meta is written last; a package without it is not complete.
-    source: ao-pkmg/docs/md/data-model.md#3
+    source: pkmg/docs/md/data-model.md#3
   - id: adm-e5
     q: Why can a sealed package still be validated years later without a network?
     choices: [it is not signed, the CRLs and a trusted timestamp are stapled to it, the vendor keeps a copy, the chain is re-signed every year]
     answer: 1
     explain: Sealing staples the revocation lists and a trusted timestamp to the package.
-    source: ao-pkmg/README.md#signing--trust-chain
+    source: pkmg/README.md#signing--trust-chain
   - id: adm-e6
     q: Which container archiver allows partial reads of a compressed container?
     choices: [zip, tar-zstd with seekable frames, plain tar, gzip]
     answer: 1
     explain: tar-zstd's seekable frames let a reader take only the ranges it needs.
-    source: ao-ctnr/docs/md/gap-analysis.md#1
+    source: ctnr/docs/md/gap-analysis.md#1
 - id: adm-operations
   title: Accounts, protection as a service, monitoring
   questions:
@@ -57,44 +57,44 @@ pools:
     choices: ["yes", "no — there is no self-approval", only at night, only for restores]
     answer: 1
     explain: Segregation of duties refuses a self-approval.
-    source: ao-user/README.md#segregation-of-duties
+    source: user/README.md#segregation-of-duties
   - id: adm-o2
     q: What is the default mode of the command-line rights check?
     choices: [enforce — it refuses, warn — it never refuses and logs a refusal, "off", ask the operator]
     answer: 1
     explain: The rights check warns by default.
-    source: ao-user/README.md#segregation-of-duties
+    source: user/README.md#segregation-of-duties
   - id: adm-o3
     q: How does a service account log in?
     choices: [with a password, with its key file only, with a one-time code, it does not log in]
     answer: 1
     explain: A service account authenticates with its key file.
-    source: ao-user/README.md
+    source: user/README.md
   - id: adm-o4
     q: Which housekeeping step cannot be undone?
     choices: [plan, prune execute, report, list]
     answer: 1
     explain: prune execute deletes; the plan before it changes nothing.
-    source: ao-prot/docs/md/commands.md#housekeeping
+    source: prot/docs/md/commands.md#housekeeping
   - id: adm-o5
     q: What does `governance check` report as a stale recovery point?
     choices: [a chain whose newest package is older than the threshold, a chain with a legal hold, a chain on a slow store, a failed run]
     answer: 0
     explain: A stale recovery point is a chain whose newest package is older than the given threshold.
-    source: ao-prot/docs/md/commands.md#5
+    source: prot/docs/md/commands.md#5
   - id: adm-o6
     q: Which family runs predefined checks against thresholds on the current reading of an estate?
     choices: [obsv, moni, disc, stnd]
     answer: 1
     explain: moni answers whether the estate is healthy now and who must act; obsv keeps the history.
-    source: ao-moni/README.md
+    source: moni/README.md
 practical:
 - id: adm-roles
   title: Read the accounts' roles of the estate as a program would
   minutes: 10
   families: [user]
   sources:
-  - ao-user/docs/md/commands.md
+  - user/docs/md/commands.md
   lab:
     setup:
     - an estate with accounts enrolled, logged in with `aoex user login`
@@ -108,7 +108,7 @@ practical:
   minutes: 10
   families: [moni]
   sources:
-  - ao-moni/docs/md/commands.md
+  - moni/docs/md/commands.md
   lab:
     setup:
     - an installed estate with moni

@@ -25,9 +25,9 @@ modules:
     - Ask for the three facts every case starts with — the command as it was called, the numbered messages it printed, the run it made
     - Read a numbered message — family, number, severity — and find it in the family's message catalogue
     sources:
-    - ao-msgh/README.md
-    - ao-wfen/docs/md/commands.md#8
-    - ao-stnd/specs/msgs/messages.yaml
+    - msgh/README.md
+    - wfen/docs/md/commands.md#8
+    - stnd/specs/msgs/messages.yaml
   - id: aop121-json-for-a-case
     title: Asking a command for JSON — the evidence a program can read
     kind: reading
@@ -37,8 +37,8 @@ modules:
     objectives:
     - Ask a command for JSON (`--output json`) so its result can be attached to a case as it is
     sources:
-    - ao-msgh/README.md
-    - ao-pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--check-chain--init-chain
+    - msgh/README.md
+    - pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--check-chain--init-chain
 - id: aop121-m2
   title: Reading the evidence
   lessons:
@@ -52,8 +52,8 @@ modules:
     - List the recent runs of the estate and find the one the customer means
     - Show the run with its steps and its per-step messages; write its report
     sources:
-    - ao-wfen/docs/md/commands.md#4
-    - ao-wfen/docs/md/commands.md#10.6
+    - wfen/docs/md/commands.md#4
+    - wfen/docs/md/commands.md#10.6
     lab:
       setup:
       - the customer's estate (or a lab estate where a command has run)
@@ -74,8 +74,8 @@ modules:
     - Show the status of every AO daemon of the estate before looking further
     - Tell a daemon that is down from a command that failed
     sources:
-    - ao-moni/docs/md/commands.md
-    - ao-moni/README.md
+    - moni/docs/md/commands.md
+    - moni/README.md
     lab:
       setup:
       - an installed estate with moni
@@ -93,7 +93,7 @@ modules:
     - Ask the AI window what a message means and which activity answers it
     - Explain that the AI window proposes and never runs anything — the person runs the command
     sources:
-    - ao-fgui/docs/md/processing.md#8
+    - fgui/docs/md/processing.md#8
 - id: aop121-m3
   title: Solving or escalating
   lessons:
@@ -106,7 +106,7 @@ modules:
     objectives:
     - Continue a failed run at its failed step once the cause is fixed, without redoing the steps that passed
     sources:
-    - ao-wfen/docs/md/commands.md#10.7
+    - wfen/docs/md/commands.md#10.7
   - id: aop121-escalate
     title: Escalating with the evidence attached
     kind: reading
@@ -116,8 +116,8 @@ modules:
     objectives:
     - Hand a case on with the run's report, the numbered messages and the command as it was called, so the next level starts from the diagnosis
     sources:
-    - ao-wfen/docs/md/commands.md#10.6
-    - ao-msgh/README.md
+    - wfen/docs/md/commands.md#10.6
+    - msgh/README.md
   - id: aop121-quiz
     title: First-level support — check yourself
     kind: quiz
@@ -126,21 +126,21 @@ modules:
     objectives:
     - Answer the questions a first-level case asks
     sources:
-    - ao-wfen/docs/md/commands.md#10.7
+    - wfen/docs/md/commands.md#10.7
     quiz:
       questions:
       - q: A customer's backup run failed at its fourth step; the full disk behind it is fixed now. What do you do?
         choices: [run the backup again from the start, continue the run at its failed step (aoex wfen resume), delete the chain, wait for the next schedule]
         answer: 1
         explain: resume continues a failed run at the step that failed.
-        source: ao-wfen/docs/md/commands.md#10.7
+        source: wfen/docs/md/commands.md#10.7
       - q: What do you ask a customer for first?
         choices: [their password, "the command as it was called, its numbered messages and the run", a screenshot of the desktop, the estate's backups]
         answer: 1
         explain: The command, its messages and its run are the facts every case starts from.
-        source: ao-msgh/README.md
+        source: msgh/README.md
       - q: Which command shows whether the estate's daemons are up?
         choices: [aoex moni daemon status --all, aoex wfen history list, aoex prot backup, aoex user role list]
         answer: 0
         explain: moni reports every daemon's status.
-        source: ao-moni/docs/md/commands.md
+        source: moni/docs/md/commands.md

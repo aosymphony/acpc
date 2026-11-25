@@ -65,7 +65,7 @@ enum Top {
     /// commands).
     ///
     /// The fleet is a directory of checkouts with `--fleet-root`
-    /// (`<dir>/ao-prot/docs/md/…`), else the installation
+    /// (`<dir>/op/prot/docs/md/…`), else the installation
     /// (`$AO_HOME/prot/docs/md/…`). Errors exit 1; warnings are listed.
     #[command(args_conflicts_with_subcommands = true)]
     Check {
