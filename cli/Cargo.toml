@@ -12,13 +12,13 @@ path = "src/main.rs"
 
 [dependencies]
 # THE FLEET POLICY: set | get policy, --policy P | none, the default policy
-command-spec = { git = "https://github.com/aosymphony/clap.git", tag = "v1.1.28", features = ["clap-bridge"] }
+command-spec = { git = "https://github.com/aosymphony/clap.git", tag = "v1.1.29", features = ["clap-bridge"] }
 # THE SUITE'S RENDERINGS of the shared verbs (curriculum, lab, video, check …)
-acds-lib = { git = "https://github.com/aosymphony/acds.git", tag = "v1.1.28", features = ["clap"] }
+acds-lib = { git = "https://github.com/aosymphony/acds.git", tag = "v1.1.29", features = ["clap"] }
 acpc-lib = { path = "../lib" }
 clap = { version = "4", features = ["derive", "env", "string"] }
 clap_mangen = "0.2"
 
 [build-dependencies]
 # build.rs: the release it was built from (command_spec::release::stamp)
-command-spec = { git = "https://github.com/aosymphony/clap.git", tag = "v1.1.28" }
+command-spec = { git = "https://github.com/aosymphony/clap.git", tag = "v1.1.29" }
