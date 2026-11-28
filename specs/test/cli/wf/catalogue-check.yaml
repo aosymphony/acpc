@@ -1,0 +1,95 @@
+# AO workflow — scenario: catalogue-check
+#
+# THE CHECK OF THE CATALOGUE AGAINST THE FLEET: `aoex acpc check` reads the
+# catalogue (here a small one in the work directory, `--catalogue`: the
+# support course, one certification and its exam) and proves it — the
+# certification's courses and exam exist, the exam's draws fit its pools —
+# and every reference it makes into the fleet: a lesson's source and its
+# anchor, every exam question's source, a lab's aoex command against the
+# family's CLI surface spec. A small fleet of checkouts in the work
+# directory holds what it cites: clean (text and json), clean from an
+# installation ($AO_HOME/<family>/…) too; a renamed heading is named for
+# the lesson AND the exam question, a draw larger than its pool is named,
+# exit 1; the compiled-in catalogue against an empty fleet names the
+# families it lacks.
+name: catalogue-check
+description: |-
+  Scenario: check proves a small course, certification and exam against a
+  fleet of checkouts and an installation, and names a broken source, a
+  draw beyond its pool and an empty fleet with exit 1. Subject and
+  assertions are all steps.
+runner: shell
+variables:
+  WORK: ''        # the small catalogue, the fleet and the answers. Required.
+sandbox:
+  dirs: ['$WORK']
+tier: single
+# WHO RUNS IT, AND WHAT IT NEEDS (the SDLC → Test view: its group and
+# its prerequisites; `config:<area>/<file>` is copied into the run's
+# sandbox AO_HOME from the estate's config — nothing else of it is seen)
+audience: quick
+tasks:
+- name: a-catalogue-and-its-fleet
+  # the course (a reading lesson citing a heading, a lab of prot commands),
+  # one certification prepared by it, its exam (one pool of two questions,
+  # one drawn); the fleet holds the document and prot's spec
+  command: >-
+    mkdir -p "${WORK}"/cat/curriculum/courses "${WORK}"/cat/certification/exams "${WORK}"/fleet/prot/docs/md "${WORK}"/fleet/prot/specs/run/cli
+    && printf 'code: AOP121\ntitle: T\nlevel: operator\ntrack: support\naudience: [partner]\nsummary: s\nmodules:\n- id: aop121-m1\n  title: M\n  lessons:\n  - {id: aop121-read, title: R, kind: reading, minutes: 5, families: [prot], objectives: [o], sources: [prot/docs/md/commands.md#backup]}\n  - id: aop121-lab\n    title: L\n    kind: lab\n    minutes: 5\n    families: [prot]\n    objectives: [o]\n    sources: [prot/docs/md/commands.md]\n    lab:\n      setup:\n      - a tree in lab/src\n      tasks:\n      - aoex prot backup --source lab/src\n      check:\n        command: aoex prot backup --source lab/src\n        proves: the backup ran\n'
+    > "${WORK}"/cat/curriculum/courses/AOP121.yaml
+    && printf 'tiers: []\ncertifications:\n- id: AOCP-OPR\n  title: Operator\n  level: operator\n  description: d\n  courses: [AOP121]\n  exam: AOCP-OPR-EXAM\n  validity-months: 24\n  recertification: r\n'
+    > "${WORK}"/cat/certification/certifications.yaml
+    && printf 'id: AOCP-OPR-EXAM\ncertification: AOCP-OPR\ntitle: E\nminutes: 30\npassing-score: 75\ndraws:\n- {pool: p1, questions: 1}\npools:\n- id: p1\n  title: P\n  questions:\n  - {id: q1, q: Q, choices: [a, b], answer: 1, explain: e, source: prot/docs/md/commands.md#backup}\n  - {id: q2, q: Q, choices: [a, b], answer: 0, explain: e, source: prot/docs/md/commands.md}\npractical: []\n'
+    > "${WORK}"/cat/certification/exams/AOCP-OPR-EXAM.yaml
+    && printf '# prot commands\n\n## backup\n\nBack up a tree.\n' > "${WORK}"/fleet/prot/docs/md/commands.md
+    && printf 'commands:\n  backup:\n    parameters:\n      source:\n        type: path\n' > "${WORK}"/fleet/prot/specs/run/cli/cli.yaml
+    && test -s "${WORK}"/cat/certification/exams/AOCP-OPR-EXAM.yaml
+- name: the-check-is-clean
+  command: >-
+    aoex acpc --catalogue "${WORK}"/cat check --fleet-root "${WORK}"/fleet > "${WORK}"/clean.txt
+    && grep -q '^0 error(s), 0 warning(s)' "${WORK}"/clean.txt
+    && grep -q '1 certification(s), 1 exam(s), 2 exam question(s); checked 4 source(s), 2 command(s)' "${WORK}"/clean.txt
+    && aoex acpc --catalogue "${WORK}"/cat check --fleet-root "${WORK}"/fleet --output json > "${WORK}"/clean.json
+    && python3 -c 'import json,sys; v=json.load(open(sys.argv[1]));
+    assert v["errors"] == 0 and v["family"] == "acpc", v;
+    r=v["report"]; assert (r["courses"], r["certifications"], r["exams"], r["questions"], r["sources"], r["commands"]) == (1, 1, 1, 2, 4, 2), r;
+    assert r["findings"] == [], r["findings"]' "${WORK}"/clean.json
+- name: an-installation-is-a-fleet-too
+  # no --fleet-root: the installed families under $AO_HOME (<home>/prot/…)
+  command: >-
+    mkdir -p "${WORK}"/home
+    && cp -r "${WORK}"/fleet/prot "${WORK}"/home/prot
+    && AO_HOME="${WORK}"/home aoex acpc --catalogue "${WORK}"/cat check > "${WORK}"/installed.txt
+    && grep -q '^0 error(s)' "${WORK}"/installed.txt
+    && grep -q "the installation ${WORK}/home" "${WORK}"/installed.txt
+- name: a-broken-source-and-a-draw-beyond-its-pool
+  # the heading renamed: the lesson's source and the exam question's are
+  # both named; a draw of 5 from a pool of 2 is named; exit 1
+  command: >-
+    sed -i 's/^## backup$/## restore/' "${WORK}"/fleet/prot/docs/md/commands.md
+    && ! aoex acpc --catalogue "${WORK}"/cat check --fleet-root "${WORK}"/fleet > "${WORK}"/broken.txt
+    && grep -q 'aop121-read.*no heading, section number or table row `backup`' "${WORK}"/broken.txt
+    && grep -q 'AOCP-OPR-EXAM.*question q1: .*no heading, section number or table row `backup`' "${WORK}"/broken.txt
+    && grep -q '^2 error(s)' "${WORK}"/broken.txt
+    && sed -i 's/{pool: p1, questions: 1}/{pool: p1, questions: 5}/' "${WORK}"/cat/certification/exams/AOCP-OPR-EXAM.yaml
+    && ! aoex acpc --catalogue "${WORK}"/cat check --fleet-root "${WORK}"/fleet > "${WORK}"/draws.txt
+    && grep -q 'draws 5 question(s) from pool `p1`, which holds 2' "${WORK}"/draws.txt
+    && grep -q '^3 error(s)' "${WORK}"/draws.txt
+- name: an-empty-fleet-lacks-every-family
+  # the compiled-in catalogue: every family it teaches is missing
+  command: >-
+    mkdir -p "${WORK}"/nofleet
+    && ! aoex acpc check --fleet-root "${WORK}"/nofleet --output json > "${WORK}"/empty.json
+    && python3 -c 'import json,sys; v=json.load(open(sys.argv[1])); r=v["report"];
+    assert v["errors"] > 0 and r["certifications"] >= 3 and r["exams"] >= 3, (v["errors"], r["certifications"], r["exams"]);
+    msgs=[f["message"] for f in r["findings"] if f["severity"] == "error"];
+    assert any("is not in the checkouts" in m for m in msgs), msgs[:5]' "${WORK}"/empty.json
+edges:
+- from: a-catalogue-and-its-fleet
+  to: the-check-is-clean
+- from: the-check-is-clean
+  to: an-installation-is-a-fleet-too
+- from: an-installation-is-a-fleet-too
+  to: a-broken-source-and-a-draw-beyond-its-pool
+- from: a-broken-source-and-a-draw-beyond-its-pool
+  to: an-empty-fleet-lacks-every-family

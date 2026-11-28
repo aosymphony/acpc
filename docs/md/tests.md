@@ -13,8 +13,8 @@ The gate `check-command-tests` reads the same model; the rules are in [`command-
 
 | suite | where | tests |
 |---|---|---|
-| CLI scenarios | `specs/test/cli/scenarios.tab` | 2 cases in 2 scenario files |
-| CLI scenarios, tier single | `specs/test/cli/scenarios.tab` | 2 |
+| CLI scenarios | `specs/test/cli/scenarios.tab` | 3 cases in 3 scenario files |
+| CLI scenarios, tier single | `specs/test/cli/scenarios.tab` | 3 |
 | unit tests | `#[test]` in the crates' `src/` | 17 |
 | integration tests | `#[test]` in the crates' `tests/` | 0 |
 
@@ -27,7 +27,7 @@ The gate `check-command-tests` reads the same model; the rules are in [`command-
 
 ## 2. The commands and their tests
 
-15 commands; 12 have every test kind their class requires.
+15 commands; 13 have every test kind their class requires.
 One row per command and test: the kind, the test, what it proves.
 A scenario with cases names them; `exit` in the check column means only the exit code is checked, `asserted` that the outcome is.
 `<family>:<scenario>` is a scenario of another family that calls the command.
@@ -37,6 +37,7 @@ A scenario with cases names them; `exit` in the check column means only the exit
 |---|---|---|---|---|
 | `certification plan` | cli | `curriculum-and-labs` | asserted | the compiled-in partner curriculum lists, shows and outlines |
 | `certification plan` | unit | `aoex-acpc` `certification_plan_writes_the_plan_with_its_courses_and_exam` | test | certification plan writes the plan with its courses and exam |
+| `check` | cli | `catalogue-check` | asserted | check proves a small course, certification and exam against a fleet of checkouts and an installation, and names a broken source, a draw beyond its pool and an empty fleet with exit 1. |
 | `check` | unit | `acpc-lib` `the_embedded_catalogue_parses_and_checks_clean_alone` | test | the embedded catalogue parses and checks clean alone |
 | `check` | unit | `acpc-lib` `the_embedded_catalogue_checks_clean_against_the_fleet` | test | the embedded catalogue checks clean against the fleet |
 | `check lab` | cli | `curriculum-and-labs` | asserted | the compiled-in partner curriculum lists, shows and outlines |
@@ -66,11 +67,7 @@ A scenario with cases names them; `exit` in the check column means only the exit
 
 ## 3. Not tested yet
 
-A required kind without a test, and the rule that requires it.
-
-| command | missing | required because |
-|---|---|---|
-| `check` | cli | every command |
+Every command has every required kind.
 
 ## 4. Called, the result not checked
 
