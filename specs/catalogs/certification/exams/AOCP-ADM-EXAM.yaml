@@ -97,11 +97,11 @@ practical:
   - user/docs/md/commands.md
   lab:
     setup:
-    - an estate with accounts enrolled, logged in with `aoex user login`
+    - an estate with accounts enrolled, logged in with `aoex usrm login`
     tasks:
-    - aoex user role list --output json
+    - aoex usrm role list --output json
     check:
-      command: aoex user role list --output json
+      command: aoex usrm role list --output json
       proves: the candidate reads the estate's roles from the account plane
 - id: adm-health
   title: Show the status of every AO daemon of the estate
