@@ -57,19 +57,19 @@ pools:
     choices: ["yes", "no — there is no self-approval", only at night, only for restores]
     answer: 1
     explain: Segregation of duties refuses a self-approval.
-    source: user/README.md#segregation-of-duties
+    source: usrm/README.md#segregation-of-duties
   - id: adm-o2
     q: What is the default mode of the command-line rights check?
     choices: [enforce — it refuses, warn — it never refuses and logs a refusal, "off", ask the operator]
     answer: 1
     explain: The rights check warns by default.
-    source: user/README.md#segregation-of-duties
+    source: usrm/README.md#segregation-of-duties
   - id: adm-o3
     q: How does a service account log in?
     choices: [with a password, with its key file only, with a one-time code, it does not log in]
     answer: 1
     explain: A service account authenticates with its key file.
-    source: user/README.md
+    source: usrm/README.md
   - id: adm-o4
     q: Which housekeeping step cannot be undone?
     choices: [plan, prune execute, report, list]
@@ -92,9 +92,9 @@ practical:
 - id: adm-roles
   title: Read the accounts' roles of the estate as a program would
   minutes: 10
-  families: [user]
+  families: [usrm]
   sources:
-  - user/docs/md/commands.md
+  - usrm/docs/md/commands.md
   lab:
     setup:
     - an estate with accounts enrolled, logged in with `aoex usrm login`
