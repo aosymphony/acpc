@@ -7,9 +7,9 @@ What ships under `specs/example`: one runnable workflow per example (`wf/`). Thi
 ## Run them
 
 ```sh
-scripts/aoex.sh acpc example --list          # the examples by name
-scripts/aoex.sh acpc example all             # every example, as a smoke test
-scripts/aoex.sh acpc example set-policy-get-policy
+aoex sdlc run example --family acpc --list true          # the examples by name
+aoex sdlc run example --family acpc             # every example, as a smoke test
+aoex sdlc run example --family acpc --name set-policy-get-policy
 ```
 
 ## The examples
