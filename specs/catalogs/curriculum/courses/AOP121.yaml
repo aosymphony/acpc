@@ -140,7 +140,7 @@ modules:
         explain: The command, its messages and its run are the facts every case starts from.
         source: msgh/README.md
       - q: Which command shows whether the estate's daemons are up?
-        choices: [aoex moni daemon status --all, aoex wfen history list, aoex prot backup, aoex user role list]
+        choices: [aoex moni daemon status --all, aoex wfen history list, aoex prot backup, aoex usrm role list]
         answer: 0
         explain: moni reports every daemon's status.
         source: moni/docs/md/commands.md
