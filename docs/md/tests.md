@@ -43,12 +43,16 @@ A scenario with cases names them; `exit` in the check column means only the exit
 | `check lab` | cli | `curriculum-and-labs` | asserted | the compiled-in partner curriculum lists, shows and outlines |
 | `check lab` | unit | `aoex-acpc` `check_lab_dry_run_runs_nothing_and_a_reading_is_refused` | test | check lab dry run runs nothing and a reading is refused |
 | `draw exam` | cli | `certification-and-exams` | asserted | certifications and tiers list |
+| `draw exam` | cli | `acse:pricing-and-quotes` (pricing-and-quotes) | asserted | the price list, the offer example to the euro, 24x7 after the discounts, partner, MSP, migration and appliance, a changed and a refused price, credits, the price document, the course AOS210 with its lab and the sales ex… |
 | `draw exam` | unit | `aoex-acpc` `draw_exam_takes_a_seed_and_refuses_an_unknown_exam` | test | draw exam takes a seed and refuses an unknown exam |
+| `draw exam` | integration | `acse:pricing-and-quotes` (pricing-and-quotes) | asserted | the price list, the offer example to the euro, 24x7 after the discounts, partner, MSP, migration and appliance, a changed and a refused price, credits, the price document, the course AOS210 with its lab and the sales ex… |
 | `exam lab` | cli | `certification-and-exams` | asserted | certifications and tiers list |
 | `exam lab` | unit | `aoex-acpc` `exam_lab_dry_run_runs_nothing_and_refuses_an_unknown_task` | test | exam lab dry run runs nothing and refuses an unknown task |
 | `get policy` | — | — | — | excluded by the test plan |
 | `grade exam` | cli | `certification-and-exams` | asserted | certifications and tiers list |
+| `grade exam` | cli | `acse:pricing-and-quotes` (pricing-and-quotes) | asserted | the price list, the offer example to the euro, 24x7 after the discounts, partner, MSP, migration and appliance, a changed and a refused price, credits, the price document, the course AOS210 with its lab and the sales ex… |
 | `grade exam` | unit | `aoex-acpc` `grade_exam_passes_a_right_sheet_and_fails_a_wrong_one` | test | grade exam passes a right sheet and fails a wrong one |
+| `grade exam` | integration | `acse:pricing-and-quotes` (pricing-and-quotes) | asserted | the price list, the offer example to the euro, 24x7 after the discounts, partner, MSP, migration and appliance, a changed and a refused price, credits, the price document, the course AOS210 with its lab and the sales ex… |
 | `list certifications` | cli | `certification-and-exams` | asserted | certifications and tiers list |
 | `list certifications` | unit | `aoex-acpc` `list_certifications_lists_the_three_levels_in_order` | test | list certifications lists the three levels in order |
 | `list curricula` | cli | `curriculum-and-labs` | asserted | the compiled-in partner curriculum lists, shows and outlines |
