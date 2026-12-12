@@ -57,7 +57,7 @@ pools:
   questions:
   - id: opr-o1
     q: A customer's run failed at step 7 of 12 and the cause is fixed. Which verb continues it at step 7 without redoing steps 1 to 6?
-    choices: [aoex wfen history get, aoex wfen resume, aoex wfen queue submit, a new run of the same command]
+    choices: [aoex wfen history show, aoex wfen resume, aoex wfen queue submit, a new run of the same command]
     answer: 1
     explain: resume continues a failed run at its failed step.
     source: wfen/docs/md/commands.md#10.7

@@ -89,9 +89,9 @@ practical:
     - mkdir -p ${LAB}
     tasks:
     - Write ${LAB}/card.yaml — a card with a variable SOURCE and three steps, the third depending on the other two
-    - aoex wfen validate --file ${LAB}/card.yaml
+    - aoex wfen check --file ${LAB}/card.yaml
     check:
-      command: aoex wfen validate --file ${LAB}/card.yaml
+      command: aoex wfen check --file ${LAB}/card.yaml
       proves: the candidate's card is structurally valid for the card engine
 - id: adv-conformance
   title: The conformance evidence of a family, as a program reads it

@@ -59,7 +59,7 @@ modules:
       - the customer's estate (or a lab estate where a command has run)
       tasks:
       - aoex wfen history list --limit 20
-      - aoex wfen history get <run-id>
+      - aoex wfen history show <run-id>
       - aoex wfen history logs <run-id>
       - aoex wfen history report <run-id> --out ${LAB}/report.md
       check:
