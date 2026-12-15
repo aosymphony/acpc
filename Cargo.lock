@@ -5,19 +5,26 @@ version = 4
 [[package]]
 name = "acds-embed"
 version = "1.0.0"
-source = "git+https://github.com/aosymphony/acds.git?tag=v1.1.61#fbd9412096c0632370998b956026a27bec0393d0"
+source = "git+https://github.com/aosymphony/acds.git?tag=v1.1.62#7980e326915c0af849ea36e2250716cb286184d6"
 
 [[package]]
 name = "acds-lib"
 version = "1.0.0"
-source = "git+https://github.com/aosymphony/acds.git?tag=v1.1.61#fbd9412096c0632370998b956026a27bec0393d0"
+source = "git+https://github.com/aosymphony/acds.git?tag=v1.1.62#7980e326915c0af849ea36e2250716cb286184d6"
 dependencies = [
  "acds-embed",
+ "chrono",
  "clap",
+ "fancy-regex",
  "fndn-prim",
+ "libc",
+ "regex",
  "serde",
  "serde_json",
  "serde_yaml",
+ "shlex 1.3.0",
+ "similar",
+ "toml",
 ]
 
 [[package]]
@@ -126,6 +133,21 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
 
 [[package]]
+name = "bit-set"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "08807e080ed7f9d5433fa9b275196cfc35414f66a0c79d864dc51a0d825231a3"
+dependencies = [
+ "bit-vec",
+]
+
+[[package]]
+name = "bit-vec"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5e764a1d40d510daf35e07be9eb06e75770908c27d411ee6c92109c9840eaaf7"
+
+[[package]]
 name = "block-buffer"
 version = "0.10.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -147,7 +169,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "02f0e023adb368345ce0ca6cdfc0f24a06554468d0e8503e14a0841de79bfa69"
 dependencies = [
  "find-msvc-tools",
- "shlex",
+ "shlex 2.0.1",
 ]
 
 [[package]]
@@ -159,7 +181,7 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 [[package]]
 name = "cfgs-lib"
 version = "1.0.0"
-source = "git+https://github.com/aosymphony/cfgs.git?tag=v1.1.61#c937739997ac20904d7f79f6ea9b0673e11ad14c"
+source = "git+https://github.com/aosymphony/cfgs.git?tag=v1.1.62#e796f070914aeb77907086fdf8be458af988fb00"
 dependencies = [
  "fndn-prim",
  "serde",
@@ -250,7 +272,7 @@ checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570"
 [[package]]
 name = "command-spec"
 version = "1.0.0"
-source = "git+https://github.com/aosymphony/clap.git?tag=v1.1.61#ce8b29ace47727966f6bc8237a4d4ac56954884b"
+source = "git+https://github.com/aosymphony/clap.git?tag=v1.1.62#89895eb6c896d939d76fb7e966e1ada8d9599a6c"
 dependencies = [
  "anyhow",
  "base64",
@@ -291,7 +313,7 @@ dependencies = [
 [[package]]
 name = "crlt-lib"
 version = "1.0.0"
-source = "git+https://github.com/aosymphony/crlt.git?tag=v1.1.61#cff2f32d5a160534e32742572a4307958c904214"
+source = "git+https://github.com/aosymphony/crlt.git?tag=v1.1.62#72defde8e7000ce9069433d8b67bacfef32724fb"
 dependencies = [
  "chrono",
  "serde",
@@ -327,6 +349,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
 
 [[package]]
+name = "fancy-regex"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6e24cb5a94bcae1e5408b0effca5cd7172ea3c5755049c5f3af4cd283a165298"
+dependencies = [
+ "bit-set",
+ "regex-automata",
+ "regex-syntax",
+]
+
+[[package]]
 name = "find-msvc-tools"
 version = "0.1.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -335,7 +368,7 @@ checksum = "1c66915cc5391097de7a2b0b972e8505aa33c0df401fd3a6811dbdb32881ba48"
 [[package]]
 name = "fndn-prim"
 version = "1.0.0"
-source = "git+https://github.com/aosymphony/fndn.git?tag=v1.1.61#373146a4d75b2d0b45fb7c8569ee7ae96136bae0"
+source = "git+https://github.com/aosymphony/fndn.git?tag=v1.1.62#373146a4d75b2d0b45fb7c8569ee7ae96136bae0"
 dependencies = [
  "libc",
  "serde",
@@ -480,7 +513,7 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 [[package]]
 name = "msgh-lib"
 version = "0.1.0"
-source = "git+https://github.com/aosymphony/msgh.git?tag=v1.1.61#037de4d3b43be942e0924cbfa43959ba0012b5ad"
+source = "git+https://github.com/aosymphony/msgh.git?tag=v1.1.62#3031aab290f6d004b70a40fc7a20cd758f7f1778"
 dependencies = [
  "chrono",
  "crlt-lib",
@@ -533,7 +566,7 @@ checksum = "c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752"
 [[package]]
 name = "policy-lib"
 version = "1.0.0"
-source = "git+https://github.com/aosymphony/clap.git?tag=v1.1.61#ce8b29ace47727966f6bc8237a4d4ac56954884b"
+source = "git+https://github.com/aosymphony/clap.git?tag=v1.1.62#89895eb6c896d939d76fb7e966e1ada8d9599a6c"
 dependencies = [
  "anyhow",
  "chrono",
@@ -558,7 +591,7 @@ dependencies = [
 [[package]]
 name = "prvd-manifest"
 version = "1.0.0"
-source = "git+https://github.com/aosymphony/prvd.git?tag=v1.1.61#2231ab0bde49922e56ba1c66ca001b804349c66f"
+source = "git+https://github.com/aosymphony/prvd.git?tag=v1.1.62#77b7133629ce09571920d8e2e4d6959c4d644308"
 dependencies = [
  "fndn-prim",
  "serde",
@@ -700,9 +733,21 @@ dependencies = [
 
 [[package]]
 name = "shlex"
+version = "1.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64"
+
+[[package]]
+name = "shlex"
 version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
+
+[[package]]
+name = "similar"
+version = "2.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bbbb5d9659141646ae647b42fe094daf6c6192d1620870b449d9557f748b2daa"
 
 [[package]]
 name = "siphasher"
@@ -965,7 +1010,7 @@ dependencies = [
 [[package]]
 name = "workflow-spec"
 version = "1.0.0"
-source = "git+https://github.com/aosymphony/wfsp.git?tag=v1.1.61#6e399d41a3d36ca2ff6f15de4b0f218c0505dec2"
+source = "git+https://github.com/aosymphony/wfsp.git?tag=v1.1.62#09cbf06879a0a2b334cfb1f8de6fd46e1e9ce2a7"
 dependencies = [
  "fndn-prim",
  "indexmap",
@@ -978,7 +1023,7 @@ dependencies = [
 [[package]]
 name = "workload-spec"
 version = "1.0.0"
-source = "git+https://github.com/aosymphony/wlsp.git?tag=v1.1.61#8e305041d4812ee34e4d2e5de7bd5788fe3d7704"
+source = "git+https://github.com/aosymphony/wlsp.git?tag=v1.1.62#4353d05fff7727fe17020c9da584987e07db96e9"
 dependencies = [
  "fndn-prim",
  "serde",
@@ -987,7 +1032,7 @@ dependencies = [
 [[package]]
 name = "workload-worklist"
 version = "1.0.0"
-source = "git+https://github.com/aosymphony/wlsp.git?tag=v1.1.61#8e305041d4812ee34e4d2e5de7bd5788fe3d7704"
+source = "git+https://github.com/aosymphony/wlsp.git?tag=v1.1.62#4353d05fff7727fe17020c9da584987e07db96e9"
 dependencies = [
  "fndn-prim",
  "libc",
