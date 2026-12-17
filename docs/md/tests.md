@@ -27,7 +27,7 @@ The gate `check-command-tests` reads the same model; the rules are in [`command-
 
 ## 2. The commands and their tests
 
-15 commands; 13 have every test kind their class requires.
+16 commands; 13 have every test kind their class requires.
 One row per command and test: the kind, the test, what it proves.
 A scenario with cases names them; `exit` in the check column means only the exit code is checked, `asserted` that the outcome is.
 `<family>:<scenario>` is a scenario of another family that calls the command.
@@ -42,6 +42,7 @@ A scenario with cases names them; `exit` in the check column means only the exit
 | `check` | unit | `acpc-lib` `the_embedded_catalogue_checks_clean_against_the_fleet` | test | the embedded catalogue checks clean against the fleet |
 | `check lab` | cli | `curriculum-and-labs` | asserted | the compiled-in partner curriculum lists, shows and outlines |
 | `check lab` | unit | `aoex-acpc` `check_lab_dry_run_runs_nothing_and_a_reading_is_refused` | test | check lab dry run runs nothing and a reading is refused |
+| `delete policy` | — | — | — | not tested yet |
 | `draw exam` | cli | `certification-and-exams` | asserted | certifications and tiers list |
 | `draw exam` | cli | `acse:pricing-and-quotes` (pricing-and-quotes) | asserted | the price list, the offer example to the euro, 24x7 after the discounts, partner, MSP, migration and appliance, a changed and a refused price, credits, the price document, the course AOS210 with its lab and the sales ex… |
 | `draw exam` | unit | `aoex-acpc` `draw_exam_takes_a_seed_and_refuses_an_unknown_exam` | test | draw exam takes a seed and refuses an unknown exam |
@@ -71,7 +72,11 @@ A scenario with cases names them; `exit` in the check column means only the exit
 
 ## 3. Not tested yet
 
-Every command has every required kind.
+A required kind without a test, and the rule that requires it.
+
+| command | missing | required because |
+|---|---|---|
+| `delete policy` | cli | every command |
 
 ## 4. Called, the result not checked
 
