@@ -80,9 +80,9 @@ modules:
       setup:
       - an installed estate with moni
       tasks:
-      - aoex moni daemon status --all
+      - aoex moni daemon status --all true
       check:
-        command: aoex moni daemon status --all
+        command: aoex moni daemon status --all true
         proves: the partner reads the health of the estate's daemons
   - id: aop121-ai-window
     title: The AI window — a message explained, with its sources

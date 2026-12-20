@@ -25,7 +25,7 @@ tasks:
     && python3 -c 'import json,sys; v=json.load(open(sys.argv[1]));
     assert [c["code"] for c in v] == ["AOP121"], v;
     assert all(c["member"] == "acpc" for c in v), v' "${WORK}"/courses.json
-    && aoex acpc list curricula --lessons --level operator > "${WORK}"/lessons.txt
+    && aoex acpc list curricula --lessons true --level operator > "${WORK}"/lessons.txt
     && grep -q 'aop121-find-the-run  *lab' "${WORK}"/lessons.txt
     && grep -q '^8 lesson(s)' "${WORK}"/lessons.txt
     && ! aoex acpc list curricula --level no-such-level 2> "${WORK}"/level.txt
@@ -66,7 +66,7 @@ tasks:
     mkdir -p "${WORK}"/ok "${WORK}"/bad "${WORK}"/lab
     && printf '#!/bin/sh\necho "$@" > "$LAB/args"\nexit 0\n' > "${WORK}"/ok/aoex && chmod +x "${WORK}"/ok/aoex
     && printf '#!/bin/sh\necho "no history" >&2\nexit 13\n' > "${WORK}"/bad/aoex && chmod +x "${WORK}"/bad/aoex
-    && aoex acpc check lab aop121-find-the-run --lab-dir "${WORK}"/lab --dry-run > "${WORK}"/dry.txt
+    && aoex acpc check lab aop121-find-the-run --lab-dir "${WORK}"/lab --dry-run true > "${WORK}"/dry.txt
     && grep -q 'aoex wfen history list --limit 20' "${WORK}"/dry.txt && test ! -e "${WORK}"/lab/args
     && aoex acpc check lab aop121-find-the-run --aoex "${WORK}"/ok/aoex --lab-dir "${WORK}"/lab --output json > "${WORK}"/pass.json
     && python3 -c 'import json,sys; v=json.load(open(sys.argv[1])); assert v["passed"] and v["exit"] == 0, v' "${WORK}"/pass.json

@@ -20,7 +20,7 @@ pools:
     explain: Configuration, state and secrets of AO live under the estate's own directories, never an account's home.
     source: ao/docs/md/deployment-layout.md#config-state-and-secrets--never-an-accounts-home
   - id: adm-e2
-    q: What does `aoex install prot` install?
+    q: What does `aoex install --family prot` install?
     choices: [prot alone, "prot and every family it requires, the engines included", every family of the fleet, only prot's documents]
     answer: 1
     explain: The install closure brings what the family requires, the workflow and workload engines included.
@@ -113,7 +113,7 @@ practical:
     setup:
     - an installed estate with moni
     tasks:
-    - aoex moni daemon status --all
+    - aoex moni daemon status --all true
     check:
-      command: aoex moni daemon status --all
+      command: aoex moni daemon status --all true
       proves: the candidate reads the health of the estate's daemons
