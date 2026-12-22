@@ -335,14 +335,6 @@ commands:
               the command
             type: string
             value: COMMAND
-          json:
-            help: |-
-              `--output json` in its former spelling (still taken)
-            value: JSON
-            hidden: true
-            possible_values:
-            - 'true'
-            - 'false'
   grade:
     about: 'Grade: exam (an answer sheet)'
     compiled: true
