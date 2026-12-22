@@ -335,6 +335,16 @@ commands:
               the command
             type: string
             value: COMMAND
+          output:
+            help: |-
+              The form of the answer: text, or json — one JSON
+              object (`{family, policies: […]}`)
+            type: enum
+            value: OUTPUT
+            default: text
+            possible_values:
+            - text
+            - json
   grade:
     about: 'Grade: exam (an answer sheet)'
     compiled: true
