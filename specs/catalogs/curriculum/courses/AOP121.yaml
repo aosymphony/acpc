@@ -88,12 +88,12 @@ modules:
     title: The AI window — a message explained, with its sources
     kind: reading
     minutes: 8
-    families: [fgui]
+    families: [guip]
     objectives:
     - Ask the AI window what a message means and which activity answers it
     - Explain that the AI window proposes and never runs anything — the person runs the command
     sources:
-    - fgui/docs/md/processing.md#8
+    - guip/docs/md/processing.md#8
 - id: aop121-m3
   title: Solving or escalating
   lessons:

@@ -78,7 +78,7 @@ pools:
     choices: [the GUI runs it in the browser, "it is queued for the workflow engine, which runs it", it is mailed to an administrator, it runs on the operator's laptop]
     answer: 1
     explain: The GUI hands the command to the workflow engine's queue; the engine runs it and records the run.
-    source: fgui/README.md
+    source: guip/README.md
   - id: opr-o5
     q: A customer reads out a numbered message on the phone. Where is its meaning written?
     choices: [in the family's message catalogue, only in AO's support tickets, in the operating system's log, nowhere — the number is random]
