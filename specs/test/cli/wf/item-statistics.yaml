@@ -1,0 +1,48 @@
+# AO workflow — scenario: item-statistics
+#
+# THE ITEM STATISTICS OF AN EXAM: a small catalogue of the work directory
+# (`--catalogue`: one exam of three questions in one pool, every paper drawing
+# all three, the answers known to the scenario) and twelve graded sheets —
+# q1 always right, q2 right on the strong sheets only, q3 never right — plus
+# a sheet of another exam and a file that is no sheet. `report items` counts
+# every sheet of the exam, skips the other two, and flags q1 too easy, q3 too
+# hard, q2 discriminating.
+name: item-statistics
+description: |-
+  Scenario: acpc report items over twelve graded sheets of a small catalogue: difficulty, discrimination, the flags, the pool balance, the skipped files.
+runner: shell
+variables:
+  WORK: ''        # the small catalogue and the sheets. Required.
+sandbox:
+  dirs: ['$WORK/cat/certification/exams', '$WORK/sheets']
+tier: single
+audience: quick
+tasks:
+- name: a-small-exam-and-twelve-sheets
+  command: >-
+    printf '%s\n' 'tiers: []' 'certifications:' '- {id: T-CERT, title: T, level: operator, description: d, courses: [AOP121], exam: T-EXAM, validity-months: 12, recertification: r}'
+    > "${WORK}"/cat/certification/certifications.yaml
+    && printf '%s\n' 'id: T-EXAM' 'certification: T-CERT' 'title: T' 'minutes: 10' 'passing-score: 60' 'draws: [{pool: p, questions: 3}]' 'pools:' '- id: p' '  title: P' '  questions:'
+    '  - {id: q1, q: a, choices: [x, y], answer: 0, explain: e, source: ao-ao/README.md}' '  - {id: q2, q: b, choices: [x, y], answer: 1, explain: e, source: ao-ao/README.md}'
+    '  - {id: q3, q: c, choices: [x, y], answer: 0, explain: e, source: ao-ao/README.md}' 'practical: []'
+    > "${WORK}"/cat/certification/exams/T-EXAM.yaml
+    && for i in $(seq 1 12); do if [ "$i" -le 6 ]; then q2=b; else q2=a; fi;
+    printf 'exam: T-EXAM\nseed: %s\nanswers: {q1: a, q2: %s, q3: b}\n' "$i" "$q2" > "${WORK}"/sheets/s$i.yaml; done
+    && printf 'exam: OTHER-EXAM\nseed: 1\nanswers: {}\n' > "${WORK}"/sheets/other.yaml
+    && echo '[1, 2]' > "${WORK}"/sheets/junk.json
+- name: the-items-are-graded-and-flagged
+  command: >-
+    aoex acpc --catalogue "${WORK}"/cat report items T-EXAM --sheets "${WORK}"/sheets --output json > "${WORK}"/items.json
+    && python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); i={x["question"]: x for x in r["items"]};
+    assert r["sheets"]==12 and r["passed"]==6 and len(r["skipped"])==2, r;
+    assert i["q1"]["difficulty"]==1.0 and "too easy" in i["q1"]["flags"], i["q1"];
+    assert i["q3"]["difficulty"]==0.0 and "too hard" in i["q3"]["flags"], i["q3"];
+    assert i["q2"]["difficulty"]==0.5 and i["q2"]["discrimination"]==1.0 and i["q2"]["flags"]==[], i["q2"];
+    assert all(x["drawn"]==12 for x in r["items"]) and r["pools"][0]["drawn"]==36, r["pools"]' "${WORK}"/items.json
+    && aoex acpc --catalogue "${WORK}"/cat report items T-EXAM --sheets "${WORK}"/sheets > "${WORK}"/items.txt
+    && head -1 "${WORK}"/items.txt | grep -x 'T-EXAM  12 sheet(s), 6 passed, mean score 49.5 %' > /dev/null
+    && grep -Eq '^q2 +p +drawn +12  p +0.50  D +1.00' "${WORK}"/items.txt
+    && { rc=0; aoex acpc --catalogue "${WORK}"/cat report items NO-EXAM --sheets "${WORK}"/sheets 2> "${WORK}"/no.err || rc=$?; test "$rc" -eq 1 && grep -q 'NO-EXAM: no such exam' "${WORK}"/no.err; }
+edges:
+- from: a-small-exam-and-twelve-sheets
+  to: the-items-are-graded-and-flagged

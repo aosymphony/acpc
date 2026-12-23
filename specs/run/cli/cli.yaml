@@ -478,6 +478,47 @@ commands:
             The course's code (AOP121)
           type: string
           required: true
+  report:
+    about: |-
+      Report: items (the statistics of an exam's questions from graded
+      sheets)
+    compiled: true
+    commands:
+      items:
+        about: Report the item statistics of an exam from its answer sheets
+        about_long: |-
+          Report the item statistics of an exam from its answer sheets.
+
+          ITEM STATISTICS: every answer sheet of the exam in `--sheets` is
+          graded against the paper its seed draws; per question the times
+          drawn, the difficulty (the share answered right), the
+          discrimination (best 27 % of sheets minus weakest 27 %) and the
+          flags of an item review (too easy, too hard, not discriminating,
+          never drawn); per pool the questions, the draws and the mean
+          difficulty. Reads only.
+        parameters:
+          sheets:
+            help: |-
+              The directory of graded answer sheets (`{exam, seed,
+              answers}`, YAML or JSON)
+            type: path
+            value: SHEETS
+            required: true
+          output:
+            help: |-
+              text for a person, json for a program
+            type: enum
+            value: OUTPUT
+            default: text
+            possible_values:
+            - text
+            - json
+        positionals:
+        - name: exam
+          help: |-
+            The exam's id (AOCP-OPR-EXAM …)
+          type: string
+          required: true
   set:
     about: Set a parameter policy (`set policy`)
     compiled: true
@@ -595,6 +636,11 @@ commands:
               check, every quiz's questions — never an answer
             parameters:
             - out
+            - output
+          report items:
+            about: Report the item statistics of an exam from its answer sheets
+            parameters:
+            - sheets
             - output
           show certification:
             about: |-

@@ -67,3 +67,12 @@ are not part of the academy.
 
 The partner register — who holds which certificate, since when and until
 when — is not built.
+
+ITEM STATISTICS keep the pools honest: `aoex acpc report items <exam>
+--sheets DIR` grades every answer sheet of the exam against the paper its
+seed draws and gives per question the difficulty (the share answered right)
+and the discrimination (the best 27 % of sheets against the weakest 27 %),
+flagging a question too easy (above 0.90), too hard (below 0.20), not
+discriminating (below 0.10 at ten sheets or more) or never drawn, and per
+pool its draws and mean difficulty — the item review before the next
+release line's exam.

@@ -19,6 +19,8 @@ use acds_lib::render::{self, Output};
 use acds_lib::Catalogue;
 use clap::{Parser, Subcommand};
 
+mod items;
+
 #[derive(Parser)]
 #[command(
     name = "aoex-acpc",
@@ -98,6 +100,12 @@ enum Top {
     Exam {
         #[command(subcommand)]
         command: ExamCmd,
+    },
+    /// Report: items (the statistics of an exam's questions from graded
+    /// sheets).
+    Report {
+        #[command(subcommand)]
+        command: ReportCmd,
     },
     /// Write the man pages (`aoex-acpc.1`, `aoex-acpc-<verb>.1`).
     #[command(hide = true)]
@@ -288,6 +296,31 @@ enum GradeCmd {
 }
 
 #[derive(Subcommand)]
+enum ReportCmd {
+    /// Report the item statistics of an exam from its answer sheets.
+    ///
+    /// ITEM STATISTICS: every answer sheet of the exam in `--sheets` is
+    /// graded against the paper its seed draws; per question the times
+    /// drawn, the difficulty (the share answered right), the
+    /// discrimination (best 27 % of sheets minus weakest 27 %) and the
+    /// flags of an item review (too easy, too hard, not discriminating,
+    /// never drawn); per pool the questions, the draws and the mean
+    /// difficulty. Reads only.
+    Items {
+        /// The exam's id (AOCP-OPR-EXAM …).
+        #[arg(value_name = "EXAM")]
+        exam: String,
+        /// The directory of graded answer sheets (`{exam, seed, answers}`,
+        /// YAML or JSON).
+        #[arg(long, value_name = "SHEETS")]
+        sheets: PathBuf,
+        /// text for a person, json for a program.
+        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
+        output: Output,
+    },
+}
+
+#[derive(Subcommand)]
 enum CertificationCmd {
     /// Write the certification plan of a certification or a partner tier
     /// as a document.
@@ -409,6 +442,7 @@ fn run(cli: Cli) -> Result<bool, String> {
         Top::Exam { command: ExamCmd::Lab { exam, task, lab_dir, aoex, dry_run, output } } => {
             render::exam_lab(&cat, &exam, &task, lab_dir, aoex.as_deref(), dry_run, output)
         }
+        Top::Report { command: ReportCmd::Items { exam, sheets, output } } => items::report_items(&cat, &exam, &sheets, output),
         Top::GenMan { .. } | Top::GenSpecsCli { .. } => unreachable!(),
     }
 }
@@ -612,6 +646,45 @@ mod tests {
         assert_eq!(go(&["exam", "lab", "AOCP-OPR-EXAM", "opr-backup-verify", "--lab-dir", d.to_str().unwrap(), "--dry-run"]), Ok(true));
         assert!(std::fs::read_dir(&d).unwrap().next().is_none(), "a dry run writes nothing");
         assert_ne!(go(&["exam", "lab", "AOCP-OPR-EXAM", "no-such-task", "--dry-run"]), Ok(true));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    // tests: report items
+    #[test]
+    fn report_items_grades_every_sheet_and_flags_the_items() {
+        let d = scratch("items");
+        let cat = acpc_lib::catalogue();
+        let ex = cat.exam("AOCP-OPR-EXAM").unwrap();
+        // 20 sheets: the first 10 answer everything right, the others only the
+        // first question of their paper
+        for seed in 0..20u64 {
+            let paper = acds_lib::exam::draw(ex, seed).unwrap();
+            let answers: serde_json::Map<String, serde_json::Value> = paper
+                .questions
+                .iter()
+                .enumerate()
+                .map(|(i, q)| {
+                    let a = ex.pools.iter().flat_map(|p| &p.questions).find(|x| x.id == q.id).unwrap().answer;
+                    let right = seed < 10 || i == 0;
+                    (q.id.clone(), serde_json::json!(if right { a } else { (a + 1) % q.choices.len() }))
+                })
+                .collect();
+            std::fs::write(d.join(format!("s{seed}.json")), serde_json::json!({"exam": "AOCP-OPR-EXAM", "seed": seed, "answers": answers}).to_string()).unwrap();
+        }
+        std::fs::write(d.join("other.yaml"), "exam: AOCP-ADM-EXAM\nseed: 1\nanswers: {}\n").unwrap();
+        std::fs::write(d.join("junk.json"), "[1, 2]").unwrap();
+        let r = items::analyse(&cat, "AOCP-OPR-EXAM", &d).unwrap();
+        assert_eq!((r.sheets, r.passed), (20, 10));
+        assert_eq!(r.skipped.len(), 2, "{:?}", r.skipped);
+        let drawn: usize = r.items.iter().map(|i| i.drawn).sum();
+        assert_eq!(drawn, 20 * acds_lib::exam::draw(ex, 0).unwrap().questions.len(), "every drawn question is counted once");
+        assert!(r.items.iter().filter(|i| i.drawn > 0).all(|i| i.difficulty.is_some()));
+        assert!(r.items.iter().any(|i| i.discrimination.is_some_and(|d| d > 0.5)), "the strong sheets answer right, the weak ones wrong");
+        assert_eq!(r.pools.len(), ex.pools.len());
+        assert_eq!(go(&["report", "items", "AOCP-OPR-EXAM", "--sheets", d.to_str().unwrap(), "--output", "json"]), Ok(true));
+        assert_eq!(go(&["report", "items", "AOCP-OPR-EXAM", "--sheets", d.to_str().unwrap()]), Ok(true));
+        assert!(go(&["report", "items", "NO-SUCH-EXAM", "--sheets", d.to_str().unwrap()]).is_err());
+        assert!(go(&["report", "items", "AOCP-OPR-EXAM", "--sheets", d.join("none").to_str().unwrap()]).is_err());
         let _ = std::fs::remove_dir_all(&d);
     }
 

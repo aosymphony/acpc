@@ -9,3 +9,4 @@
 catalogue-check          single  wf/catalogue-check.yaml
 certification-and-exams  single  wf/certification-and-exams.yaml
 curriculum-and-labs      single  wf/curriculum-and-labs.yaml
+item-statistics          single  wf/item-statistics.yaml

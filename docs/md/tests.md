@@ -13,9 +13,9 @@ The gate `check-command-tests` reads the same model; the rules are in [`command-
 
 | suite | where | tests |
 |---|---|---|
-| CLI scenarios | `specs/test/cli/scenarios.tab` | 3 cases in 3 scenario files |
-| CLI scenarios, tier single | `specs/test/cli/scenarios.tab` | 3 |
-| unit tests | `#[test]` in the crates' `src/` | 17 |
+| CLI scenarios | `specs/test/cli/scenarios.tab` | 4 cases in 4 scenario files |
+| CLI scenarios, tier single | `specs/test/cli/scenarios.tab` | 4 |
+| unit tests | `#[test]` in the crates' `src/` | 18 |
 | integration tests | `#[test]` in the crates' `tests/` | 0 |
 
 ### Rust tests per crate
@@ -23,11 +23,11 @@ The gate `check-command-tests` reads the same model; the rules are in [`command-
 | crate | unit | integration | ignored |
 |---|---|---|---|
 | `acpc-lib` | 2 | 0 | 0 |
-| `aoex-acpc` | 15 | 0 | 0 |
+| `aoex-acpc` | 16 | 0 | 0 |
 
 ## 2. The commands and their tests
 
-16 commands; 13 have every test kind their class requires.
+17 commands; 14 have every test kind their class requires.
 One row per command and test: the kind, the test, what it proves.
 A scenario with cases names them; `exit` in the check column means only the exit code is checked, `asserted` that the outcome is.
 `<family>:<scenario>` is a scenario of another family that calls the command.
@@ -60,6 +60,8 @@ A scenario with cases names them; `exit` in the check column means only the exit
 | `list curricula` | unit | `aoex-acpc` `list_curricula_lists_the_partner_course_and_refuses_an_unknown_level` | test | list curricula lists the partner course and refuses an unknown level |
 | `outline curriculum` | cli | `curriculum-and-labs` | asserted | the compiled-in partner curriculum lists, shows and outlines |
 | `outline curriculum` | unit | `aoex-acpc` `outline_curriculum_writes_the_course_document` | test | outline curriculum writes the course document |
+| `report items` | cli | `item-statistics` | asserted | acpc report items over twelve graded sheets of a small catalogue: difficulty, discrimination, the flags, the pool balance, the skipped files. |
+| `report items` | unit | `aoex-acpc` `report_items_grades_every_sheet_and_flags_the_items` | test | report items grades every sheet and flags the items |
 | `set policy` | — | — | — | excluded by the test plan |
 | `show certification` | cli | `certification-and-exams` | asserted | certifications and tiers list |
 | `show certification` | unit | `aoex-acpc` `show_certification_shows_one_and_refuses_an_unknown_id` | test | show certification shows one and refuses an unknown id |
