@@ -6,12 +6,12 @@ use acds_lib::Fleet;
 use crate::catalogue;
 
 /// The fleet this checkout sits in: the directory above its side of the
-/// layout (op/, cl/, in/), else the directory above the checkout (a flat
+/// layout (op/, cl/, internal/), else the directory above the checkout (a flat
 /// fleet).
 fn fleet_root() -> PathBuf {
     let up = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..").join("..");
     let real = std::fs::canonicalize(&up).unwrap_or_else(|_| up.clone());
-    let side = real.file_name().and_then(|n| n.to_str()).is_some_and(|n| matches!(n, "op" | "cl" | "in"));
+    let side = real.file_name().and_then(|n| n.to_str()).is_some_and(|n| matches!(n, "op" | "cl" | "internal" | "in"));
     match real.parent() {
         Some(p) if side && p.join("op").is_dir() => p.to_path_buf(),
         _ => up,
