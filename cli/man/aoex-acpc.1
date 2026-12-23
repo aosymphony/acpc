@@ -4,7 +4,7 @@
 .SH NAME
 aoex\-acpc \- AO Platform — the acpc family CLI: AO Academy partner certification — the certifications, their exams and practical tasks, the partner tiers and the partner support course
 .SH SYNOPSIS
-\fBaoex acpc\fR [\fB\-\-catalogue\fR] [\fB\-h\fR|\fB\-\-help\fR] [\fB\-V\fR|\fB\-\-version\fR] <\fIsubcommands\fR>
+\fBaoex acpc\fR [\fB\-\-catalogue\fR] [\fB\-\-register\-dir\fR] [\fB\-h\fR|\fB\-\-help\fR] [\fB\-V\fR|\fB\-\-version\fR] <\fIsubcommands\fR>
 .SH DESCRIPTION
 The family executor: every `aoex acpc <verb> …` resolves to this binary.
 .PP
@@ -15,6 +15,12 @@ The partner certification of AO Academy as data — the certifications by level 
 Read the catalogue from this directory (laid out like the repo\*(Aqs specs/catalogs, video scripts in ../video) instead of the one compiled in
 .RS
 May also be specified with the \fBAO_ACPC_CATALOGUE\fR environment variable. 
+.RE
+.TP
+\fB\-\-register\-dir\fR \fI<REGISTER_DIR>\fR
+The certificate register\*(Aqs directory; empty = $AO_DATA/acpc/register
+.RS
+May also be specified with the \fBAO_ACPC_REGISTER\fR environment variable. 
 .RE
 .TP
 \fB\-h\fR, \fB\-\-help\fR
@@ -47,6 +53,18 @@ The certifications: the certification plan
 .TP
 aoex\-acpc\-exam(1)
 The exams: the grading of a practical task
+.TP
+aoex\-acpc\-create(1)
+Create: certificate (issued on a passed exam, a renewal replacing the last)
+.TP
+aoex\-acpc\-revoke(1)
+Revoke: certificate
+.TP
+aoex\-acpc\-export(1)
+Export: badge (a certificate as an Open Badges 3.0 credential)
+.TP
+aoex\-acpc\-verify(1)
+Verify: badge (an Open Badges 3.0 credential)
 .TP
 aoex\-acpc\-set(1)
 Set a parameter policy (`set policy`)

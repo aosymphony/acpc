@@ -19,6 +19,8 @@ use acds_lib::render::{self, Output};
 use acds_lib::Catalogue;
 use clap::{Parser, Subcommand};
 
+mod register;
+
 #[derive(Parser)]
 #[command(
     name = "aoex-acpc",
@@ -34,6 +36,10 @@ struct Cli {
     /// compiled in.
     #[arg(long, global = true, env = "AO_ACPC_CATALOGUE", value_name = "CATALOGUE")]
     catalogue: Option<PathBuf>,
+    /// The certificate register's directory; empty =
+    /// $AO_DATA/acpc/register.
+    #[arg(long, global = true, env = "AO_ACPC_REGISTER", value_name = "REGISTER_DIR")]
+    register_dir: Option<PathBuf>,
     #[command(subcommand)]
     command: Top,
 }
@@ -99,6 +105,27 @@ enum Top {
         #[command(subcommand)]
         command: ExamCmd,
     },
+    /// Create: certificate (issued on a passed exam, a renewal replacing the
+    /// last).
+    Create {
+        #[command(subcommand)]
+        command: register::CreateCmd,
+    },
+    /// Revoke: certificate.
+    Revoke {
+        #[command(subcommand)]
+        command: register::RevokeCmd,
+    },
+    /// Export: badge (a certificate as an Open Badges 3.0 credential).
+    Export {
+        #[command(subcommand)]
+        command: register::ExportCmd,
+    },
+    /// Verify: badge (an Open Badges 3.0 credential).
+    Verify {
+        #[command(subcommand)]
+        command: register::VerifyCmd,
+    },
     /// Write the man pages (`aoex-acpc.1`, `aoex-acpc-<verb>.1`).
     #[command(hide = true)]
     GenMan {
@@ -136,6 +163,54 @@ enum ListCmd {
         /// List the lessons, not the courses.
         #[arg(long, value_name = "LESSONS")]
         lessons: bool,
+        /// text for a person, json for a program.
+        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
+        output: Output,
+    },
+    /// List the certificates of the register.
+    ///
+    /// One line each: id, certification, holder, partner, issued → valid
+    /// until, state (valid, expiring, expired, superseded, revoked). The
+    /// filters combine.
+    Certificates {
+        /// Only this holder's.
+        #[arg(long, value_name = "HOLDER")]
+        holder: Option<String>,
+        /// Only this partner's.
+        #[arg(long, value_name = "PARTNER")]
+        partner: Option<String>,
+        /// Only this certification's.
+        #[arg(long, value_name = "CERTIFICATION")]
+        certification: Option<String>,
+        /// Only those in this state: valid, expiring, expired, superseded,
+        /// revoked.
+        #[arg(long, value_name = "STATE")]
+        state: Option<String>,
+        /// text for a person, json for a program.
+        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
+        output: Output,
+    },
+    /// List the certificates due for renewal: expiring, expired, older
+    /// release line.
+    ///
+    /// THE RENEWAL NOTICE: every certificate that expires within the notice
+    /// (`--within-days`), has expired without a renewal, or was proven on
+    /// an older release line than its exam tests today — with the
+    /// certification's recertification rule.
+    Renewals {
+        /// The notice: days before it expires.
+        #[arg(long, value_name = "WITHIN_DAYS", default_value = "60")]
+        within_days: i64,
+        /// Only this partner's.
+        #[arg(long, value_name = "PARTNER")]
+        partner: Option<String>,
+        /// text for a person, json for a program.
+        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
+        output: Output,
+    },
+    /// List the partners of the register with the tier computed from their
+    /// certified people.
+    Partners {
         /// text for a person, json for a program.
         #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
         output: Output,
@@ -178,6 +253,26 @@ enum ShowCmd {
         /// The certification's id (AOCP-OPR, AOCP-ADM, AOCP-ADV).
         #[arg(value_name = "CERTIFICATION")]
         certification: String,
+        /// text for a person, json for a program.
+        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
+        output: Output,
+    },
+    /// One certificate in full: holder, partner, exam, dates, state,
+    /// renewal, revocation.
+    Certificate {
+        /// The certificate's id (AOCP-OPR-0001).
+        #[arg(value_name = "CERTIFICATE")]
+        certificate: String,
+        /// text for a person, json for a program.
+        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
+        output: Output,
+    },
+    /// One partner: the tier computed from its certified people, who
+    /// holds what, what the next tier still needs.
+    Partner {
+        /// The partner's id.
+        #[arg(value_name = "PARTNER")]
+        partner: String,
         /// text for a person, json for a program.
         #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
         output: Output,
@@ -383,6 +478,7 @@ fn run(cli: Cli) -> Result<bool, String> {
         }
         None => acpc_lib::catalogue(),
     };
+    let reg = register::dir(cli.register_dir.as_deref());
     match cli.command {
         Top::List { command: ListCmd::Curricula { level, track, audience, lessons, output } } => {
             render::list(&cat, level, track, audience, lessons, output)
@@ -409,6 +505,23 @@ fn run(cli: Cli) -> Result<bool, String> {
         Top::Exam { command: ExamCmd::Lab { exam, task, lab_dir, aoex, dry_run, output } } => {
             render::exam_lab(&cat, &exam, &task, lab_dir, aoex.as_deref(), dry_run, output)
         }
+        Top::Create { command: register::CreateCmd::Certificate { holder, certification, sheet, task_passed, partner, issued, dry_run, output } } => {
+            register::create_certificate(&cat, &reg, &holder, &certification, &sheet, task_passed, partner, issued, dry_run, output)
+        }
+        Top::Revoke { command: register::RevokeCmd::Certificate { certificate, reason, dry_run, output } } => {
+            register::revoke_certificate(&reg, &certificate, &reason, dry_run, output)
+        }
+        Top::List { command: ListCmd::Certificates { holder, partner, certification, state, output } } => {
+            register::list_certificates(&reg, holder.as_deref(), partner.as_deref(), certification.as_deref(), state.as_deref(), output)
+        }
+        Top::Show { command: ShowCmd::Certificate { certificate, output } } => register::show_certificate(&reg, &certificate, output),
+        Top::List { command: ListCmd::Renewals { within_days, partner, output } } => register::list_renewals(&cat, &reg, within_days, partner.as_deref(), output),
+        Top::List { command: ListCmd::Partners { output } } => register::list_partners(&cat, &reg, output),
+        Top::Show { command: ShowCmd::Partner { partner, output } } => register::show_partner(&cat, &reg, &partner, output),
+        Top::Export { command: register::ExportCmd::Badge { certificate, key, issuer_id, issuer_name, out } } => {
+            register::export_badge(&cat, &reg, &certificate, key.as_deref(), acds_lib::badge::Issuer { id: issuer_id, name: issuer_name }, out.as_deref())
+        }
+        Top::Verify { command: register::VerifyCmd::Badge { badge, public_key, output } } => register::verify_badge(&reg, &badge, public_key.as_deref(), output),
         Top::GenMan { .. } | Top::GenSpecsCli { .. } => unreachable!(),
     }
 }
@@ -612,6 +725,157 @@ mod tests {
         assert_eq!(go(&["exam", "lab", "AOCP-OPR-EXAM", "opr-backup-verify", "--lab-dir", d.to_str().unwrap(), "--dry-run"]), Ok(true));
         assert!(std::fs::read_dir(&d).unwrap().next().is_none(), "a dry run writes nothing");
         assert_ne!(go(&["exam", "lab", "AOCP-OPR-EXAM", "no-such-task", "--dry-run"]), Ok(true));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    // ── the certificate register ──────────────────────────────────
+
+    /// A right answer sheet of an exam for a seed, written to `dir`.
+    fn right_sheet(dir: &Path, exam_id: &str, seed: u64, right: bool) -> PathBuf {
+        let cat = acpc_lib::catalogue();
+        let ex = cat.exam(exam_id).unwrap();
+        let paper = acds_lib::exam::draw(ex, seed).unwrap();
+        let answers: serde_json::Map<String, serde_json::Value> = paper
+            .questions
+            .iter()
+            .map(|q| {
+                let a = ex.pools.iter().flat_map(|p| &p.questions).find(|x| x.id == q.id).unwrap().answer;
+                (q.id.clone(), serde_json::json!(if right { a } else { (a + 1) % q.choices.len() }))
+            })
+            .collect();
+        let f = dir.join(format!("{exam_id}-{seed}-{right}.json"));
+        std::fs::write(&f, serde_json::json!({"exam": exam_id, "seed": seed, "answers": answers}).to_string()).unwrap();
+        f
+    }
+
+    fn tasks_of(exam_id: &str) -> Vec<String> {
+        acpc_lib::catalogue().exam(exam_id).unwrap().practical.iter().map(|t| t.id.clone()).collect()
+    }
+
+    fn issue(reg: &Path, d: &Path, holder: &str, partner: &str, cert: &str, exam_id: &str, issued: &str, dry: bool) -> Result<bool, String> {
+        let sheet = right_sheet(d, exam_id, 11, true);
+        let mut a: Vec<String> = ["--register-dir", reg.to_str().unwrap(), "create", "certificate", "--holder", holder, "--certification", cert, "--sheet", sheet.to_str().unwrap(), "--partner", partner, "--issued", issued]
+            .iter()
+            .map(|s| s.to_string())
+            .collect();
+        for t in tasks_of(exam_id) {
+            a.push("--task-passed".into());
+            a.push(t);
+        }
+        if dry {
+            a.push("--dry-run".into());
+        }
+        go(&a.iter().map(String::as_str).collect::<Vec<_>>())
+    }
+
+    // tests: create certificate, revoke certificate, list certificates, show certificate
+    #[test]
+    fn a_certificate_is_issued_on_a_passed_exam_renewed_and_revoked() {
+        let d = scratch("register");
+        let reg = d.join("register");
+        let r = reg.to_str().unwrap();
+        let today = acds_lib::register::today().to_string();
+        assert_eq!(issue(&reg, &d, "ann", "p1", "AOCP-OPR", "AOCP-OPR-EXAM", &today, true), Ok(true));
+        assert!(!reg.join("certificates.json").exists(), "a dry run issues nothing");
+        // a failed sheet, a missing task, a missing prerequisite: refused
+        let wrong = right_sheet(&d, "AOCP-OPR-EXAM", 11, false);
+        let e = go(&["--register-dir", r, "create", "certificate", "--holder", "ann", "--certification", "AOCP-OPR", "--sheet", wrong.to_str().unwrap()]).unwrap_err();
+        assert!(e.contains("no certificate"), "{e}");
+        let right = right_sheet(&d, "AOCP-OPR-EXAM", 11, true);
+        let e = go(&["--register-dir", r, "create", "certificate", "--holder", "ann", "--certification", "AOCP-OPR", "--sheet", right.to_str().unwrap()]).unwrap_err();
+        assert!(e.contains("not passed"), "{e}");
+        let e = issue(&reg, &d, "ann", "p1", "AOCP-ADM", "AOCP-ADM-EXAM", &today, false).unwrap_err();
+        assert!(e.contains("requires AOCP-OPR"), "{e}");
+        assert_eq!(issue(&reg, &d, "ann", "p1", "AOCP-OPR", "AOCP-OPR-EXAM", &today, false), Ok(true));
+        assert_eq!(issue(&reg, &d, "ann", "p1", "AOCP-ADM", "AOCP-ADM-EXAM", &today, false), Ok(true));
+        // the renewal replaces the last one
+        assert_eq!(issue(&reg, &d, "ann", "p1", "AOCP-OPR", "AOCP-OPR-EXAM", &today, false), Ok(true));
+        let rg = acds_lib::register::load(&reg).unwrap();
+        assert_eq!(rg.certificates.iter().map(|c| c.id.as_str()).collect::<Vec<_>>(), ["AOCP-OPR-0001", "AOCP-ADM-0001", "AOCP-OPR-0002"]);
+        assert_eq!(rg.get("AOCP-OPR-0001").unwrap().renewed_by.as_deref(), Some("AOCP-OPR-0002"));
+        assert_eq!(rg.get("AOCP-OPR-0002").unwrap().renews.as_deref(), Some("AOCP-OPR-0001"));
+        assert!(rg.get("AOCP-OPR-0002").unwrap().release_line.is_some(), "the exam's release line is carried");
+        assert_eq!(go(&["--register-dir", r, "list", "certificates", "--state", "valid", "--output", "json"]), Ok(true));
+        assert!(go(&["--register-dir", r, "list", "certificates", "--state", "lost"]).is_err());
+        assert_eq!(go(&["--register-dir", r, "show", "certificate", "AOCP-OPR-0002"]), Ok(true));
+        assert!(go(&["--register-dir", r, "show", "certificate", "AOCP-OPR-0099"]).is_err());
+        assert_eq!(go(&["--register-dir", r, "revoke", "certificate", "AOCP-ADM-0001", "--reason", "issued in error", "--dry-run"]), Ok(true));
+        assert!(acds_lib::register::load(&reg).unwrap().get("AOCP-ADM-0001").unwrap().revoked.is_none(), "a dry run revokes nothing");
+        assert_eq!(go(&["--register-dir", r, "revoke", "certificate", "AOCP-ADM-0001", "--reason", "issued in error"]), Ok(true));
+        assert!(go(&["--register-dir", r, "revoke", "certificate", "AOCP-ADM-0001", "--reason", "again"]).unwrap_err().contains("already"));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    // tests: list partners, show partner, list renewals
+    #[test]
+    fn the_tier_is_computed_and_renewals_are_listed() {
+        let d = scratch("tier");
+        let reg = d.join("register");
+        let r = reg.to_str().unwrap();
+        let today = acds_lib::register::today();
+        let old = (today - chrono::Duration::days(700)).to_string();
+        let now = today.to_string();
+        issue(&reg, &d, "ann", "p1", "AOCP-OPR", "AOCP-OPR-EXAM", &now, false).unwrap();
+        issue(&reg, &d, "bob", "p1", "AOCP-OPR", "AOCP-OPR-EXAM", &old, false).unwrap();
+        assert_eq!(go(&["--register-dir", r, "list", "partners", "--output", "json"]), Ok(true));
+        assert_eq!(go(&["--register-dir", r, "show", "partner", "p1"]), Ok(true));
+        assert!(go(&["--register-dir", r, "show", "partner", "p9"]).is_err());
+        let rg = acds_lib::register::load(&reg).unwrap();
+        let cat = acpc_lib::catalogue();
+        let t = acds_lib::register::tier("p1", &rg, cat.certifications.as_ref().unwrap(), today);
+        assert_eq!(t.people["AOCP-OPR"].len(), 2, "bob's certificate expires in about a month and still holds");
+        assert_eq!(go(&["--register-dir", r, "list", "renewals", "--output", "json"]), Ok(true));
+        let ann = rg.get("AOCP-OPR-0001").unwrap();
+        let bob = rg.get("AOCP-OPR-0002").unwrap();
+        assert!(due(&cat, bob, today).is_some_and(|w| w.starts_with("expires in")), "bob is due");
+        assert!(due(&cat, ann, today).is_none(), "ann is not");
+        let mut older = ann.clone();
+        older.release_line = Some("v0.9".into());
+        assert!(due(&cat, &older, today).is_some_and(|w| w.contains("proven on v0.9")), "an older release line is due");
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    fn due(cat: &Catalogue, c: &acds_lib::register::Certificate, today: chrono::NaiveDate) -> Option<String> {
+        register::due(cat, c, today, 60)
+    }
+
+    fn ed25519_pems() -> (String, String) {
+        use base64::Engine;
+        use ring::signature::KeyPair;
+        let rng = ring::rand::SystemRandom::new();
+        let pkcs8 = ring::signature::Ed25519KeyPair::generate_pkcs8(&rng).unwrap();
+        let kp = ring::signature::Ed25519KeyPair::from_pkcs8(pkcs8.as_ref()).unwrap();
+        let mut spki = vec![0x30, 0x2a, 0x30, 0x05, 0x06, 0x03, 0x2b, 0x65, 0x70, 0x03, 0x21, 0x00];
+        spki.extend_from_slice(kp.public_key().as_ref());
+        let b = base64::engine::general_purpose::STANDARD;
+        (
+            format!("-----BEGIN PRIVATE KEY-----\n{}\n-----END PRIVATE KEY-----\n", b.encode(pkcs8.as_ref())),
+            format!("-----BEGIN PUBLIC KEY-----\n{}\n-----END PUBLIC KEY-----\n", b.encode(&spki)),
+        )
+    }
+
+    // tests: export badge, verify badge
+    #[test]
+    fn a_certificate_is_exported_as_a_signed_badge_and_verified() {
+        let d = scratch("badge");
+        let reg = d.join("register");
+        let r = reg.to_str().unwrap();
+        issue(&reg, &d, "ann", "p1", "AOCP-OPR", "AOCP-OPR-EXAM", &acds_lib::register::today().to_string(), false).unwrap();
+        let (private, public) = ed25519_pems();
+        std::fs::write(d.join("issuer.pem"), private).unwrap();
+        std::fs::write(d.join("issuer.pub.pem"), public).unwrap();
+        let (jwt, json, key, pubk) = (d.join("out/ann.jwt"), d.join("ann.json"), format!("file:{}", d.join("issuer.pem").display()), d.join("issuer.pub.pem"));
+        assert_eq!(go(&["--register-dir", r, "export", "badge", "AOCP-OPR-0001", "--out", json.to_str().unwrap()]), Ok(true));
+        let vc: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&json).unwrap()).unwrap();
+        assert_eq!(vc["type"][1], "OpenBadgeCredential");
+        assert_eq!(go(&["--register-dir", r, "export", "badge", "AOCP-OPR-0001", "--key", &key, "--out", jwt.to_str().unwrap()]), Ok(true));
+        assert_eq!(go(&["--register-dir", r, "verify", "badge", jwt.to_str().unwrap(), "--public-key", pubk.to_str().unwrap()]), Ok(true));
+        assert_eq!(go(&["--register-dir", r, "verify", "badge", json.to_str().unwrap()]), Ok(false), "unsigned is never verified");
+        let e = go(&["--register-dir", r, "export", "badge", "AOCP-OPR-0001", "--key", "openbao:transit/acpc-badges"]).unwrap_err();
+        assert!(e.contains("USER"), "{e}");
+        go(&["--register-dir", r, "revoke", "certificate", "AOCP-OPR-0001", "--reason", "r"]).unwrap();
+        assert_eq!(go(&["--register-dir", r, "verify", "badge", jwt.to_str().unwrap(), "--public-key", pubk.to_str().unwrap()]), Ok(false), "revoked fails");
+        assert!(go(&["--register-dir", r, "export", "badge", "AOCP-OPR-0001"]).unwrap_err().contains("revoked"));
         let _ = std::fs::remove_dir_all(&d);
     }
 

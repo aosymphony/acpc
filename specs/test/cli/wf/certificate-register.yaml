@@ -1,0 +1,72 @@
+# AO workflow — scenario: certificate-register
+#
+# THE CERTIFICATE REGISTER: a small catalogue of the work directory
+# (`--catalogue`, two certifications, the second requiring the first, an exam
+# whose answers the scenario knows, one practical task) and the register in
+# the sandbox. A certificate is issued on a passed sheet with its task (a dry
+# run first: nothing written), refused on a missing task and on a missing
+# prerequisite; a second holder's back-dated certificate is listed for
+# renewal; the partner's tier is computed from both; a certificate is
+# exported as an Open Badges 3.0 credential, signed with an Ed25519 key and
+# verified, then revoked — and its badge no longer verifies.
+name: certificate-register
+description: |-
+  Scenario: acpc create | revoke certificate, list | show certificate(s), list renewals, list | show partner(s), export | verify badge on a small catalogue and a sandbox register.
+runner: shell
+variables:
+  WORK: ''        # the small catalogue, the sheets, the keys, the register. Required.
+sandbox:
+  env:
+    AO_ACPC_REGISTER: $WORK/register
+    AO_ACDS_RECORD: $WORK/record
+  dirs: ['$WORK/cat/certification/exams']
+tier: single
+audience: quick
+tasks:
+- name: a-small-catalogue-and-two-sheets
+  command: >-
+    printf '%s\n' 'tiers:' '- {id: registered, title: R, order: 1, description: d, requires: []}' '- {id: certified, title: C, order: 2, description: d, requires: [{certification: T-OPR, people: 2}]}'
+    'certifications:' '- {id: T-OPR, title: Operator, level: operator, description: d, courses: [AOP121], exam: T-OPR-EXAM, validity-months: 24, recertification: r}'
+    '- {id: T-ADM, title: Administrator, level: administrator, description: d, courses: [AOP121], requires: [T-OPR], exam: T-ADM-EXAM, validity-months: 24, recertification: r}'
+    > "${WORK}"/cat/certification/certifications.yaml
+    && for e in OPR ADM; do printf '%s\n' "id: T-$e-EXAM" "certification: T-$e" 'title: T' 'minutes: 10' 'passing-score: 50' 'release-line: v1.1' 'draws: [{pool: p, questions: 2}]' 'pools:' '- id: p' '  title: P' '  questions:'
+    '  - {id: q1, q: a, choices: [x, y], answer: 0, explain: e, source: ao-ao/README.md}' '  - {id: q2, q: b, choices: [x, y], answer: 1, explain: e, source: ao-ao/README.md}'
+    'practical:' '- {id: t1, title: T, minutes: 5, families: [prot], sources: [ao-ao/README.md], lab: {setup: [], tasks: [t], check: {command: "true", proves: p}}}'
+    > "${WORK}"/cat/certification/exams/T-$e-EXAM.yaml; done
+    && printf 'exam: T-OPR-EXAM\nseed: 1\nanswers: {q1: a, q2: b}\n' > "${WORK}"/opr.yaml
+    && printf 'exam: T-ADM-EXAM\nseed: 1\nanswers: {q1: a, q2: b}\n' > "${WORK}"/adm.yaml
+- name: issued-on-a-passed-sheet-with-its-task
+  command: >-
+    aoex acpc --catalogue "${WORK}"/cat create certificate --holder ann --partner p1 --certification T-OPR --sheet "${WORK}"/opr.yaml --task-passed t1 --dry-run > "${WORK}"/dry.txt
+    && grep -q '^DRY RUN: nothing changed — create certificate: would issue T-OPR-0001' "${WORK}"/dry.txt && test ! -e "${WORK}"/register/certificates.json
+    && { rc=0; aoex acpc --catalogue "${WORK}"/cat create certificate --holder ann --certification T-OPR --sheet "${WORK}"/opr.yaml 2> "${WORK}"/notask.err || rc=$?; test "$rc" -eq 1 && grep -q 't1 not passed' "${WORK}"/notask.err; }
+    && { rc=0; aoex acpc --catalogue "${WORK}"/cat create certificate --holder ann --certification T-ADM --sheet "${WORK}"/adm.yaml --task-passed t1 2> "${WORK}"/noreq.err || rc=$?; test "$rc" -eq 1 && grep -q 'requires T-OPR held first' "${WORK}"/noreq.err; }
+    && aoex acpc --catalogue "${WORK}"/cat create certificate --holder ann --partner p1 --certification T-OPR --sheet "${WORK}"/opr.yaml --task-passed t1 | grep '^issued T-OPR-0001 ' > /dev/null
+    && aoex acpc --catalogue "${WORK}"/cat create certificate --holder ann --partner p1 --certification T-ADM --sheet "${WORK}"/adm.yaml --task-passed t1 | grep '^issued T-ADM-0001 ' > /dev/null
+    && aoex acpc --catalogue "${WORK}"/cat show certificate T-OPR-0001 --output json > "${WORK}"/c1.json
+    && python3 -c 'import json,sys; c=json.load(open(sys.argv[1])); assert c["holder"]=="ann" and c["state"]=="valid" and c["release-line"]=="v1.1" and c["tasks"]==["t1"] and c["score"]==100, c' "${WORK}"/c1.json
+- name: renewals-and-the-partner-tier
+  command: >-
+    aoex acpc --catalogue "${WORK}"/cat create certificate --holder bob --partner p1 --certification T-OPR --sheet "${WORK}"/opr.yaml --task-passed t1 --issued "$(date -d '-700 days' +%F)" > /dev/null
+    && aoex acpc --catalogue "${WORK}"/cat list renewals --output json > "${WORK}"/ren.json
+    && python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert [x["id"] for x in r]==["T-OPR-0002"] and r[0]["due"].startswith("expires in"), r' "${WORK}"/ren.json
+    && aoex acpc --catalogue "${WORK}"/cat list partners --output json > "${WORK}"/p.json
+    && python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p[0]["partner"]=="p1" and p[0]["tier"]=="certified" and p[0]["people"]["T-OPR"]==["ann", "bob"], p' "${WORK}"/p.json
+    && aoex acpc --catalogue "${WORK}"/cat show partner p1 | sed -n 1p | grep -x 'p1  tier certified' > /dev/null
+    && aoex acpc --catalogue "${WORK}"/cat list certificates --holder ann | tail -1 | grep -x '2 certificate(s)' > /dev/null
+- name: a-badge-signed-verified-and-revoked
+  command: >-
+    openssl genpkey -algorithm ed25519 -out "${WORK}"/issuer.pem 2> /dev/null && openssl pkey -in "${WORK}"/issuer.pem -pubout -out "${WORK}"/issuer.pub.pem
+    && aoex acpc --catalogue "${WORK}"/cat export badge T-OPR-0001 --out "${WORK}"/ann.json | grep '(unsigned)$' > /dev/null
+    && python3 -c 'import json,sys; v=json.load(open(sys.argv[1])); assert v["type"]==["VerifiableCredential", "OpenBadgeCredential"] and v["credentialSubject"]["achievement"]["achievementType"]=="Certification", v' "${WORK}"/ann.json
+    && aoex acpc --catalogue "${WORK}"/cat export badge T-OPR-0001 --key "file:${WORK}/issuer.pem" --out "${WORK}"/ann.jwt | grep '(VC-JWT)$' > /dev/null
+    && aoex acpc --catalogue "${WORK}"/cat verify badge "${WORK}"/ann.jwt --public-key "${WORK}"/issuer.pub.pem | sed -n 1p | grep '  VERIFIED$' > /dev/null
+    && aoex acpc --catalogue "${WORK}"/cat revoke certificate T-OPR-0001 --reason 'issued in error' | grep -x 'revoked T-OPR-0001 of ann' > /dev/null
+    && { rc=0; aoex acpc --catalogue "${WORK}"/cat verify badge "${WORK}"/ann.jwt --public-key "${WORK}"/issuer.pub.pem > "${WORK}"/v2.txt || rc=$?; test "$rc" -eq 1 && grep -q 'the register says: revoked' "${WORK}"/v2.txt; }
+edges:
+- from: a-small-catalogue-and-two-sheets
+  to: issued-on-a-passed-sheet-with-its-task
+- from: issued-on-a-passed-sheet-with-its-task
+  to: renewals-and-the-partner-tier
+- from: renewals-and-the-partner-tier
+  to: a-badge-signed-verified-and-revoked
