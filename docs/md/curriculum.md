@@ -41,7 +41,7 @@ A certified partner takes its customers' first-level support. This course is how
 |---|---|---|---|---|
 | Find the customer's run and read its record (`aop121-find-the-run`) | lab | 15 | wfen |  |
 | Is the estate healthy? The daemons and their status (`aop121-estate-health`) | lab | 10 | moni |  |
-| The AI window — a message explained, with its sources (`aop121-ai-window`) | reading | 8 | fgui |  |
+| The AI window — a message explained, with its sources (`aop121-ai-window`) | reading | 8 | guip |  |
 
 - Lab `aop121-find-the-run` is graded by `aoex wfen history list --limit 20` — the partner reads the estate's run history — the record every case starts from.
 - Lab `aop121-estate-health` is graded by `aoex moni daemon status --all true` — the partner reads the health of the estate's daemons.
