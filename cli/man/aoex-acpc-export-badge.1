@@ -1,0 +1,30 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH aoex-acpc-export-badge 1  "aoex-acpc-export-badge " 
+.SH NAME
+aoex\-acpc\-export\-badge \- Export a certificate as an Open Badges 3.0 credential
+.SH SYNOPSIS
+\fBaoex\-acpc\-export\-badge\fR [\fB\-\-key\fR] [\fB\-\-issuer\-id\fR] [\fB\-\-issuer\-name\fR] [\fB\-\-out\fR] [\fB\-h\fR|\fB\-\-help\fR] <\fICERTIFICATE\fR> 
+.SH DESCRIPTION
+Export a certificate as an Open Badges 3.0 credential.
+.PP
+The certificate as an OpenBadgeCredential (Open Badges 3.0, W3C Verifiable Credentials 2.0): issuer, achievement (the certification, its criteria), the holder, valid from / until, the evidence (exam, seed, score, practical tasks). With `\-\-key` it is signed as a VC\-JWT (file:<PEM> — RSA gives RS256, Ed25519 EdDSA; openbao:<mount>/<key> once the USER has set the key up), else written unsigned. Only a certificate that holds is exported. `\-\-out` writes it to a file (default: printed).
+.SH OPTIONS
+.TP
+\fB\-\-key\fR \fI<KEY>\fR
+The signing key: file:<PEM> or openbao:<mount>/<key>; empty = unsigned
+.TP
+\fB\-\-issuer\-id\fR \fI<ISSUER_ID>\fR [default: https://aomation.net/academy]
+The issuer profile\*(Aqs id (a URL)
+.TP
+\fB\-\-issuer\-name\fR \fI<ISSUER_NAME>\fR [default: aomation GmbH — AO Academy]
+The issuer\*(Aqs name
+.TP
+\fB\-\-out\fR \fI<OUTPUT_FILE>\fR
+The file to write the credential to (its directory is made); empty = printed
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help (see a summary with \*(Aq\-h\*(Aq)
+.TP
+<\fICERTIFICATE\fR>
+The certificate\*(Aqs id

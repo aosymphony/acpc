@@ -6,6 +6,9 @@ certification: AOCP-ADM
 title: Administrator exam
 minutes: 40
 passing-score: 75
+# the release line the exam tests: a certificate carries it, and one proven
+# on an older line is listed by `aoex acpc list renewals`
+release-line: v1.1
 draws:
 - {pool: adm-estate, questions: 4}
 - {pool: adm-operations, questions: 4}

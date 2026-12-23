@@ -41,3 +41,40 @@ messages:
   202:
     severity: W
     text: "skipped {file}: {why}"
+
+  # ── the certificate register (create | revoke certificate, list | show
+  # certificate(s), list renewals, list | show partner(s), export | verify
+  # badge; block 0100-0199) ────────────────────────────────────────────
+  101:
+    severity: I
+    text: "issued {certificate}{renews}"
+  102:
+    severity: E
+    text: "{holder}: the sheet scores {score} %, the exam {exam} passes at {passing} % — no certificate"
+  103:
+    severity: E
+    text: "{holder}: the practical task(s) {tasks} not passed — `aoex acpc exam lab {exam} <task>` grades each, `--task-passed` names it"
+  104:
+    severity: E
+    text: "{holder}: {certification} requires {missing} held first"
+  105:
+    severity: I
+    text: "revoked {certificate} of {holder}"
+  106:
+    severity: E
+    text: "{certificate}: revoked already"
+  107:
+    severity: E
+    text: "{certificate}: no such certificate — `aoex acpc list certificates` lists them"
+  108:
+    severity: E
+    text: "{certificate}: {state} — only a certificate that holds is issued as a badge"
+  109:
+    severity: E
+    text: "--key openbao:{key}: the credential signing key in OpenBao is not set up — its key and policy are the USER's to create; until then sign with file:<PEM> or issue unsigned"
+  110:
+    severity: E
+    text: "{partner}: no certificate names this partner — `aoex acpc list partners` lists them"
+  111:
+    severity: W
+    text: "{certificate}: due for renewal — {why}"

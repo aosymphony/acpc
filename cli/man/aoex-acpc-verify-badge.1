@@ -1,0 +1,34 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH aoex-acpc-verify-badge 1  "aoex-acpc-verify-badge " 
+.SH NAME
+aoex\-acpc\-verify\-badge \- Verify an Open Badges 3.0 credential: signature, dates, register
+.SH SYNOPSIS
+\fBaoex\-acpc\-verify\-badge\fR [\fB\-\-public\-key\fR] [\fB\-\-output\fR] [\fB\-h\fR|\fB\-\-help\fR] <\fIBADGE\fR> 
+.SH DESCRIPTION
+Verify an Open Badges 3.0 credential: signature, dates, register.
+.PP
+VERIFY a credential `export badge` wrote: a VC\-JWT\*(Aqs signature against the issuer\*(Aqs public key (`\-\-public\-key`, PEM), the dates (valid on the day), and the certificate\*(Aqs state in this register (a revoked or renewed one fails). An unsigned credential is checked but never verified. Verified exits 0, otherwise 1.
+.SH OPTIONS
+.TP
+\fB\-\-public\-key\fR \fI<PUBLIC_KEY>\fR
+The issuer\*(Aqs public key (PEM)
+.TP
+\fB\-\-output\fR \fI<OUTPUT>\fR [default: text]
+text for a person, json for a program
+.br
+
+.br
+\fIPossible values:\fR
+.RS 14
+.IP \(bu 2
+text
+.IP \(bu 2
+json
+.RE
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help (see a summary with \*(Aq\-h\*(Aq)
+.TP
+<\fIBADGE\fR>
+The credential file (VC\-JWT or JSON)

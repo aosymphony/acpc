@@ -1,0 +1,40 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH aoex-acpc-list-certificates 1  "aoex-acpc-list-certificates " 
+.SH NAME
+aoex\-acpc\-list\-certificates \- List the certificates of the register
+.SH SYNOPSIS
+\fBaoex\-acpc\-list\-certificates\fR [\fB\-\-holder\fR] [\fB\-\-partner\fR] [\fB\-\-certification\fR] [\fB\-\-state\fR] [\fB\-\-output\fR] [\fB\-h\fR|\fB\-\-help\fR] 
+.SH DESCRIPTION
+List the certificates of the register.
+.PP
+One line each: id, certification, holder, partner, issued → valid until, state (valid, expiring, expired, superseded, revoked). The filters combine.
+.SH OPTIONS
+.TP
+\fB\-\-holder\fR \fI<HOLDER>\fR
+Only this holder\*(Aqs
+.TP
+\fB\-\-partner\fR \fI<PARTNER>\fR
+Only this partner\*(Aqs
+.TP
+\fB\-\-certification\fR \fI<CERTIFICATION>\fR
+Only this certification\*(Aqs
+.TP
+\fB\-\-state\fR \fI<STATE>\fR
+Only those in this state: valid, expiring, expired, superseded, revoked
+.TP
+\fB\-\-output\fR \fI<OUTPUT>\fR [default: text]
+text for a person, json for a program
+.br
+
+.br
+\fIPossible values:\fR
+.RS 14
+.IP \(bu 2
+text
+.IP \(bu 2
+json
+.RE
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help (see a summary with \*(Aq\-h\*(Aq)
