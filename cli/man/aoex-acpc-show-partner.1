@@ -1,0 +1,29 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH aoex-acpc-show-partner 1  "aoex-acpc-show-partner " 
+.SH NAME
+aoex\-acpc\-show\-partner \- One partner: the tier computed from its certified people, who holds what, what the next tier still needs
+.SH SYNOPSIS
+\fBaoex\-acpc\-show\-partner\fR [\fB\-\-output\fR] [\fB\-h\fR|\fB\-\-help\fR] <\fIPARTNER\fR> 
+.SH DESCRIPTION
+One partner: the tier computed from its certified people, who holds what, what the next tier still needs
+.SH OPTIONS
+.TP
+\fB\-\-output\fR \fI<OUTPUT>\fR [default: text]
+text for a person, json for a program
+.br
+
+.br
+\fIPossible values:\fR
+.RS 14
+.IP \(bu 2
+text
+.IP \(bu 2
+json
+.RE
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help
+.TP
+<\fIPARTNER\fR>
+The partner\*(Aqs id

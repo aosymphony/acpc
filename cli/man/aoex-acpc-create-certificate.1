@@ -1,0 +1,49 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH aoex-acpc-create-certificate 1  "aoex-acpc-create-certificate " 
+.SH NAME
+aoex\-acpc\-create\-certificate \- Issue a certificate on a passed exam
+.SH SYNOPSIS
+\fBaoex\-acpc\-create\-certificate\fR <\fB\-\-holder\fR> <\fB\-\-certification\fR> <\fB\-\-sheet\fR> [\fB\-\-task\-passed\fR] [\fB\-\-partner\fR] [\fB\-\-issued\fR] [\fB\-\-dry\-run\fR] [\fB\-\-output\fR] [\fB\-h\fR|\fB\-\-help\fR] 
+.SH DESCRIPTION
+Issue a certificate on a passed exam.
+.PP
+ISSUE a certificate of a certification to its holder (the learner id): the exam\*(Aqs answer sheet (`\-\-sheet`) is graded and must pass, every practical task of the exam must be named passed (`\-\-task\-passed`, graded by `aoex acpc exam lab`), and every certification it requires must be held. Valid until issued + the certification\*(Aqs validity; the exam\*(Aqs release line is carried. A certificate the holder has of the same certification is RENEWED: the new one replaces it. The partner is `\-\-partner`, else the one of the holder\*(Aqs learner record. `\-\-dry\-run` shows the certificate, issues nothing.
+.SH OPTIONS
+.TP
+\fB\-\-holder\fR \fI<HOLDER>\fR
+The holder\*(Aqs learner id (the AO account name)
+.TP
+\fB\-\-certification\fR \fI<CERTIFICATION>\fR
+The certification (AOCP\-OPR, AOCP\-ADM, AOCP\-ADV)
+.TP
+\fB\-\-sheet\fR \fI<SHEET>\fR
+The holder\*(Aqs graded answer sheet of the certification\*(Aqs exam (`{exam, seed, answers}`, YAML or JSON)
+.TP
+\fB\-\-task\-passed\fR \fI<TASK>\fR
+A practical task passed (repeatable): every task of the exam
+.TP
+\fB\-\-partner\fR \fI<PARTNER>\fR
+The partner organisation; empty = the holder\*(Aqs in the learner record, else none
+.TP
+\fB\-\-issued\fR \fI<ISSUED>\fR
+The day of issue (YYYY\-MM\-DD); empty = today
+.TP
+\fB\-\-dry\-run\fR
+Show the certificate, issue nothing
+.TP
+\fB\-\-output\fR \fI<OUTPUT>\fR [default: text]
+text for a person, json for a program
+.br
+
+.br
+\fIPossible values:\fR
+.RS 14
+.IP \(bu 2
+text
+.IP \(bu 2
+json
+.RE
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help (see a summary with \*(Aq\-h\*(Aq)

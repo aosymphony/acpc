@@ -65,5 +65,13 @@ the run where it stopped, or escalate with the evidence attached. The
 counts are the academy's proposal; the commercial terms of a partnership
 are not part of the academy.
 
-The partner register — who holds which certificate, since when and until
-when — is not built.
+THE CERTIFICATE REGISTER holds who holds which certificate, since when and
+until when: `aoex acpc create certificate` issues one on a passed exam (the
+graded sheet, every practical task, the certifications it requires held),
+valid for the certification's `validity-months`, carrying the exam's release
+line; a second one of the same certification renews (replaces) the first;
+`revoke certificate` withdraws one. `list renewals` is the notice: expiring
+within 60 days, expired, or proven on an older release line. The partner's
+tier is computed from the register (`list partners`, `show partner`), and a
+certificate is issued to its holder as an Open Badges 3.0 credential
+(`export badge`, `verify badge`).
