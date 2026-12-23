@@ -19,7 +19,7 @@ current release line again, or by earning the next level's certification
 (`aoex acpc show certification <id>` says it per certification). The
 courses are actr's (AO…) and acpc's own (AOP121, first-level support); the
 learning paths `partner-operator`, `partner-administrator` and
-`partner-advanced` of the suite (`aoex acds path show <path>`) take them in
+`partner-advanced` of the suite (`aoex acds show path <path>`) take them in
 an order their prerequisites allow.
 
 ## The exams

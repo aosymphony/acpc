@@ -39,7 +39,7 @@ audiences — is the suite's, compiled in with it.
 | `aoex acpc check [--fleet-root DIR]` | THE GATE: the catalogue against itself and against the fleet (the checkouts with `--fleet-root`, else `$AO_HOME`) — the certifications, tiers and exams among it, and actr's courses it names, read from actr in the fleet; errors exit 1 |
 | `aoex acpc set \| get policy` | the fleet's parameter policies (ao-clap) |
 
-Every verb takes `--output text|json`; `--catalogue DIR`
+Every command takes `--output text|json`; `--catalogue DIR`
 (`AO_ACPC_CATALOGUE`) reads another copy of the catalogue than the one
 compiled in. Details: [docs/md/commands.md](docs/md/commands.md).
 
@@ -55,7 +55,7 @@ compiled in. Details: [docs/md/commands.md](docs/md/commands.md).
 
 ## Status
 
-Built: three certifications with their exams (34 pool questions, six practical tasks), three partner tiers, the course AOP121 (8 lessons); `acpc-lib`, `aoex acpc`, man pages, the document verbs (`outline curriculum`, `certification plan`) and their results, the example `acpc-partner-certification`; the CLI surface spec, atomic cards, one CLI scenario. The tier and month counts are the academy's proposal. **Not yet:** the partner register — who holds which certificate, since when and until when — and the certificates themselves. Guides: [overview](docs/md/overview.md) ·
+Built: three certifications with their exams (34 pool questions, six practical tasks), three partner tiers, the course AOP121 (8 lessons); `acpc-lib`, `aoex acpc`, man pages, the document commands (`outline curriculum`, `certification plan`) and their results, the example `acpc-partner-certification`; the CLI surface spec, atomic cards, one CLI scenario. The tier and month counts are the academy's proposal. **Not yet:** the partner register — who holds which certificate, since when and until when — and the certificates themselves. Guides: [overview](docs/md/overview.md) ·
 [architecture](docs/md/architecture.md) · [commands](docs/md/commands.md) ·
 [configs](docs/md/configs.md) · [curriculum](docs/md/curriculum.md) ·
 the suite's [authoring guide](../acds/docs/md/authoring-guide.md).
