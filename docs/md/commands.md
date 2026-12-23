@@ -67,4 +67,4 @@ command, and the documents, which write the file their `--out` names.
 | `aoex acpc grade exam --answers <sheet>` | GRADE an answer sheet (`{exam, seed, answers: {<id>: <letter>}}`) against the paper it names: the score, the questions wrong or missing; pass exits 0, fail 1 |
 | `aoex acpc exam lab <exam> <task> [--lab-dir DIR] [--aoex PATH] [--dry-run true]` | GRADE a practical task like a lab (default directory `$AO_DATA/acpc/exams/<exam>/<task>`) |
 | `aoex acpc check [--fleet-root DIR]` | THE GATE: the catalogue against itself and against the fleet (the checkouts with `--fleet-root`, else `$AO_HOME`) — the certifications, tiers and exams among it, and actr's courses it names, read from actr in the fleet; errors exit 1 |
-| `aoex acpc set \| get policy` | the fleet's parameter policies (ao-clap) |
+| `aoex acpc set \| get policy` | the fleet's parameter policies (clap) |

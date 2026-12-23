@@ -1,4 +1,4 @@
-# ao-acpc — AO Academy, partner certification
+# acpc — AO Academy, partner certification
 
 **The partner certification of AO, as data: what a partner's people certify in, how the exam is drawn and graded, and what a partner organisation is by the certified people it has.** acpc — AO Academy's partner certification, a member of the learning suite [acds](../acds/README.md) — holds three certifications by level (AOCP-OPR operator, AOCP-ADM administrator, AOCP-ADV advanced), each with the courses behind it, what is held first, how long a certificate holds and how it is renewed; an exam per certification — a written paper drawn from question pools by a seed and graded against a passing score, and practical tasks graded by an `aoex` command; the partner tiers by certified people (the certified tier takes its customers' first-level support); and the partner first-level support course AOP121.
 
@@ -37,7 +37,7 @@ audiences — is the suite's, compiled in with it.
 | `aoex acpc grade exam --answers <sheet>` | GRADE an answer sheet (`{exam, seed, answers: {<id>: <letter>}}`) against the paper it names: the score, the questions wrong or missing; pass exits 0, fail 1 |
 | `aoex acpc exam lab <exam> <task> [--lab-dir DIR] [--aoex PATH] [--dry-run true]` | GRADE a practical task like a lab (default directory `$AO_DATA/acpc/exams/<exam>/<task>`) |
 | `aoex acpc check [--fleet-root DIR]` | THE GATE: the catalogue against itself and against the fleet (the checkouts with `--fleet-root`, else `$AO_HOME`) — the certifications, tiers and exams among it, and actr's courses it names, read from actr in the fleet; errors exit 1 |
-| `aoex acpc set \| get policy` | the fleet's parameter policies (ao-clap) |
+| `aoex acpc set \| get policy` | the fleet's parameter policies (clap) |
 
 Every command takes `--output text|json`; `--catalogue DIR`
 (`AO_ACPC_CATALOGUE`) reads another copy of the catalogue than the one
@@ -45,8 +45,8 @@ compiled in. Details: [docs/md/commands.md](docs/md/commands.md).
 
 ## Dependencies / Dependents
 
-- **rust-dependencies**: ao-acds (`acds-lib`, `acds-embed`: the format, the
-  check, the renderings, the embedding), ao-clap (`command-spec`: the shared
+- **rust-dependencies**: acds (`acds-lib`, `acds-embed`: the format, the
+  check, the renderings, the embedding), clap (`command-spec`: the shared
   parser, the parameter policy).
 - **rust-dependents**: none.
 - **install**: actr (its courses are the certifications' courses; the check reads them from the installation).
