@@ -39,13 +39,13 @@ pools:
     choices: [the first container, the files metadata, package-meta, the chain marker]
     answer: 2
     explain: package-meta is written last; a package without it is not complete.
-    source: pkmg/docs/md/data-model.md#3
+    source: pkgm/docs/md/data-model.md#3
   - id: adm-e5
     q: Why can a sealed package still be validated years later without a network?
     choices: [it is not signed, the CRLs and a trusted timestamp are stapled to it, the vendor keeps a copy, the chain is re-signed every year]
     answer: 1
     explain: Sealing staples the revocation lists and a trusted timestamp to the package.
-    source: pkmg/README.md#signing--trust-chain
+    source: pkgm/README.md#signing--trust-chain
   - id: adm-e6
     q: Which container archiver allows partial reads of a compressed container?
     choices: [zip, tar-zstd with seekable frames, plain tar, gzip]
