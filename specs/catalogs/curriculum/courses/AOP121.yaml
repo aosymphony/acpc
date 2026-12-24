@@ -38,7 +38,7 @@ modules:
     - Ask a command for JSON (`--output json`) so its result can be attached to a case as it is
     sources:
     - msgh/README.md
-    - pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--check-chain--init-chain
+    - pkgm/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--check-chain--init-chain
 - id: aop121-m2
   title: Reading the evidence
   lessons:

@@ -27,13 +27,13 @@ pools:
     choices: [by their timestamp, "1, 2, 3 …", by a random id, by the source's name]
     answer: 1
     explain: Package ids are numbers, counted from 1 in the chain.
-    source: pkmg/docs/md/data-model.md
+    source: pkgm/docs/md/data-model.md
   - id: opr-c3
     q: Which command answers whether a directory is a chain, and in which state, without writing anything?
-    choices: [aoex pkmg init chain, aoex pkmg check chain, aoex prot backup --dry-run, aoex pkcm finalize]
+    choices: [aoex pkgm init chain, aoex pkgm check chain, aoex prot backup --dry-run, aoex pkcm finalize]
     answer: 1
     explain: check chain reads the directory and reports its state; it writes nothing.
-    source: pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--check-chain--init-chain
+    source: pkgm/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--check-chain--init-chain
   - id: opr-c4
     q: Which steps of a run appear as child runs in the history?
     choices: [every step, only the failed steps, the sub-workflows (composable commands); an atomic command is a step of the run itself, none — a run has no children]
@@ -51,7 +51,7 @@ pools:
     choices: [a full package made from a package's view without reading the source again, a copy of the first full package, a compressed delta, a package written by hand]
     answer: 0
     explain: The synthesize step builds a full package from what the chain already holds.
-    source: pkmg/docs/md/commands.md#the-command-surface-index
+    source: pkgm/docs/md/commands.md#the-command-surface-index
 - id: opr-operations
   title: Running and supporting an estate
   questions:
@@ -69,9 +69,9 @@ pools:
     source: stnd/specs/msgs/messages.yaml
   - id: opr-o3
     q: Which command proves that a restore equals the source tree byte for byte?
-    choices: [aoex pkmg check chain, aoex pkmg verify --reference <source>, aoex prot restore --check, aoex util testdata report]
+    choices: [aoex pkgm check chain, aoex pkgm verify --reference <source>, aoex prot restore --check, aoex util testdata report]
     answer: 1
-    explain: pkmg verify with a reference compares the restore with the source tree.
+    explain: pkgm verify with a reference compares the restore with the source tree.
     source: prot/docs/md/demo-ba-re-vf.md#what-the-demo-shows
   - id: opr-o4
     q: An operator submits a command from the GUI's command form. What happens to it?
@@ -95,24 +95,24 @@ practical:
 - id: opr-backup-verify
   title: Back up a test tree into a new chain and prove it is a chain
   minutes: 20
-  families: [util, prot, pkmg]
+  families: [util, prot, pkgm]
   sources:
   - prot/docs/md/commands.md#backup
-  - pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--check-chain--init-chain
+  - pkgm/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--check-chain--init-chain
   lab:
     setup:
     - mkdir -p ${LAB}
     - aoex util testdata --target ${LAB}/src --size 200MB --files 5000 --seed 1 --need-free-gb 1
     tasks:
     - aoex prot backup --source ${LAB}/src --source-type fs --target ${LAB}/chain --target-type fs --target-copy-policy none --mode full
-    - aoex pkmg check chain --source ${LAB}/chain
+    - aoex pkgm check chain --source ${LAB}/chain
     check:
-      command: aoex pkmg check chain --source ${LAB}/chain
+      command: aoex pkgm check chain --source ${LAB}/chain
       proves: the candidate's backup wrote a chain (exit 0 is the state `chain`)
 - id: opr-restore-prove
   title: Restore the chain and prove the restore byte for byte
   minutes: 20
-  families: [prot, pkmg]
+  families: [prot, pkgm]
   sources:
   - prot/docs/md/commands.md#restore
   - prot/docs/md/demo-ba-re-vf.md#what-the-demo-shows
@@ -121,7 +121,7 @@ practical:
     - the chain and the tree of opr-backup-verify in ${LAB}/chain and ${LAB}/src
     tasks:
     - aoex prot restore --source ${LAB}/chain --target ${LAB}/restore
-    - aoex pkmg verify --source ${LAB}/chain --target ${LAB}/restore --reference ${LAB}/src
+    - aoex pkgm verify --source ${LAB}/chain --target ${LAB}/restore --reference ${LAB}/src
     check:
-      command: aoex pkmg verify --source ${LAB}/chain --target ${LAB}/restore --reference ${LAB}/src
+      command: aoex pkgm verify --source ${LAB}/chain --target ${LAB}/restore --reference ${LAB}/src
       proves: the candidate's restore is the chain's head and equals the source tree in every path, type, size, mode, mtime, link and byte
