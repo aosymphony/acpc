@@ -51,7 +51,7 @@ pools:
     choices: [zip, tar-zstd with seekable frames, plain tar, gzip]
     answer: 1
     explain: tar-zstd's seekable frames let a reader take only the ranges it needs.
-    source: ctnr/docs/md/gap-analysis.md#1
+    source: pkct/docs/md/gap-analysis.md#1
 - id: adm-operations
   title: Accounts, protection as a service, monitoring
   questions:
