@@ -1,0 +1,34 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH aoex-acpc-report-items 1  "aoex-acpc-report-items " 
+.SH NAME
+aoex\-acpc\-report\-items \- Report the item statistics of an exam from its answer sheets
+.SH SYNOPSIS
+\fBaoex\-acpc\-report\-items\fR <\fB\-\-sheets\fR> [\fB\-\-output\fR] [\fB\-h\fR|\fB\-\-help\fR] <\fIEXAM\fR> 
+.SH DESCRIPTION
+Report the item statistics of an exam from its answer sheets.
+.PP
+ITEM STATISTICS: every answer sheet of the exam in `\-\-sheets` is graded against the paper its seed draws; per question the times drawn, the difficulty (the share answered right), the discrimination (best 27 % of sheets minus weakest 27 %) and the flags of an item review (too easy, too hard, not discriminating, never drawn); per pool the questions, the draws and the mean difficulty. Reads only.
+.SH OPTIONS
+.TP
+\fB\-\-sheets\fR \fI<SHEETS>\fR
+The directory of graded answer sheets (`{exam, seed, answers}`, YAML or JSON)
+.TP
+\fB\-\-output\fR \fI<OUTPUT>\fR [default: text]
+text for a person, json for a program
+.br
+
+.br
+\fIPossible values:\fR
+.RS 14
+.IP \(bu 2
+text
+.IP \(bu 2
+json
+.RE
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help (see a summary with \*(Aq\-h\*(Aq)
+.TP
+<\fIEXAM\fR>
+The exam\*(Aqs id (AOCP\-OPR\-EXAM …)

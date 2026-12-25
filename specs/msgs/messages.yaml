@@ -34,6 +34,14 @@ messages:
     severity: E
     text: "DRY RUN: the run would be refused — {reason}"
 
+  # ── the item statistics (report items; block 0200-0219) ─────────────
+  201:
+    severity: E
+    text: "{exam}: no such exam — `aoex acpc list certifications` names each certification's exam"
+  202:
+    severity: W
+    text: "skipped {file}: {why}"
+
   # ── the certificate register (create | revoke certificate, list | show
   # certificate(s), list renewals, list | show partner(s), export | verify
   # badge; block 0100-0199) ────────────────────────────────────────────
