@@ -16,18 +16,18 @@ The gate `check-command-tests` reads the same model; the rules are in [`command-
 | CLI scenarios | `specs/test/cli/scenarios.tab` | 5 cases in 5 scenario files |
 | CLI scenarios, tier single | `specs/test/cli/scenarios.tab` | 5 |
 | unit tests | `#[test]` in the crates' `src/` | 21 |
-| integration tests | `#[test]` in the crates' `tests/` | 0 |
+| integration tests | `#[test]` in the crates' `tests/` | 1 |
 
 ### Rust tests per crate
 
 | crate | unit | integration | ignored |
 |---|---|---|---|
 | `acpc-lib` | 2 | 0 | 0 |
-| `aoex-acpc` | 19 | 0 | 0 |
+| `aoex-acpc` | 19 | 1 | 0 |
 
 ## 2. The commands and their tests
 
-26 commands; 22 have every test kind their class requires.
+26 commands; 23 have every test kind their class requires.
 One row per command and test: the kind, the test, what it proves.
 A scenario with cases names them; `exit` in the check column means only the exit code is checked, `asserted` that the outcome is.
 `<family>:<scenario>` is a scenario of another family that calls the command.
@@ -53,6 +53,7 @@ A scenario with cases names them; `exit` in the check column means only the exit
 | `exam lab` | unit | `aoex-acpc` `exam_lab_dry_run_runs_nothing_and_refuses_an_unknown_task` | test | exam lab dry run runs nothing and refuses an unknown task |
 | `export badge` | cli | `certificate-register` | asserted | acpc create / revoke certificate, list / show certificate(s), list renewals, list / show partner(s), export / verify badge on a small catalogue and a sandbox register. |
 | `export badge` | unit | `aoex-acpc` `a_certificate_is_exported_as_a_signed_badge_and_verified` | test | a certificate is exported as a signed badge and verified |
+| `export badge` | integration | `aoex-acpc` `a_certificate_is_exported_as_a_badge_file_signed_by_a_key_on_disk_and_verified` | test | a certificate is exported as a badge file signed by a key on disk and verified |
 | `get policy` | — | — | — | excluded by the test plan |
 | `grade exam` | cli | `certification-and-exams` | asserted | certifications and tiers list |
 | `grade exam` | cli | `acse:pricing-and-quotes` (pricing-and-quotes) | asserted | the price list, the offer example to the euro, 24x7 after the discounts, partner, MSP, migration and appliance, a changed and a refused price, credits, the price document, the course AOS210 with its lab and the sales ex… |
@@ -89,14 +90,11 @@ A scenario with cases names them; `exit` in the check column means only the exit
 | `show partner` | unit | `aoex-acpc` `the_tier_is_computed_and_renewals_are_listed` | test | the tier is computed and renewals are listed |
 | `verify badge` | cli | `certificate-register` | asserted | acpc create / revoke certificate, list / show certificate(s), list renewals, list / show partner(s), export / verify badge on a small catalogue and a sandbox register. |
 | `verify badge` | unit | `aoex-acpc` `a_certificate_is_exported_as_a_signed_badge_and_verified` | test | a certificate is exported as a signed badge and verified |
+| `verify badge` | integration | `aoex-acpc` `a_certificate_is_exported_as_a_badge_file_signed_by_a_key_on_disk_and_verified` | test | a certificate is exported as a badge file signed by a key on disk and verified |
 
 ## 3. Not tested yet
 
-A required kind without a test, and the rule that requires it.
-
-| command | missing | required because |
-|---|---|---|
-| `export badge` | integration | the command word export |
+Every command has every required kind.
 
 ## 4. Called, the result not checked
 
