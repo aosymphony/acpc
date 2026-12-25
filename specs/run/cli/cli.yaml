@@ -33,6 +33,14 @@ parameters:
     value: CATALOGUE
     env: AO_ACPC_CATALOGUE
     global: true
+  register-dir:
+    help: |-
+      The certificate register's directory; empty =
+      $AO_DATA/acpc/register
+    type: path
+    value: REGISTER_DIR
+    env: AO_ACPC_REGISTER
+    global: true
 commands:
   certification:
     about: 'The certifications: the certification plan'
@@ -171,6 +179,81 @@ commands:
             The lab lesson's id
           type: string
           required: true
+  create:
+    about: |-
+      Create: certificate (issued on a passed exam, a renewal
+      replacing the last)
+    compiled: true
+    commands:
+      certificate:
+        about: Issue a certificate on a passed exam
+        about_long: |-
+          Issue a certificate on a passed exam.
+
+          ISSUE a certificate of a certification to its holder (the
+          learner id): the exam's answer sheet (`--sheet`) is graded and
+          must pass, every practical task of the exam must be named passed
+          (`--task-passed`, graded by `aoex acpc exam lab`), and every
+          certification it requires must be held. Valid until issued + the
+          certification's validity; the exam's release line is carried. A
+          certificate the holder has of the same certification is RENEWED:
+          the new one replaces it. The partner is `--partner`, else the
+          one of the holder's learner record. `--dry-run` shows the
+          certificate, issues nothing.
+        parameters:
+          holder:
+            help: |-
+              The holder's learner id (the AO account name)
+            type: string
+            value: HOLDER
+            required: true
+          certification:
+            help: |-
+              The certification (AOCP-OPR, AOCP-ADM, AOCP-ADV)
+            type: string
+            value: CERTIFICATION
+            required: true
+          sheet:
+            help: |-
+              The holder's graded answer sheet of the certification's
+              exam (`{exam, seed, answers}`, YAML or JSON)
+            type: path
+            value: SHEET
+            required: true
+          task-passed:
+            help: |-
+              A practical task passed (repeatable): every task of the
+              exam
+            type: string
+            value: TASK
+            repeatable: true
+          partner:
+            help: |-
+              The partner organisation; empty = the holder's in the
+              learner record, else none
+            type: string
+            value: PARTNER
+          issued:
+            help: |-
+              The day of issue (YYYY-MM-DD); empty = today
+            type: string
+            value: ISSUED
+          dry-run:
+            help: |-
+              Show the certificate, issue nothing
+            value: DRY_RUN
+            possible_values:
+            - 'true'
+            - 'false'
+          output:
+            help: |-
+              text for a person, json for a program
+            type: enum
+            value: OUTPUT
+            default: text
+            possible_values:
+            - text
+            - json
   delete:
     about: Delete a named policy (`delete policy`)
     compiled: true
@@ -304,6 +387,54 @@ commands:
             The practical task's id
           type: string
           required: true
+  export:
+    about: 'Export: badge (a certificate as an Open Badges 3.0 credential)'
+    compiled: true
+    commands:
+      badge:
+        about: Export a certificate as an Open Badges 3.0 credential
+        about_long: |-
+          Export a certificate as an Open Badges 3.0 credential.
+
+          The certificate as an OpenBadgeCredential (Open Badges 3.0, W3C
+          Verifiable Credentials 2.0): issuer, achievement (the
+          certification, its criteria), the holder, valid from / until,
+          the evidence (exam, seed, score, practical tasks). With `--key`
+          it is signed as a VC-JWT (file:<PEM> — RSA gives RS256,
+          Ed25519 EdDSA; openbao:<mount>/<key> once the USER has set the
+          key up), else written unsigned. Only a certificate that holds is
+          exported. `--out` writes it to a file (default: printed).
+        parameters:
+          key:
+            help: |-
+              The signing key: file:<PEM> or openbao:<mount>/<key>;
+              empty = unsigned
+            type: string
+            value: KEY
+          issuer-id:
+            help: |-
+              The issuer profile's id (a URL)
+            type: string
+            value: ISSUER_ID
+            default: https://aomation.net/academy
+          issuer-name:
+            help: |-
+              The issuer's name
+            type: string
+            value: ISSUER_NAME
+            default: aomation GmbH — AO Academy
+          out:
+            help: |-
+              The file to write the credential to (its directory is
+              made); empty = printed
+            type: path
+            value: OUTPUT_FILE
+        positionals:
+        - name: certificate
+          help: |-
+            The certificate's id
+          type: string
+          required: true
   get:
     about: Show the stored parameter policies (`get policy`)
     compiled: true
@@ -378,6 +509,45 @@ commands:
     about: 'List: curricula (the courses or their lessons), certifications'
     compiled: true
     commands:
+      certificates:
+        about: List the certificates of the register
+        about_long: |-
+          List the certificates of the register.
+
+          One line each: id, certification, holder, partner, issued →
+          valid until, state (valid, expiring, expired, superseded,
+          revoked). The filters combine.
+        parameters:
+          holder:
+            help: |-
+              Only this holder's
+            type: string
+            value: HOLDER
+          partner:
+            help: |-
+              Only this partner's
+            type: string
+            value: PARTNER
+          certification:
+            help: |-
+              Only this certification's
+            type: string
+            value: CERTIFICATION
+          state:
+            help: |-
+              Only those in this state: valid, expiring, expired,
+              superseded, revoked
+            type: string
+            value: STATE
+          output:
+            help: |-
+              text for a person, json for a program
+            type: enum
+            value: OUTPUT
+            default: text
+            possible_values:
+            - text
+            - json
       certifications:
         about: List the certifications and the partner tiers
         about_long: |-
@@ -430,6 +600,53 @@ commands:
             possible_values:
             - 'true'
             - 'false'
+          output:
+            help: |-
+              text for a person, json for a program
+            type: enum
+            value: OUTPUT
+            default: text
+            possible_values:
+            - text
+            - json
+      partners:
+        about: |-
+          List the partners of the register with the tier computed from
+          their certified people
+        parameters:
+          output:
+            help: |-
+              text for a person, json for a program
+            type: enum
+            value: OUTPUT
+            default: text
+            possible_values:
+            - text
+            - json
+      renewals:
+        about: |-
+          List the certificates due for renewal: expiring, expired, older
+          release line
+        about_long: |-
+          List the certificates due for renewal: expiring, expired, older
+          release line.
+
+          THE RENEWAL NOTICE: every certificate that expires within the
+          notice (`--within-days`), has expired without a renewal, or was
+          proven on an older release line than its exam tests today —
+          with the certification's recertification rule.
+        parameters:
+          within-days:
+            help: |-
+              The notice: days before it expires
+            type: int
+            value: WITHIN_DAYS
+            default: '60'
+          partner:
+            help: |-
+              Only this partner's
+            type: string
+            value: PARTNER
           output:
             help: |-
               text for a person, json for a program
@@ -519,6 +736,48 @@ commands:
             The exam's id (AOCP-OPR-EXAM …)
           type: string
           required: true
+  revoke:
+    about: 'Revoke: certificate'
+    compiled: true
+    commands:
+      certificate:
+        about: 'Revoke a certificate: it no longer holds, for a tier or a badge'
+        about_long: |-
+          Revoke a certificate: it no longer holds, for a tier or a badge.
+
+          REVOKE a certificate (issued in error, a breach of the exam
+          rules): it stays in the register, marked revoked with the day
+          and the reason; it counts for no tier and its badge fails
+          verification. `--dry-run` shows what would be revoked.
+        parameters:
+          reason:
+            help: |-
+              Why it is revoked
+            type: string
+            value: REASON
+            required: true
+          dry-run:
+            help: |-
+              Show the revocation, revoke nothing
+            value: DRY_RUN
+            possible_values:
+            - 'true'
+            - 'false'
+          output:
+            help: |-
+              text for a person, json for a program
+            type: enum
+            value: OUTPUT
+            default: text
+            possible_values:
+            - text
+            - json
+        positionals:
+        - name: certificate
+          help: |-
+            The certificate's id (AOCP-OPR-0001)
+          type: string
+          required: true
   set:
     about: Set a parameter policy (`set policy`)
     compiled: true
@@ -596,6 +855,16 @@ commands:
             - lab-dir
             - aoex
             - output
+          create certificate:
+            about: Issue a certificate on a passed exam
+            parameters:
+            - holder
+            - certification
+            - sheet
+            - task-passed
+            - partner
+            - issued
+            - output
           draw exam:
             about: |-
               Draw a paper: the questions the seed picks from every pool, with
@@ -612,10 +881,25 @@ commands:
             - lab-dir
             - aoex
             - output
+          export badge:
+            about: Export a certificate as an Open Badges 3.0 credential
+            parameters:
+            - key
+            - issuer-id
+            - issuer-name
+            - out
           grade exam:
             about: Grade an answer sheet against the exam paper it names
             parameters:
             - answers
+            - output
+          list certificates:
+            about: List the certificates of the register
+            parameters:
+            - holder
+            - partner
+            - certification
+            - state
             - output
           list certifications:
             about: List the certifications and the partner tiers
@@ -629,6 +913,20 @@ commands:
             - audience
             - lessons
             - output
+          list partners:
+            about: |-
+              List the partners of the register with the tier computed from
+              their certified people
+            parameters:
+            - output
+          list renewals:
+            about: |-
+              List the certificates due for renewal: expiring, expired, older
+              release line
+            parameters:
+            - within-days
+            - partner
+            - output
           outline curriculum:
             about: |-
               Write a course as a document: its modules and lessons with their
@@ -641,6 +939,18 @@ commands:
             about: Report the item statistics of an exam from its answer sheets
             parameters:
             - sheets
+            - output
+          revoke certificate:
+            about: |-
+              Revoke a certificate: it no longer holds, for a tier or a badge
+            parameters:
+            - reason
+            - output
+          show certificate:
+            about: |-
+              One certificate in full: holder, partner, exam, dates, state,
+              renewal, revocation
+            parameters:
             - output
           show certification:
             about: |-
@@ -664,12 +974,44 @@ commands:
             about: 'A lab: its setup, tasks and the check that grades it'
             parameters:
             - output
+          show partner:
+            about: |-
+              One partner: the tier computed from its certified people, who
+              holds what, what the next tier still needs
+            parameters:
+            - output
+          verify badge:
+            about: |-
+              Verify an Open Badges 3.0 credential: signature, dates, register
+            parameters:
+            - public-key
+            - output
   show:
     about: |-
       Show: curriculum (a course, module or lesson), lab,
       certification, exam
     compiled: true
     commands:
+      certificate:
+        about: |-
+          One certificate in full: holder, partner, exam, dates, state,
+          renewal, revocation
+        parameters:
+          output:
+            help: |-
+              text for a person, json for a program
+            type: enum
+            value: OUTPUT
+            default: text
+            possible_values:
+            - text
+            - json
+        positionals:
+        - name: certificate
+          help: |-
+            The certificate's id (AOCP-OPR-0001)
+          type: string
+          required: true
       certification:
         about: |-
           One certification in full: the courses, what is held first, the
@@ -754,4 +1096,61 @@ commands:
           help: |-
             The lab lesson's id
           type: string
+          required: true
+      partner:
+        about: |-
+          One partner: the tier computed from its certified people, who
+          holds what, what the next tier still needs
+        parameters:
+          output:
+            help: |-
+              text for a person, json for a program
+            type: enum
+            value: OUTPUT
+            default: text
+            possible_values:
+            - text
+            - json
+        positionals:
+        - name: partner
+          help: |-
+            The partner's id
+          type: string
+          required: true
+  verify:
+    about: 'Verify: badge (an Open Badges 3.0 credential)'
+    compiled: true
+    commands:
+      badge:
+        about: |-
+          Verify an Open Badges 3.0 credential: signature, dates, register
+        about_long: |-
+          Verify an Open Badges 3.0 credential: signature, dates,
+          register.
+
+          VERIFY a credential `export badge` wrote: a VC-JWT's signature
+          against the issuer's public key (`--public-key`, PEM), the dates
+          (valid on the day), and the certificate's state in this register
+          (a revoked or renewed one fails). An unsigned credential is
+          checked but never verified. Verified exits 0, otherwise 1.
+        parameters:
+          public-key:
+            help: |-
+              The issuer's public key (PEM)
+            type: path
+            value: PUBLIC_KEY
+          output:
+            help: |-
+              text for a person, json for a program
+            type: enum
+            value: OUTPUT
+            default: text
+            possible_values:
+            - text
+            - json
+        positionals:
+        - name: badge
+          help: |-
+            The credential file (VC-JWT or JSON)
+          type: path
           required: true
