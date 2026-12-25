@@ -1,0 +1,29 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH aoex-acpc-show-certificate 1  "aoex-acpc-show-certificate " 
+.SH NAME
+aoex\-acpc\-show\-certificate \- One certificate in full: holder, partner, exam, dates, state, renewal, revocation
+.SH SYNOPSIS
+\fBaoex\-acpc\-show\-certificate\fR [\fB\-\-output\fR] [\fB\-h\fR|\fB\-\-help\fR] <\fICERTIFICATE\fR> 
+.SH DESCRIPTION
+One certificate in full: holder, partner, exam, dates, state, renewal, revocation
+.SH OPTIONS
+.TP
+\fB\-\-output\fR \fI<OUTPUT>\fR [default: text]
+text for a person, json for a program
+.br
+
+.br
+\fIPossible values:\fR
+.RS 14
+.IP \(bu 2
+text
+.IP \(bu 2
+json
+.RE
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help
+.TP
+<\fICERTIFICATE\fR>
+The certificate\*(Aqs id (AOCP\-OPR\-0001)

@@ -6,6 +6,9 @@ certification: AOCP-ADV
 title: Advanced exam
 minutes: 40
 passing-score: 80
+# the release line the exam tests: a certificate carries it, and one proven
+# on an older line is listed by `aoex acpc list renewals`
+release-line: v1.1
 draws:
 - {pool: adv-design, questions: 4}
 - {pool: adv-projects, questions: 4}

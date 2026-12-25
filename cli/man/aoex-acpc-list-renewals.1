@@ -1,0 +1,34 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH aoex-acpc-list-renewals 1  "aoex-acpc-list-renewals " 
+.SH NAME
+aoex\-acpc\-list\-renewals \- List the certificates due for renewal: expiring, expired, older release line
+.SH SYNOPSIS
+\fBaoex\-acpc\-list\-renewals\fR [\fB\-\-within\-days\fR] [\fB\-\-partner\fR] [\fB\-\-output\fR] [\fB\-h\fR|\fB\-\-help\fR] 
+.SH DESCRIPTION
+List the certificates due for renewal: expiring, expired, older release line.
+.PP
+THE RENEWAL NOTICE: every certificate that expires within the notice (`\-\-within\-days`), has expired without a renewal, or was proven on an older release line than its exam tests today — with the certification\*(Aqs recertification rule.
+.SH OPTIONS
+.TP
+\fB\-\-within\-days\fR \fI<WITHIN_DAYS>\fR [default: 60]
+The notice: days before it expires
+.TP
+\fB\-\-partner\fR \fI<PARTNER>\fR
+Only this partner\*(Aqs
+.TP
+\fB\-\-output\fR \fI<OUTPUT>\fR [default: text]
+text for a person, json for a program
+.br
+
+.br
+\fIPossible values:\fR
+.RS 14
+.IP \(bu 2
+text
+.IP \(bu 2
+json
+.RE
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help (see a summary with \*(Aq\-h\*(Aq)
