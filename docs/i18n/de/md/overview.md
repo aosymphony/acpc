@@ -1,6 +1,6 @@
 ---
 kind: overview
-translated_from: {source: md/overview.md, sha256: 77d73e5d35a427dc682abbe00d73f69468212ad626fcaa419eea517ea4d8e4c0, lang: de}
+translated_from: {source: md/overview.md, sha256: 20735fdd72c7941c780a3f075724629af140c74a4e8d05dfd11649403f8fda41, lang: de}
 ---
 
 # AO Academy, Partnerzertifizierung — Übersicht
@@ -15,7 +15,7 @@ AO Academy ist eine Suite aus drei Mitgliedern — actr (Kundenschulung), acpc
 (Partnerzertifizierung), acse (Sales Enablement, intern) — und der Suite
 selbst, acds, die hält, was sie teilen: das Vokabular, die Lernpfade
 über die Mitglieder hinweg, das Katalogformat und seine Prüfung, den Lab-Bewerter,
-die Prüfungsbögen, die Video-Pipeline. `aoex acds list catalogues`
+die Prüfungsbögen, den Video-Workflow. `aoex acds list catalogues`
 zeigt die Kurse aller Mitglieder zusammen; `aoex acds list paths` die Wege
 durch sie.
 
@@ -26,8 +26,9 @@ durch sie.
 | Zertifizierungen und Stufen | `specs/catalogs/certification/certifications.yaml` | die Partnerstufen (die zertifizierten Mitarbeiter, die jede braucht, First-Level-Support) und die Zertifizierungen (Niveau, Kurse, Anforderungen, Prüfung, Gültigkeit, Rezertifizierung) |
 | Prüfungen | `specs/catalogs/certification/exams/<exam>.yaml` | der schriftliche Teil (Fragenpools mit ihren Antworten und Quellen, die Ziehungen, die Zeit, die Bestehensgrenze) und die praktischen Aufgaben mit ihren Prüfungen |
 | Partnerkurs | `specs/catalogs/curriculum/courses/AOP121.yaml` | First-Level-Support: den Fall eines Kunden aufnehmen, seine Belege lesen, ihn lösen oder eskalieren |
+| Zertifikatsregister | `$AO_DATA/acpc/register` | wer welche Zertifizierung hält, seit wann und bis wann; die Partnerstufe wird daraus berechnet |
 | wie es funktioniert | [docs/md/certification.md](certification.md) | die Zertifizierungen, die Prüfungen, die Stufen |
-| Kurskatalog | [docs/md/curriculum.md](curriculum.md) | erzeugt von `acds/scripts/gen-curriculum.py --member ao-acpc` |
+| Kurskatalog | [docs/md/curriculum.md](curriculum.md) | erzeugt von `acds/scripts/gen-curriculum.py --member acpc` |
 
 ## Die Regeln hinter dem Material
 

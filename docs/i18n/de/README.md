@@ -1,5 +1,5 @@
 ---
-translated_from: {source: ../README.md, sha256: a7ed7fd031cc500a2279161faa14fd8ca54cac93caa39c0f064430b62afdfbb1, lang: de}
+translated_from: {source: ../README.md, sha256: 02ce9df9940f12153915e84c2b316203a5169580da973737de644ecf6b48d7a6, lang: de}
 ---
 
 # acpc — AO Academy, Partnerzertifizierung
@@ -40,10 +40,17 @@ Zielgruppen — gehört der Suite und ist mit ihr eingebaut.
 | `aoex acpc draw exam <exam> --seed N` | einen Bogen: die Fragen, die der Seed auswählt, mit ihren Auswahlmöglichkeiten, nie die Antworten; derselbe Seed ergibt denselben Bogen |
 | `aoex acpc grade exam --answers <sheet>` | ein Antwortblatt (`{exam, seed, answers: {<id>: <letter>}}`) gegen den Bogen BEWERTEN, den es nennt: die Punktzahl, die falschen oder fehlenden Fragen; bestanden endet mit 0, nicht bestanden mit 1 |
 | `aoex acpc exam lab <exam> <task> [--lab-dir DIR] [--aoex PATH] [--dry-run true]` | eine praktische Aufgabe wie ein Lab BEWERTEN (Vorgabeverzeichnis `$AO_DATA/acpc/exams/<exam>/<task>`) |
+| `aoex acpc create certificate --holder ID --certification C --sheet FILE [--task-passed T …] [--partner P]` | ein Zertifikat AUSSTELLEN: nur bei bestandenem Blatt, wenn jede praktische Aufgabe als bestanden genannt ist und jede verlangte Zertifizierung gehalten wird; ein zweites derselben Zertifizierung erneuert das erste |
+| `aoex acpc revoke certificate <certificate> --reason TEXT` | ein Zertifikat widerrufen, mit dem Tag und dem Grund |
+| `aoex acpc list certificates \| show certificate <certificate> \| list renewals [--within-days N]` | das Register: jedes Zertifikat mit seinem Zustand; die, die bald ablaufen |
+| `aoex acpc list partners \| show partner <partner>` | die Partner mit der Stufe, berechnet aus ihren zertifizierten Mitarbeitern |
+| `aoex acpc export badge <certificate> [--key REF] [--out FILE]` | das Zertifikat als Nachweis nach Open Badges 3.0, signiert, wenn ein Schlüssel genannt ist |
+| `aoex acpc verify badge <file> [--public-key PEM]` | einen Nachweis prüfen: Signatur, Daten, Zustand im Register |
+| `aoex acpc report items <exam> --sheets …` | wie jede Frage einer Prüfung über die bewerteten Blätter abschnitt |
 | `aoex acpc check [--fleet-root DIR]` | DIE PRÜFUNG: der Katalog gegen sich selbst und gegen die Flotte (die Checkouts mit `--fleet-root`, sonst `$AO_HOME`) — die Zertifizierungen, Stufen und Prüfungen darin und die Kurse von actr, die er nennt, gelesen aus actr in der Flotte; Fehler enden mit 1 |
 | `aoex acpc set \| get policy` | die Parameter-Richtlinien der Flotte (clap) |
 
-Jedes Kommando nimmt `--output text|json`; `--catalogue DIR`
+Die meisten Kommandos nehmen `--output text|json`; `--catalogue DIR`
 (`AO_ACPC_CATALOGUE`) liest eine andere Kopie des Katalogs als die
 eingebaute. Einzelheiten: [docs/md/commands.md](docs/md/commands.md).
 
@@ -59,7 +66,7 @@ eingebaute. Einzelheiten: [docs/md/commands.md](docs/md/commands.md).
 
 ## Status
 
-Gebaut: drei Zertifizierungen mit ihren Prüfungen (34 Poolfragen, sechs praktische Aufgaben), drei Partnerstufen, der Kurs AOP121 (8 Lektionen); `acpc-lib`, `aoex acpc`, Man-Pages, die Dokument-Kommandos (`outline curriculum`, `certification plan`) und ihre Ergebnisse, das Beispiel `acpc-partner-certification`; die Spezifikation der CLI-Oberfläche, atomare Karten, ein CLI-Szenario. Die Zahlen für Stufen und Monate sind der Vorschlag der Akademie. **Noch nicht:** das Partnerregister — wer welches Zertifikat hält, seit wann und bis wann — und die Zertifikate selbst. Anleitungen: [Übersicht](docs/md/overview.md) ·
+Gebaut: drei Zertifizierungen mit ihren Prüfungen (34 Poolfragen, sechs praktische Aufgaben), drei Partnerstufen, der Kurs AOP121 (8 Lektionen); `acpc-lib`, `aoex acpc`, Man-Pages, die Dokument-Kommandos (`outline curriculum`, `certification plan`) und ihre Ergebnisse, das Beispiel `acpc-partner-certification`; die Spezifikation der CLI-Oberfläche, atomare Karten, die CLI-Szenarien; das Zertifikatsregister (ausgestellt bei bestandener Prüfung mit ihren praktischen Aufgaben und Voraussetzungen, erneuert, widerrufen), der Hinweis auf die Erneuerung mit der Release-Linie, die Partnerstufe, berechnet aus den zertifizierten Mitarbeitern, das Zertifikat als Nachweis nach Open Badges 3.0, als VC-JWT signiert und geprüft. Die Zahlen für Stufen und Monate sind der Vorschlag der Akademie. Ein Nachweis wird mit einer PEM-Schlüsseldatei signiert. **Noch nicht:** der Signaturschlüssel in OpenBao, Prüfungen in der GUI, Prüfungsaufsicht. Anleitungen: [Übersicht](docs/md/overview.md) ·
 [Architektur](docs/md/architecture.md) · [Kommandos](docs/md/commands.md) ·
 [Konfiguration](docs/md/configs.md) · [Curriculum](docs/md/curriculum.md) ·
 der [Autorenleitfaden](../acds/docs/md/authoring-guide.md) der Suite.

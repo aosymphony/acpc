@@ -1,6 +1,6 @@
 ---
 kind: architecture
-translated_from: {source: md/architecture.md, sha256: f2551dcca81956f800648842b18f41a6856430beee8810431b634f5a168b2ad2, lang: de}
+translated_from: {source: md/architecture.md, sha256: 68de95c78c188e704aaddaaaa8c3c0f6b89557331bab4d4f7b9c62d913b9468e, lang: de}
 ---
 
 # AO Academy, Partnerzertifizierung — Architektur
@@ -25,7 +25,10 @@ translated_from: {source: md/architecture.md, sha256: f2551dcca81956f800648842b1
 - **Die Bewertung** (Labs, praktische Aufgaben, Prüfungsbögen) gehört der Suite: Ein Prüfkommando
   läuft über `sh -c` mit gesetztem `LAB`, das gewählte aoex zuerst im PATH, und
   besteht bei seinem erwarteten Exit-Status und seiner erwarteten Ausgabe. Ein Bogen wird mit einem Seed aus den Pools gezogen und trägt nie die Antworten; ein Blatt wird gegen den Bogen bewertet, den seine Prüfung und sein Seed nennen.
-
+- **Das Zertifikatsregister** ist eine Datei, `certificates.json` in
+  `$AO_DATA/acpc/register`; acpc schreibt es, die Suite liest es für den Lernnachweis
+  und die Partnerstufe. Sein Format und seine Zustände gehören der Suite
+  (`acds/lib/src/register.rs`, `badge.rs`).
 - Keine Familie hängt zur Laufzeit von acpc ab; acpc liest die Dokumente der Familien
   und die Spezifikationen ihrer CLI-Oberfläche als Daten.
 
