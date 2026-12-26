@@ -14,8 +14,8 @@ AO Academy is a suite of three members — actr (customer training), acpc
 (partner certification), acse (sales enablement, internal) — and the suite
 itself, acds, which holds what they share: the vocabulary, the learning
 paths across the members, the catalogue format and its check, the lab
-grader, the exam papers, the video pipeline. `aoex acds catalogue list`
-shows every member's courses together; `aoex acds path list` the ways
+grader, the exam papers, the video pipeline. `aoex acds list catalogues`
+shows every member's courses together; `aoex acds list paths` the ways
 through them.
 
 ## What it holds

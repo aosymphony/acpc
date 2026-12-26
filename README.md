@@ -1,4 +1,4 @@
-# ao-acpc — AO Academy, partner certification
+# acpc — AO Academy, partner certification
 
 **The partner certification of AO, as data: what a partner's people certify in, how the exam is drawn and graded, and what a partner organisation is by the certified people it has.** acpc — AO Academy's partner certification, a member of the learning suite [acds](../acds/README.md) — holds three certifications by level (AOCP-OPR operator, AOCP-ADM administrator, AOCP-ADV advanced), each with the courses behind it, what is held first, how long a certificate holds and how it is renewed; an exam per certification — a written paper drawn from question pools by a seed and graded against a passing score, and practical tasks graded by an `aoex` command; the partner tiers by certified people (the certified tier takes its customers' first-level support); and the partner first-level support course AOP121.
 
@@ -37,16 +37,16 @@ audiences — is the suite's, compiled in with it.
 | `aoex acpc grade exam --answers <sheet>` | GRADE an answer sheet (`{exam, seed, answers: {<id>: <letter>}}`) against the paper it names: the score, the questions wrong or missing; pass exits 0, fail 1 |
 | `aoex acpc exam lab <exam> <task> [--lab-dir DIR] [--aoex PATH] [--dry-run true]` | GRADE a practical task like a lab (default directory `$AO_DATA/acpc/exams/<exam>/<task>`) |
 | `aoex acpc check [--fleet-root DIR]` | THE GATE: the catalogue against itself and against the fleet (the checkouts with `--fleet-root`, else `$AO_HOME`) — the certifications, tiers and exams among it, and actr's courses it names, read from actr in the fleet; errors exit 1 |
-| `aoex acpc set \| get policy` | the fleet's parameter policies (ao-clap) |
+| `aoex acpc set \| get policy` | the fleet's parameter policies (clap) |
 
-Every verb takes `--output text|json`; `--catalogue DIR`
+Every command takes `--output text|json`; `--catalogue DIR`
 (`AO_ACPC_CATALOGUE`) reads another copy of the catalogue than the one
 compiled in. Details: [docs/md/commands.md](docs/md/commands.md).
 
 ## Dependencies / Dependents
 
-- **rust-dependencies**: ao-acds (`acds-lib`, `acds-embed`: the format, the
-  check, the renderings, the embedding), ao-clap (`command-spec`: the shared
+- **rust-dependencies**: acds (`acds-lib`, `acds-embed`: the format, the
+  check, the renderings, the embedding), clap (`command-spec`: the shared
   parser, the parameter policy).
 - **rust-dependents**: none.
 - **install**: actr (its courses are the certifications' courses; the check reads them from the installation).
@@ -55,7 +55,7 @@ compiled in. Details: [docs/md/commands.md](docs/md/commands.md).
 
 ## Status
 
-Built: three certifications with their exams (34 pool questions, six practical tasks), three partner tiers, the course AOP121 (8 lessons); `acpc-lib`, `aoex acpc`, man pages, the document verbs (`outline curriculum`, `certification plan`) and their results, the example `acpc-partner-certification`; the CLI surface spec, atomic cards, the CLI scenarios; the certificate register (issued on a passed exam with its practical tasks and prerequisites, renewed, revoked), the renewal notice with the release line, the partner tier computed from the certified people, the certificate as an Open Badges 3.0 credential signed as a VC-JWT and verified. The tier and month counts are the academy's proposal. **Not yet:** the signing key in OpenBao, exam delivery in the GUI, proctoring. Guides: [overview](docs/md/overview.md) ·
+Built: three certifications with their exams (34 pool questions, six practical tasks), three partner tiers, the course AOP121 (8 lessons); `acpc-lib`, `aoex acpc`, man pages, the document commands (`outline curriculum`, `certification plan`) and their results, the example `acpc-partner-certification`; the CLI surface spec, atomic cards, the CLI scenarios; the certificate register (issued on a passed exam with its practical tasks and prerequisites, renewed, revoked), the renewal notice with the release line, the partner tier computed from the certified people, the certificate as an Open Badges 3.0 credential signed as a VC-JWT and verified. The tier and month counts are the academy's proposal. **Not yet:** the signing key in OpenBao, exam delivery in the GUI, proctoring. Guides: [overview](docs/md/overview.md) ·
 [architecture](docs/md/architecture.md) · [commands](docs/md/commands.md) ·
 [configs](docs/md/configs.md) · [curriculum](docs/md/curriculum.md) ·
 the suite's [authoring guide](../acds/docs/md/authoring-guide.md).

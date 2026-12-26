@@ -13,8 +13,8 @@ topic: plans
 
 ## Projects and manual work
 
-- A training or certification campaign is a **project** of the engine: one or more families, a start, an end and its milestones (`aoex wfen project define`).
-- A step a person does — a learner's lab, a trainer's sign-off — is a `work:` step of a card, planned in `ao-proj` ([`proj/docs/md/commands.md`](../../../proj/docs/md/commands.md)).
+- A training or certification campaign is a **project** of the engine: one or more families, a start, an end and its milestones (`aoex wfen define project`).
+- A step a person does — a learner's lab, a trainer's sign-off — is a `work:` step of a card, planned in `ao-proj` ([`proj/docs/md/commands.md`](../../../../cl/proj/docs/md/commands.md)).
 - ACPC's cards have no `work:` step: its commands run unattended.
 
 ## Certification plans are documents

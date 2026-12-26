@@ -104,4 +104,4 @@ the partner tier computed from it are the suite's — the learner record
 | `aoex acpc show partner <partner>` | one partner: the tier, who holds which certification, what the next tier still needs |
 | `aoex acpc export badge <certificate> [--key file:PEM\|openbao:MOUNT/KEY] [--out FILE]` | the certificate as an Open Badges 3.0 OpenBadgeCredential (W3C VC 2.0): signed as a VC-JWT with `--key` (RSA → RS256, Ed25519 → EdDSA), else unsigned; only a certificate that holds |
 | `aoex acpc verify badge <file> [--public-key PEM]` | VERIFIES a credential: the signature, the dates, the certificate's state in the register; verified exits 0, otherwise 1 (an unsigned credential is never verified) |
-| `aoex acpc set \| get policy` | the fleet's parameter policies (ao-clap) |
+| `aoex acpc set \| get policy` | the fleet's parameter policies (clap) |
