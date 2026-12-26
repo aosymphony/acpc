@@ -24,7 +24,10 @@ kind: architecture
 - **Grading** (labs, practical tasks, exam papers) is the suite's: a check command
   runs through `sh -c` with `LAB` set, the chosen aoex first on PATH, and
   passes on its expected exit status and output. A paper is drawn from the pools by a seed and never carries the answers; a sheet is graded against the paper its exam and seed name.
-
+- **The certificate register** is one file, `certificates.json` in
+  `$AO_DATA/acpc/register`; acpc writes it, the suite reads it for the learner
+  record and the partner tier. Its format and states are the suite's
+  (`acds/lib/src/register.rs`, `badge.rs`).
 - No family depends on acpc at run time; acpc reads the families' documents
   and CLI surface specs as data.
 
