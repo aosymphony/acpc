@@ -9,9 +9,9 @@ topic: policies
 
 ## Parameter policies
 
-- The commands a policy may be set for: `certification`, `check`, `curriculum`, `exam`, `lab`.
-- Only `check` has parameters a policy holds: `--fleet-root`, `--output`, `--workflow`, `--workload`.
-- The other commands are subcommand-first; a policy of one holds no parameter, and a parameter given is refused (`unknown key … not a parameter of <command>`).
+- A policy may be set for every command of the family except the policy commands themselves; `aoex acpc set policy --help` lists them, each with the parameters its policy holds.
+- `--command` takes the whole name of the command: `--command "list renewals"`.
+- The command's own name is its default policy; a parameter the command does not have is refused.
 
 ```sh
 aoex acpc set policy --command check --name check --output json   # change check's default policy (merged)

@@ -10,12 +10,16 @@ topic: schedules
 ## Scheduling a command
 
 ```sh
-# the gate, stored under a name and fired every night
-aoex acpc check --save-command acpc-check-nightly --schedule 'daily 03:00'
+# the gate, fired every night by the workflow engine
+aoex wfen define schedule --schedule nightly-0300 --calendar 'daily 03:00'
+aoex wfen schedule map assign --family acpc --command check --schedule nightly-0300
+aoex wfen schedule map list
 ```
 
-- `--save-command NAME` stores the call with its values as a **stored command**, run by its name: `aoex acpc acpc-check-nightly`.
-- Stored commands, `--schedule`, what a scheduled call must name, calendars and triggers: [scheduling a command of any family](../../../ao/docs/md/schedules.md#scheduling-a-command-of-any-family).
+- The schedule map runs the command's card, `specs/run/wf/atomic/check.yaml`, at every fire of the schedule; the schedule must exist first.
+- `aoex wfen schedule map disable | enable | unassign acpc.check@nightly-0300` switches the entry off, on, or removes it.
+- `--save-command` and `--schedule` do not exist on this family's commands: `aoex-acpc` is built on the fleet's shared parser, not on its router, so a call cannot be stored as a scheduled command.
+- Schedules, calendars, triggers and the schedule map: [scheduling a command of any family](../../../ao/docs/md/schedules.md#scheduling-a-command-of-any-family).
 
 ## In the GUI
 

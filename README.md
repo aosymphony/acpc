@@ -36,10 +36,17 @@ audiences — is the suite's, compiled in with it.
 | `aoex acpc draw exam <exam> --seed N` | a paper: the questions the seed picks, with their choices, never the answers; the same seed gives the same paper |
 | `aoex acpc grade exam --answers <sheet>` | GRADE an answer sheet (`{exam, seed, answers: {<id>: <letter>}}`) against the paper it names: the score, the questions wrong or missing; pass exits 0, fail 1 |
 | `aoex acpc exam lab <exam> <task> [--lab-dir DIR] [--aoex PATH] [--dry-run true]` | GRADE a practical task like a lab (default directory `$AO_DATA/acpc/exams/<exam>/<task>`) |
+| `aoex acpc create certificate --holder ID --certification C --sheet FILE [--task-passed T …] [--partner P]` | ISSUE a certificate: only on a passed sheet, with every practical task named passed and every required certification held; a second one of the same certification renews the first |
+| `aoex acpc revoke certificate <certificate> --reason TEXT` | revoke a certificate, with the day and the reason |
+| `aoex acpc list certificates \| show certificate <certificate> \| list renewals [--within-days N]` | the register: every certificate with its state; those that expire soon |
+| `aoex acpc list partners \| show partner <partner>` | the partners with the tier computed from their certified people |
+| `aoex acpc export badge <certificate> [--key REF] [--out FILE]` | the certificate as an Open Badges 3.0 credential, signed when a key is named |
+| `aoex acpc verify badge <file> [--public-key PEM]` | check a credential: signature, dates, state in the register |
+| `aoex acpc report items <exam> --sheets …` | how each question of an exam did over the graded sheets |
 | `aoex acpc check [--fleet-root DIR]` | THE GATE: the catalogue against itself and against the fleet (the checkouts with `--fleet-root`, else `$AO_HOME`) — the certifications, tiers and exams among it, and actr's courses it names, read from actr in the fleet; errors exit 1 |
 | `aoex acpc set \| get policy` | the fleet's parameter policies (clap) |
 
-Every command takes `--output text|json`; `--catalogue DIR`
+Most commands take `--output text|json`; `--catalogue DIR`
 (`AO_ACPC_CATALOGUE`) reads another copy of the catalogue than the one
 compiled in. Details: [docs/md/commands.md](docs/md/commands.md).
 
@@ -55,7 +62,7 @@ compiled in. Details: [docs/md/commands.md](docs/md/commands.md).
 
 ## Status
 
-Built: three certifications with their exams (34 pool questions, six practical tasks), three partner tiers, the course AOP121 (8 lessons); `acpc-lib`, `aoex acpc`, man pages, the document commands (`outline curriculum`, `certification plan`) and their results, the example `acpc-partner-certification`; the CLI surface spec, atomic cards, the CLI scenarios; the certificate register (issued on a passed exam with its practical tasks and prerequisites, renewed, revoked), the renewal notice with the release line, the partner tier computed from the certified people, the certificate as an Open Badges 3.0 credential signed as a VC-JWT and verified. The tier and month counts are the academy's proposal. **Not yet:** the signing key in OpenBao, exam delivery in the GUI, proctoring. Guides: [overview](docs/md/overview.md) ·
+Built: three certifications with their exams (34 pool questions, six practical tasks), three partner tiers, the course AOP121 (8 lessons); `acpc-lib`, `aoex acpc`, man pages, the document commands (`outline curriculum`, `certification plan`) and their results, the example `acpc-partner-certification`; the CLI surface spec, atomic cards, the CLI scenarios; the certificate register (issued on a passed exam with its practical tasks and prerequisites, renewed, revoked), the renewal notice with the release line, the partner tier computed from the certified people, the certificate as an Open Badges 3.0 credential signed as a VC-JWT and verified. The tier and month counts are the academy's proposal. A credential is signed with a PEM key file. **Not yet:** the signing key in OpenBao, exam delivery in the GUI, proctoring. Guides: [overview](docs/md/overview.md) ·
 [architecture](docs/md/architecture.md) · [commands](docs/md/commands.md) ·
 [configs](docs/md/configs.md) · [curriculum](docs/md/curriculum.md) ·
 the suite's [authoring guide](../acds/docs/md/authoring-guide.md).

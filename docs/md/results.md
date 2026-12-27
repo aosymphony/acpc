@@ -13,8 +13,9 @@ topic: results
 |---|---|---|
 | `outline curriculum <course> --out FILE` | **the course outline** (Markdown) | `--out` |
 | `certification plan <certification|tier> --out FILE` | **the certification plan** (Markdown) | `--out` |
+| `export badge <certificate> --out FILE` | **the credential** (Open Badges 3.0, JSON or a signed VC-JWT) | `--out` |
 
-- They are declared in `specs/run/results.yaml` and folded into the cards' `results:`.
+- The outline and the plan are declared in `specs/run/results.yaml` and folded into the cards' `results:`.
 - A document command given no `--out` prints it: no result is recorded.
 - The example workflow `acpc-partner-certification` writes its documents under `$AO_DATA/acpc/example/` and declares them as its results.
 
@@ -24,6 +25,7 @@ topic: results
 - **check lab** — a lab graded: pass exits 0, fail 1.
 - **grade exam** — an answer sheet graded: the score and the questions wrong or missing; pass exits 0, fail 1.
 - **exam lab** — a practical task graded: pass exits 0, fail 1.
+- **list certificates**, **list renewals** — a certificate is valid, expiring, expired, superseded or revoked.
 
 ## Events
 
