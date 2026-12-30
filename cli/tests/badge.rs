@@ -105,3 +105,34 @@ fn a_certificate_is_exported_as_a_badge_file_signed_by_a_key_on_disk_and_verifie
     assert!(String::from_utf8_lossy(&o.stdout).contains("the register says: revoked"));
     assert!(!acpc(d, &["export", "badge", "T-OPR-0001"]).status.success(), "a revoked certificate is never exported");
 }
+
+// tests: create certificate
+#[test]
+fn certificates_issued_at_the_same_moment_have_their_own_numbers() {
+    let s = scratch();
+    let d = s.0.as_path();
+    small_catalogue(d);
+    let sheet = d.join("opr.yaml");
+    std::thread::scope(|t| {
+        for i in 0..12 {
+            let sheet = &sheet;
+            t.spawn(move || ok(d, &["create", "certificate", "--holder", &format!("h{i}"), "--certification", "T-OPR", "--sheet", sheet.to_str().unwrap(), "--task-passed", "t1"]));
+        }
+    });
+    let reg: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(d.join("register/certificates.json")).unwrap()).unwrap();
+    let ids: std::collections::BTreeSet<&str> = reg["certificates"].as_array().unwrap().iter().map(|c| c["id"].as_str().unwrap()).collect();
+    assert_eq!((ids.len(), reg["certificates"].as_array().unwrap().len()), (12, 12), "{ids:?}");
+}
+
+// tests: create certificate
+#[test]
+fn a_holder_whose_record_does_not_read_gets_no_certificate_without_the_partner() {
+    let s = scratch();
+    let d = s.0.as_path();
+    small_catalogue(d);
+    std::fs::create_dir_all(d.join("record")).unwrap();
+    std::fs::write(d.join("record/ann.json"), "{ \"learner\": \"an").unwrap();
+    let o = acpc(d, &["create", "certificate", "--holder", "ann", "--certification", "T-OPR", "--sheet", d.join("opr.yaml").to_str().unwrap(), "--task-passed", "t1"]);
+    assert!(!o.status.success() && String::from_utf8_lossy(&o.stderr).contains("not a learner record"));
+    assert!(!d.join("register/certificates.json").exists());
+}
