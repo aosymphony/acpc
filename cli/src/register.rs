@@ -152,6 +152,18 @@ pub enum VerifyCmd {
     },
 }
 
+/// ONE AT A TIME: held from before the register is read until after it is
+/// written, so two certificates never get one number and a revocation is not
+/// written over.
+fn turn(dir: &Path) -> Result<std::fs::File, String> {
+    let p = dir.join(".lock");
+    let say = |e: std::io::Error| format!("{}: {e}", p.display());
+    std::fs::create_dir_all(dir).map_err(say)?;
+    let f = std::fs::OpenOptions::new().create(true).append(true).open(&p).map_err(say)?;
+    f.lock().map_err(say)?;
+    Ok(f)
+}
+
 fn cert_json(c: &Certificate, today: NaiveDate) -> Value {
     let mut v = serde_json::to_value(c).unwrap_or(Value::Null);
     v["state"] = json!(c.state(today).as_str());
@@ -204,6 +216,7 @@ pub fn create_certificate(
         Some(d) => register::parse_date("issued", d)?,
         None => register::today(),
     };
+    let _turn = (!dry_run).then(|| turn(reg_dir)).transpose()?;
     let mut reg = register::load(reg_dir)?;
     let missing = register::missing_prerequisites(&reg, holder, cert, today);
     if !missing.is_empty() {
@@ -214,7 +227,9 @@ pub fn create_certificate(
             register::valid_id("partner", &p)?;
             Some(p)
         }
-        None => record::load(&record::default_dir(), holder).ok().and_then(|l| l.partner),
+        // a record that does not read is no "without a partner"
+        None if record::exists(&record::default_dir(), holder) => record::load(&record::default_dir(), holder)?.partner,
+        None => None,
     };
     let renews = reg.latest(holder, &cert.id).map(|c| c.id.clone());
     let c = Certificate {
@@ -263,6 +278,7 @@ pub fn revoke_certificate(reg_dir: &Path, id: &str, reason: &str, dry_run: bool,
     if reason.trim().is_empty() {
         return Err("--reason: why it is revoked is a must".into());
     }
+    let _turn = (!dry_run).then(|| turn(reg_dir)).transpose()?;
     let mut reg = register::load(reg_dir)?;
     let today = register::today();
     let c = reg.certificates.iter_mut().find(|c| c.id.eq_ignore_ascii_case(id)).ok_or_else(|| format!("{id}: no such certificate — `aoex acpc list certificates` lists them"))?;
