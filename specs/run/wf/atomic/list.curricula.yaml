@@ -5,6 +5,7 @@
 name: list curricula
 kind: atomic
 group: execute
+after_loss: repeatable
 description: |-
   List the courses by level, or their lessons
 runner: shell

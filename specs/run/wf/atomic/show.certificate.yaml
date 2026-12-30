@@ -5,6 +5,7 @@
 name: show certificate
 kind: atomic
 group: execute
+after_loss: repeatable
 description: |-
   One certificate in full: holder, partner, exam, dates, state, renewal, revocation
 runner: shell

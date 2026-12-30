@@ -5,6 +5,7 @@
 name: report items
 kind: atomic
 group: execute
+after_loss: repeatable
 description: |-
   Report the item statistics of an exam from its answer sheets
 runner: shell

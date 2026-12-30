@@ -5,6 +5,7 @@
 name: list certifications
 kind: atomic
 group: execute
+after_loss: repeatable
 description: |-
   List the certifications and the partner tiers
 runner: shell

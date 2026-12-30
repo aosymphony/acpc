@@ -5,6 +5,7 @@
 name: check lab
 kind: atomic
 group: execute
+after_loss: repeatable
 description: |-
   Grade a lab by running its check command
 runner: shell

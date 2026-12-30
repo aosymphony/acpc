@@ -5,6 +5,7 @@
 name: show exam
 kind: atomic
 group: execute
+after_loss: repeatable
 description: |-
   Show an exam's outline: time, passing score, question pools and practical tasks
 runner: shell

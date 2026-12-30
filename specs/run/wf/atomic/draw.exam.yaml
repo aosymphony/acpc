@@ -5,6 +5,7 @@
 name: draw exam
 kind: atomic
 group: execute
+after_loss: repeatable
 description: |-
   Draw a paper: the questions the seed picks from every pool, with their choices, never the answers. The same exam and seed give the same paper, so a paper is named by the two and never stored
 runner: shell

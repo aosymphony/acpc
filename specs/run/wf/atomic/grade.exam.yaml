@@ -5,6 +5,7 @@
 name: grade exam
 kind: atomic
 group: execute
+after_loss: repeatable
 description: |-
   Grade an answer sheet against the exam paper it names
 runner: shell

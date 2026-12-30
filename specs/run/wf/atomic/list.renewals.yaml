@@ -5,6 +5,7 @@
 name: list renewals
 kind: atomic
 group: execute
+after_loss: repeatable
 description: |-
   List the certificates due for renewal: expiring, expired, older release line
 runner: shell

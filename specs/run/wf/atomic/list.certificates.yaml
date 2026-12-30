@@ -5,6 +5,7 @@
 name: list certificates
 kind: atomic
 group: execute
+after_loss: repeatable
 description: |-
   List the certificates of the register
 runner: shell

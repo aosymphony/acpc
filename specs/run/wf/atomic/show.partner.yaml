@@ -5,6 +5,7 @@
 name: show partner
 kind: atomic
 group: execute
+after_loss: repeatable
 description: |-
   One partner: the tier computed from its certified people, who holds what, what the next tier still needs
 runner: shell

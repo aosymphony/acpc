@@ -5,6 +5,7 @@
 name: list partners
 kind: atomic
 group: execute
+after_loss: repeatable
 description: |-
   List the partners of the register with the tier computed from their certified people
 runner: shell

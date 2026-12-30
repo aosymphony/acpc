@@ -5,6 +5,7 @@
 name: show certification
 kind: atomic
 group: execute
+after_loss: repeatable
 description: |-
   One certification in full: the courses, what is held first, the exam, the validity and how it is renewed
 runner: shell

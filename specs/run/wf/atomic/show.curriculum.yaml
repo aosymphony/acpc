@@ -5,6 +5,7 @@
 name: show curriculum
 kind: atomic
 group: execute
+after_loss: repeatable
 description: |-
   One course (its outline), module or lesson in full: objectives, families, prerequisites, sources, the lab or the quiz
 runner: shell

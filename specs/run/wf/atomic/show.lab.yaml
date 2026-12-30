@@ -5,6 +5,7 @@
 name: show lab
 kind: atomic
 group: execute
+after_loss: repeatable
 description: |-
   A lab: its setup, tasks and the check that grades it
 runner: shell

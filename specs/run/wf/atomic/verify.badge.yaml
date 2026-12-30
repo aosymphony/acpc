@@ -5,6 +5,7 @@
 name: verify badge
 kind: atomic
 group: execute
+after_loss: repeatable
 description: |-
   Verify an Open Badges 3.0 credential: signature, dates, register
 runner: shell
