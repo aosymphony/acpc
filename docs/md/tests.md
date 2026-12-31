@@ -16,14 +16,14 @@ The gate `check-command-tests` reads the same model; the rules are in [`command-
 | CLI scenarios | `specs/test/cli/scenarios.tab` | 5 cases in 5 scenario files |
 | CLI scenarios, tier single | `specs/test/cli/scenarios.tab` | 5 |
 | unit tests | `#[test]` in the crates' `src/` | 21 |
-| integration tests | `#[test]` in the crates' `tests/` | 1 |
+| integration tests | `#[test]` in the crates' `tests/` | 3 |
 
 ### Rust tests per crate
 
 | crate | unit | integration | ignored |
 |---|---|---|---|
 | `acpc-lib` | 2 | 0 | 0 |
-| `aoex-acpc` | 19 | 1 | 0 |
+| `aoex-acpc` | 19 | 3 | 0 |
 
 ## 2. The commands and their tests
 
@@ -44,6 +44,8 @@ A scenario with cases names them; `exit` in the check column means only the exit
 | `check lab` | unit | `aoex-acpc` `check_lab_dry_run_runs_nothing_and_a_reading_is_refused` | test | check lab dry run runs nothing and a reading is refused |
 | `create certificate` | cli | `certificate-register` | asserted | acpc create / revoke certificate, list / show certificate(s), list renewals, list / show partner(s), export / verify badge on a small catalogue and a sandbox register. |
 | `create certificate` | unit | `aoex-acpc` `a_certificate_is_issued_on_a_passed_exam_renewed_and_revoked` | test | a certificate is issued on a passed exam renewed and revoked |
+| `create certificate` | integration | `aoex-acpc` `certificates_issued_at_the_same_moment_have_their_own_numbers` | test | certificates issued at the same moment have their own numbers |
+| `create certificate` | integration | `aoex-acpc` `a_holder_whose_record_does_not_read_gets_no_certificate_without_the_partner` | test | a holder whose record does not read gets no certificate without the partner |
 | `delete policy` | — | — | — | excluded by the test plan |
 | `draw exam` | cli | `certification-and-exams` | asserted | certifications and tiers list |
 | `draw exam` | cli | `acse:pricing-and-quotes` (pricing-and-quotes) | asserted | the price list, the offer example to the euro, 24x7 after the discounts, partner, MSP, migration and appliance, a changed and a refused price, credits, the price document, the course AOS210 with its lab and the sales ex… |
