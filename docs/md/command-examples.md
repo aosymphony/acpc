@@ -499,7 +499,7 @@ aoex acpc \
   --certification T-OPR \
   --sheet /srv/demo/opr.yaml \
   --task-passed t1 \
-  --dry-run
+  --dry-run true
 ```
 
 Shows: `--dry-run true`. Result: What it would do; nothing is changed. Tested in [`certificate-register`](../../specs/test/cli/wf/certificate-register.yaml).
