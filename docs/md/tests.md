@@ -35,60 +35,60 @@ A scenario with cases names them; `exit` in the check column means only the exit
 
 | command | kind | test | check | what it proves |
 |---|---|---|---|---|
-| `certification plan` | cli | `curriculum-and-labs` | asserted | the compiled-in partner curriculum lists, shows and outlines |
+| `certification plan` | cli | `curriculum-and-labs` | asserted | the compiled-in partner curriculum lists, shows and outlines ([example](command-examples.md#acpc-certification-plan)) |
 | `certification plan` | unit | `aoex-acpc` `certification_plan_writes_the_plan_with_its_courses_and_exam` | test | certification plan writes the plan with its courses and exam |
-| `check` | cli | `catalogue-check` | asserted | check proves a small course, certification and exam against a fleet of checkouts and an installation, and names a broken source, a draw beyond its pool and an empty fleet with exit 1. |
+| `check` | cli | `catalogue-check` | asserted | check proves a small course, certification and exam against a fleet of checkouts and an installation, and names a broken source, a draw beyond its pool and an empty fleet with exit 1. ([example](command-examples.md#acpc-check)) |
 | `check` | unit | `acpc-lib` `the_embedded_catalogue_parses_and_checks_clean_alone` | test | the embedded catalogue parses and checks clean alone |
 | `check` | unit | `acpc-lib` `the_embedded_catalogue_checks_clean_against_the_fleet` | test | the embedded catalogue checks clean against the fleet |
-| `check lab` | cli | `curriculum-and-labs` | asserted | the compiled-in partner curriculum lists, shows and outlines |
+| `check lab` | cli | `curriculum-and-labs` | asserted | the compiled-in partner curriculum lists, shows and outlines ([example](command-examples.md#acpc-check-lab)) |
 | `check lab` | unit | `aoex-acpc` `check_lab_dry_run_runs_nothing_and_a_reading_is_refused` | test | check lab dry run runs nothing and a reading is refused |
-| `create certificate` | cli | `certificate-register` | asserted | acpc create / revoke certificate, list / show certificate(s), list renewals, list / show partner(s), export / verify badge on a small catalogue and a sandbox register. |
+| `create certificate` | cli | `certificate-register` | asserted | acpc create / revoke certificate, list / show certificate(s), list renewals, list / show partner(s), export / verify badge on a small catalogue and a sandbox register. ([example](command-examples.md#acpc-create-certificate)) |
 | `create certificate` | unit | `aoex-acpc` `a_certificate_is_issued_on_a_passed_exam_renewed_and_revoked` | test | a certificate is issued on a passed exam renewed and revoked |
 | `create certificate` | integration | `aoex-acpc` `certificates_issued_at_the_same_moment_have_their_own_numbers` | test | certificates issued at the same moment have their own numbers |
 | `create certificate` | integration | `aoex-acpc` `a_holder_whose_record_does_not_read_gets_no_certificate_without_the_partner` | test | a holder whose record does not read gets no certificate without the partner |
 | `delete policy` | — | — | — | excluded by the test plan |
-| `draw exam` | cli | `certification-and-exams` | asserted | certifications and tiers list |
+| `draw exam` | cli | `certification-and-exams` | asserted | certifications and tiers list ([example](command-examples.md#acpc-draw-exam)) |
 | `draw exam` | cli | `acse:pricing-and-quotes` (pricing-and-quotes) | asserted | the price list, the offer example to the euro, 24x7 after the discounts, partner, MSP, migration and appliance, a changed and a refused price, credits, the price document, the course AOS210 with its lab and the sales ex… |
 | `draw exam` | unit | `aoex-acpc` `draw_exam_takes_a_seed_and_refuses_an_unknown_exam` | test | draw exam takes a seed and refuses an unknown exam |
 | `draw exam` | integration | `acse:pricing-and-quotes` (pricing-and-quotes) | asserted | the price list, the offer example to the euro, 24x7 after the discounts, partner, MSP, migration and appliance, a changed and a refused price, credits, the price document, the course AOS210 with its lab and the sales ex… |
-| `exam lab` | cli | `certification-and-exams` | asserted | certifications and tiers list |
+| `exam lab` | cli | `certification-and-exams` | asserted | certifications and tiers list ([example](command-examples.md#acpc-exam-lab)) |
 | `exam lab` | unit | `aoex-acpc` `exam_lab_dry_run_runs_nothing_and_refuses_an_unknown_task` | test | exam lab dry run runs nothing and refuses an unknown task |
-| `export badge` | cli | `certificate-register` | asserted | acpc create / revoke certificate, list / show certificate(s), list renewals, list / show partner(s), export / verify badge on a small catalogue and a sandbox register. |
+| `export badge` | cli | `certificate-register` | asserted | acpc create / revoke certificate, list / show certificate(s), list renewals, list / show partner(s), export / verify badge on a small catalogue and a sandbox register. ([example](command-examples.md#acpc-export-badge)) |
 | `export badge` | unit | `aoex-acpc` `a_certificate_is_exported_as_a_signed_badge_and_verified` | test | a certificate is exported as a signed badge and verified |
 | `export badge` | integration | `aoex-acpc` `a_certificate_is_exported_as_a_badge_file_signed_by_a_key_on_disk_and_verified` | test | a certificate is exported as a badge file signed by a key on disk and verified |
 | `get policy` | — | — | — | excluded by the test plan |
-| `grade exam` | cli | `certification-and-exams` | asserted | certifications and tiers list |
+| `grade exam` | cli | `certification-and-exams` | asserted | certifications and tiers list ([example](command-examples.md#acpc-grade-exam)) |
 | `grade exam` | cli | `acse:pricing-and-quotes` (pricing-and-quotes) | asserted | the price list, the offer example to the euro, 24x7 after the discounts, partner, MSP, migration and appliance, a changed and a refused price, credits, the price document, the course AOS210 with its lab and the sales ex… |
 | `grade exam` | unit | `aoex-acpc` `grade_exam_passes_a_right_sheet_and_fails_a_wrong_one` | test | grade exam passes a right sheet and fails a wrong one |
 | `grade exam` | integration | `acse:pricing-and-quotes` (pricing-and-quotes) | asserted | the price list, the offer example to the euro, 24x7 after the discounts, partner, MSP, migration and appliance, a changed and a refused price, credits, the price document, the course AOS210 with its lab and the sales ex… |
-| `list certificates` | cli | `certificate-register` | asserted | acpc create / revoke certificate, list / show certificate(s), list renewals, list / show partner(s), export / verify badge on a small catalogue and a sandbox register. |
+| `list certificates` | cli | `certificate-register` | asserted | acpc create / revoke certificate, list / show certificate(s), list renewals, list / show partner(s), export / verify badge on a small catalogue and a sandbox register. ([example](command-examples.md#acpc-list-certificates)) |
 | `list certificates` | unit | `aoex-acpc` `a_certificate_is_issued_on_a_passed_exam_renewed_and_revoked` | test | a certificate is issued on a passed exam renewed and revoked |
-| `list certifications` | cli | `certification-and-exams` | asserted | certifications and tiers list |
+| `list certifications` | cli | `certification-and-exams` | asserted | certifications and tiers list ([example](command-examples.md#acpc-list-certifications)) |
 | `list certifications` | unit | `aoex-acpc` `list_certifications_lists_the_three_levels_in_order` | test | list certifications lists the three levels in order |
-| `list curricula` | cli | `curriculum-and-labs` | asserted | the compiled-in partner curriculum lists, shows and outlines |
+| `list curricula` | cli | `curriculum-and-labs` | asserted | the compiled-in partner curriculum lists, shows and outlines ([example](command-examples.md#acpc-list-curricula)) |
 | `list curricula` | unit | `aoex-acpc` `list_curricula_lists_the_partner_course_and_refuses_an_unknown_level` | test | list curricula lists the partner course and refuses an unknown level |
-| `list partners` | cli | `certificate-register` | asserted | acpc create / revoke certificate, list / show certificate(s), list renewals, list / show partner(s), export / verify badge on a small catalogue and a sandbox register. |
+| `list partners` | cli | `certificate-register` | asserted | acpc create / revoke certificate, list / show certificate(s), list renewals, list / show partner(s), export / verify badge on a small catalogue and a sandbox register. ([example](command-examples.md#acpc-list-partners)) |
 | `list partners` | unit | `aoex-acpc` `the_tier_is_computed_and_renewals_are_listed` | test | the tier is computed and renewals are listed |
-| `list renewals` | cli | `certificate-register` | asserted | acpc create / revoke certificate, list / show certificate(s), list renewals, list / show partner(s), export / verify badge on a small catalogue and a sandbox register. |
+| `list renewals` | cli | `certificate-register` | asserted | acpc create / revoke certificate, list / show certificate(s), list renewals, list / show partner(s), export / verify badge on a small catalogue and a sandbox register. ([example](command-examples.md#acpc-list-renewals)) |
 | `list renewals` | unit | `aoex-acpc` `the_tier_is_computed_and_renewals_are_listed` | test | the tier is computed and renewals are listed |
-| `outline curriculum` | cli | `curriculum-and-labs` | asserted | the compiled-in partner curriculum lists, shows and outlines |
+| `outline curriculum` | cli | `curriculum-and-labs` | asserted | the compiled-in partner curriculum lists, shows and outlines ([example](command-examples.md#acpc-outline-curriculum)) |
 | `outline curriculum` | unit | `aoex-acpc` `outline_curriculum_writes_the_course_document` | test | outline curriculum writes the course document |
-| `report items` | cli | `item-statistics` | asserted | acpc report items over twelve graded sheets of a small catalogue: difficulty, discrimination, the flags, the pool balance, the skipped files. |
+| `report items` | cli | `item-statistics` | asserted | acpc report items over twelve graded sheets of a small catalogue: difficulty, discrimination, the flags, the pool balance, the skipped files. ([example](command-examples.md#acpc-report-items)) |
 | `report items` | unit | `aoex-acpc` `report_items_grades_every_sheet_and_flags_the_items` | test | report items grades every sheet and flags the items |
-| `revoke certificate` | cli | `certificate-register` | asserted | acpc create / revoke certificate, list / show certificate(s), list renewals, list / show partner(s), export / verify badge on a small catalogue and a sandbox register. |
+| `revoke certificate` | cli | `certificate-register` | asserted | acpc create / revoke certificate, list / show certificate(s), list renewals, list / show partner(s), export / verify badge on a small catalogue and a sandbox register. ([example](command-examples.md#acpc-revoke-certificate)) |
 | `revoke certificate` | unit | `aoex-acpc` `a_certificate_is_issued_on_a_passed_exam_renewed_and_revoked` | test | a certificate is issued on a passed exam renewed and revoked |
 | `set policy` | — | — | — | excluded by the test plan |
-| `show certificate` | cli | `certificate-register` | asserted | acpc create / revoke certificate, list / show certificate(s), list renewals, list / show partner(s), export / verify badge on a small catalogue and a sandbox register. |
+| `show certificate` | cli | `certificate-register` | asserted | acpc create / revoke certificate, list / show certificate(s), list renewals, list / show partner(s), export / verify badge on a small catalogue and a sandbox register. ([example](command-examples.md#acpc-show-certificate)) |
 | `show certificate` | unit | `aoex-acpc` `a_certificate_is_issued_on_a_passed_exam_renewed_and_revoked` | test | a certificate is issued on a passed exam renewed and revoked |
 | `show certification` | cli | `certification-and-exams` | asserted | certifications and tiers list |
 | `show certification` | unit | `aoex-acpc` `show_certification_shows_one_and_refuses_an_unknown_id` | test | show certification shows one and refuses an unknown id |
-| `show curriculum` | cli | `curriculum-and-labs` | asserted | the compiled-in partner curriculum lists, shows and outlines |
+| `show curriculum` | cli | `curriculum-and-labs` | asserted | the compiled-in partner curriculum lists, shows and outlines ([example](command-examples.md#acpc-show-curriculum)) |
 | `show curriculum` | unit | `aoex-acpc` `show_curriculum_takes_a_course_or_a_lesson_and_refuses_an_unknown_id` | test | show curriculum takes a course or a lesson and refuses an unknown id |
-| `show exam` | cli | `certification-and-exams` | asserted | certifications and tiers list |
+| `show exam` | cli | `certification-and-exams` | asserted | certifications and tiers list ([example](command-examples.md#acpc-show-exam)) |
 | `show exam` | unit | `aoex-acpc` `show_exam_shows_the_outline_and_refuses_an_unknown_exam` | test | show exam shows the outline and refuses an unknown exam |
-| `show lab` | cli | `curriculum-and-labs` | asserted | the compiled-in partner curriculum lists, shows and outlines |
+| `show lab` | cli | `curriculum-and-labs` | asserted | the compiled-in partner curriculum lists, shows and outlines ([example](command-examples.md#acpc-show-lab)) |
 | `show lab` | unit | `aoex-acpc` `show_lab_shows_a_lab_and_refuses_a_lesson_that_is_none` | test | show lab shows a lab and refuses a lesson that is none |
-| `show partner` | cli | `certificate-register` | asserted | acpc create / revoke certificate, list / show certificate(s), list renewals, list / show partner(s), export / verify badge on a small catalogue and a sandbox register. |
+| `show partner` | cli | `certificate-register` | asserted | acpc create / revoke certificate, list / show certificate(s), list renewals, list / show partner(s), export / verify badge on a small catalogue and a sandbox register. ([example](command-examples.md#acpc-show-partner)) |
 | `show partner` | unit | `aoex-acpc` `the_tier_is_computed_and_renewals_are_listed` | test | the tier is computed and renewals are listed |
 | `verify badge` | cli | `certificate-register` | asserted | acpc create / revoke certificate, list / show certificate(s), list renewals, list / show partner(s), export / verify badge on a small catalogue and a sandbox register. |
 | `verify badge` | unit | `aoex-acpc` `a_certificate_is_exported_as_a_signed_badge_and_verified` | test | a certificate is exported as a signed badge and verified |
