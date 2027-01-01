@@ -1,0 +1,32 @@
+# THE HAND-KEPT PART OF ACPC'S COMMAND EXAMPLES — read by op/ao scripts/build/gen-command-examples.py,
+# which writes specs/example/commands.yaml. Keys: values, results, titles, phrases, drop, exceptions, commands.
+family: acpc
+values:
+  check lab id: 'ao124-restore-verify'
+  show lab id: 'ao124-restore-verify'
+  exam: 'AOCP-OPR-EXAM'
+  task: 'ao124-restore-verify'
+  partner: 'example-partner'
+  answers: '/srv/demo/answers.yaml'
+  badge: '/srv/demo/badge.json'
+results:
+  certification plan: 'The plan as Markdown: what is held first, the courses with their time, the exam and its practical tasks'
+  create certificate: 'The certificate with its id and the day it ends. Refused when the exam was not passed'
+  draw exam: 'The questions with their choices, never the answers; the same seed gives the same paper'
+  exam lab: 'Each check of the task with its points, and passed or failed'
+  export badge: 'The certificate as an Open Badges 3.0 credential in the file'
+  grade exam: 'The score, passed or failed, and the questions that were wrong'
+  list certificates: 'One line per certificate: id, certification, holder, partner, issued and valid until, state'
+  list certifications: 'The certifications with level, exam, courses and validity, then the partner tiers with what each needs'
+  list curricula: 'One line per course: code, track, lessons, minutes, title, audience'
+  list partners: '`<partner> tier <name> <n> certificate(s) held` per partner, then `<n> partner(s)`'
+  list renewals: 'One line per certificate with the reason, then `<n> certificate(s) due for renewal`'
+  outline curriculum: 'The course as Markdown: modules and lessons with their objectives, labs and quizzes'
+  report items: '`<exam> <n> sheet(s), <n> passed, mean score <n> %`, then per question: times drawn, share of right answers, discrimination'
+  revoke certificate: 'The certificate stays in the register, marked revoked with the day and the reason'
+  show certificate: 'Holder, partner, exam, dates, state and when to renew'
+  show certification: 'The courses, what is held first, the exam, the validity and how it is renewed'
+  show exam: 'The time, the passing score, the questions per pool and the practical tasks, never a question'
+  show lab: 'The setup, the tasks and the check that grades it'
+  show partner: '`<partner> tier <name>`, who holds what, and `next tier …` with what it still needs'
+  verify badge: '`VERIFIED` or `NOT VERIFIED`, then the signature, the dates and what the register says'
