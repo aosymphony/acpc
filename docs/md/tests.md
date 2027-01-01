@@ -80,7 +80,7 @@ A scenario with cases names them; `exit` in the check column means only the exit
 | `set policy` | — | — | — | excluded by the test plan |
 | `show certificate` | cli | `certificate-register` | asserted | acpc create / revoke certificate, list / show certificate(s), list renewals, list / show partner(s), export / verify badge on a small catalogue and a sandbox register. ([example](command-examples.md#acpc-show-certificate)) |
 | `show certificate` | unit | `aoex-acpc` `a_certificate_is_issued_on_a_passed_exam_renewed_and_revoked` | test | a certificate is issued on a passed exam renewed and revoked |
-| `show certification` | cli | `certification-and-exams` | asserted | certifications and tiers list |
+| `show certification` | cli | `certification-and-exams` | asserted | certifications and tiers list ([example](command-examples.md#acpc-show-certification)) |
 | `show certification` | unit | `aoex-acpc` `show_certification_shows_one_and_refuses_an_unknown_id` | test | show certification shows one and refuses an unknown id |
 | `show curriculum` | cli | `curriculum-and-labs` | asserted | the compiled-in partner curriculum lists, shows and outlines ([example](command-examples.md#acpc-show-curriculum)) |
 | `show curriculum` | unit | `aoex-acpc` `show_curriculum_takes_a_course_or_a_lesson_and_refuses_an_unknown_id` | test | show curriculum takes a course or a lesson and refuses an unknown id |
@@ -90,7 +90,7 @@ A scenario with cases names them; `exit` in the check column means only the exit
 | `show lab` | unit | `aoex-acpc` `show_lab_shows_a_lab_and_refuses_a_lesson_that_is_none` | test | show lab shows a lab and refuses a lesson that is none |
 | `show partner` | cli | `certificate-register` | asserted | acpc create / revoke certificate, list / show certificate(s), list renewals, list / show partner(s), export / verify badge on a small catalogue and a sandbox register. ([example](command-examples.md#acpc-show-partner)) |
 | `show partner` | unit | `aoex-acpc` `the_tier_is_computed_and_renewals_are_listed` | test | the tier is computed and renewals are listed |
-| `verify badge` | cli | `certificate-register` | asserted | acpc create / revoke certificate, list / show certificate(s), list renewals, list / show partner(s), export / verify badge on a small catalogue and a sandbox register. |
+| `verify badge` | cli | `certificate-register` | asserted | acpc create / revoke certificate, list / show certificate(s), list renewals, list / show partner(s), export / verify badge on a small catalogue and a sandbox register. ([example](command-examples.md#acpc-verify-badge)) |
 | `verify badge` | unit | `aoex-acpc` `a_certificate_is_exported_as_a_signed_badge_and_verified` | test | a certificate is exported as a signed badge and verified |
 | `verify badge` | integration | `aoex-acpc` `a_certificate_is_exported_as_a_badge_file_signed_by_a_key_on_disk_and_verified` | test | a certificate is exported as a badge file signed by a key on disk and verified |
 

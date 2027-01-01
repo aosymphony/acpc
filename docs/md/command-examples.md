@@ -5,7 +5,7 @@ title: ACPC — examples of every command
 
 # ACPC: examples of every command
 
-23 commands, 55 examples. Find the task in the list, copy the call, change the names.
+23 commands, 53 examples. Find the task in the list, copy the call, change the names.
 
 Names, paths and addresses are examples (`example.com`, `192.0.2.x`, `/srv/demo`). A secret is always a reference (`safe://…`, `file:…`, `env:…`), never a value.
 
@@ -76,9 +76,9 @@ Every parameter of a command: `aoex acpc <command> --help`. The tests: [`tests.m
 aoex acpc list certificates
 ```
 
-Checked against the command's parameters.
+Result: One line per certificate: id, certification, holder, partner, issued and valid until, state. Checked against the command's parameters.
 
-**Read the catalogue from this directory; Only this holder's**
+**Read the catalogue from this directory; only this holder's**
 
 ```sh
 aoex acpc --catalogue /srv/demo/cat list certificates --holder ann
@@ -99,12 +99,12 @@ Shows: `--output json`. Checked against the command's parameters.
 **One certificate in full**
 
 ```sh
-aoex acpc show certificate AOCP-OPR-0001
+aoex acpc show certificate T-OPR-0001
 ```
 
-Checked against the command's parameters.
+Result: Holder, partner, exam, dates, state and when to renew. Checked against the command's parameters.
 
-**The answer as JSON, for a script; Read the catalogue from this directory**
+**The answer as JSON, for a script; read the catalogue from this directory**
 
 ```sh
 aoex acpc --catalogue /srv/demo/cat show certificate T-OPR-0001 --output json
@@ -120,7 +120,7 @@ Shows: `--catalogue`, `--output json`. Tested in [`certificate-register`](../../
 aoex acpc list certifications
 ```
 
-Checked against the command's parameters.
+Result: The certifications with level, exam, courses and validity, then the partner tiers with what each needs. Checked against the command's parameters.
 
 **The answer as JSON, for a script**
 
@@ -135,15 +135,15 @@ Shows: `--output json`. Tested in [`certification-and-exams`](../../specs/test/c
 **One certification in full**
 
 ```sh
-aoex acpc show certification T-OPR
+aoex acpc show certification AOCP-ADM
 ```
 
-Checked against the command's parameters.
+Result: The courses, what is held first, the exam, the validity and how it is renewed. Tested in [`certification-and-exams`](../../specs/test/cli/wf/certification-and-exams.yaml).
 
 **The answer as JSON, for a script**
 
 ```sh
-aoex acpc show certification T-OPR --output json
+aoex acpc show certification AOCP-ADM --output json
 ```
 
 Shows: `--output json`. Checked against the command's parameters.
@@ -153,10 +153,10 @@ Shows: `--output json`. Checked against the command's parameters.
 **Write the certification plan of a certification or a partner tier as a document**
 
 ```sh
-aoex acpc certification plan T-OPR
+aoex acpc certification plan AOCP-OPR
 ```
 
-Checked against the command's parameters.
+Result: The plan as Markdown: what is held first, the courses with their time, the exam and its practical tasks. Checked against the command's parameters.
 
 **Write the result to a file or directory**
 
@@ -174,9 +174,9 @@ Shows: `--out`. Tested in [`curriculum-and-labs`](../../specs/test/cli/wf/curric
 aoex acpc list curricula
 ```
 
-Checked against the command's parameters.
+Result: One line per course: code, track, lessons, minutes, title, audience. Checked against the command's parameters.
 
-**List the lessons, not the courses; Only this level**
+**List the lessons, not the courses; only this level**
 
 ```sh
 aoex acpc list curricula --lessons true --level operator
@@ -218,7 +218,7 @@ Shows: `--output json`. Result: The text `aop121-find-the-run`. Tested in [`curr
 aoex acpc outline curriculum AOP121
 ```
 
-Checked against the command's parameters.
+Result: The course as Markdown: modules and lessons with their objectives, labs and quizzes. Checked against the command's parameters.
 
 **Write the result to a file or directory**
 
@@ -233,10 +233,10 @@ Shows: `--out`. Tested in [`curriculum-and-labs`](../../specs/test/cli/wf/curric
 **Show an exam's outline**
 
 ```sh
-aoex acpc show exam '<exam>'
+aoex acpc show exam AOCP-OPR-EXAM
 ```
 
-Checked against the command's parameters.
+Result: The time, the passing score, the questions per pool and the practical tasks, never a question. Checked against the command's parameters.
 
 **The answer as JSON, for a script**
 
@@ -254,7 +254,7 @@ Shows: `--output json`. Tested in [`certification-and-exams`](../../specs/test/c
 aoex acpc --catalogue /srv/demo/cat report items T-EXAM --sheets /srv/demo/sheets
 ```
 
-Shows: `--catalogue`, `--sheets`. Tested in [`item-statistics`](../../specs/test/cli/wf/item-statistics.yaml).
+Shows: `--catalogue`, `--sheets`. Result: `<exam> <n> sheet(s), <n> passed, mean score <n> %`, then per question: times drawn, share of right answers, discrimination. Tested in [`item-statistics`](../../specs/test/cli/wf/item-statistics.yaml).
 
 **The answer as JSON, for a script**
 
@@ -270,33 +270,33 @@ Shows: `--output json`. Tested in [`item-statistics`](../../specs/test/cli/wf/it
 aoex acpc --catalogue /srv/demo/cat report items NO-EXAM --sheets /srv/demo/sheets
 ```
 
-Shows: a call the command does not accept. Result: The text `NO-EXAM: no such exam`. Tested in [`item-statistics`](../../specs/test/cli/wf/item-statistics.yaml).
+Shows: a call that fails. Result: The text `NO-EXAM: no such exam`. Tested in [`item-statistics`](../../specs/test/cli/wf/item-statistics.yaml).
 
 ### acpc show lab
 
 **A lab: its setup, tasks and the check that grades it**
 
 ```sh
-aoex acpc show lab '<id>'
+aoex acpc show lab aop121-find-the-run
 ```
 
-Checked against the command's parameters.
+Result: The setup, the tasks and the check that grades it. Tested in [`curriculum-and-labs`](../../specs/test/cli/wf/curriculum-and-labs.yaml).
 
 **The answer as JSON, for a script**
 
 ```sh
-aoex acpc show lab '<id>' --output json
+aoex acpc show lab ao124-restore-verify --output json
 ```
 
 Shows: `--output json`. Checked against the command's parameters.
 
-**A call that is refused**
+**A call that ends with an error**
 
 ```sh
 aoex acpc show lab aop121-the-facts
 ```
 
-Shows: a call the command does not accept. Result: The text `not a lab`. Tested in [`curriculum-and-labs`](../../specs/test/cli/wf/curriculum-and-labs.yaml).
+Shows: a call that fails. Result: The text `not a lab`. Tested in [`curriculum-and-labs`](../../specs/test/cli/wf/curriculum-and-labs.yaml).
 
 ### acpc list partners
 
@@ -306,9 +306,9 @@ Shows: a call the command does not accept. Result: The text `not a lab`. Tested 
 aoex acpc list partners
 ```
 
-Checked against the command's parameters.
+Result: `<partner> tier <name> <n> certificate(s) held` per partner, then `<n> partner(s)`. Checked against the command's parameters.
 
-**The answer as JSON, for a script; Read the catalogue from this directory**
+**The answer as JSON, for a script; read the catalogue from this directory**
 
 ```sh
 aoex acpc --catalogue /srv/demo/cat list partners --output json
@@ -321,10 +321,10 @@ Shows: `--catalogue`, `--output json`. Tested in [`certificate-register`](../../
 **One partner: the tier computed from its certified people, who holds what, what the next tier still needs**
 
 ```sh
-aoex acpc show partner '<partner>'
+aoex acpc show partner example-partner
 ```
 
-Checked against the command's parameters.
+Result: `<partner> tier <name>`, who holds what, and `next tier …` with what it still needs. Checked against the command's parameters.
 
 **Read the catalogue from this directory**
 
@@ -342,9 +342,9 @@ Shows: `--catalogue`. Tested in [`certificate-register`](../../specs/test/cli/wf
 aoex acpc list renewals
 ```
 
-Checked against the command's parameters.
+Result: One line per certificate with the reason, then `<n> certificate(s) due for renewal`. Checked against the command's parameters.
 
-**The answer as JSON, for a script; Read the catalogue from this directory**
+**The answer as JSON, for a script; read the catalogue from this directory**
 
 ```sh
 aoex acpc --catalogue /srv/demo/cat list renewals --output json
@@ -359,56 +359,58 @@ Shows: `--catalogue`, `--output json`. Tested in [`certificate-register`](../../
 **Verify an Open Badges 3.0 credential**
 
 ```sh
-aoex acpc verify badge /srv/demo/badge
+aoex acpc verify badge /srv/demo/badge.json
 ```
 
-Checked against the command's parameters.
+Result: `VERIFIED` or `NOT VERIFIED`, then the signature, the dates and what the register says. Checked against the command's parameters.
 
-**The answer as JSON, for a script**
+**Read the catalogue from this directory; with the issuer's public key**
 
 ```sh
-aoex acpc verify badge /srv/demo/badge --output json
+aoex acpc \
+  --catalogue /srv/demo/cat verify badge /srv/demo/badge.json \
+  --public-key /srv/demo/issuer.pub.pem
 ```
 
-Shows: `--output json`. Checked against the command's parameters.
+Shows: `--catalogue`, `--public-key`. Tested in [`certificate-register`](../../specs/test/cli/wf/certificate-register.yaml).
 
 ### acpc grade exam
 
 **Grade an answer sheet against the exam paper it names**
 
 ```sh
-aoex acpc grade exam --answers /srv/demo/answers
+aoex acpc grade exam --answers /srv/demo/answers.yaml
 ```
 
-Checked against the command's parameters.
+Result: The score, passed or failed, and the questions that were wrong. Checked against the command's parameters.
 
-**The answer as JSON, for a script; Read the catalogue from this directory**
+**The answer as JSON, for a script; read the catalogue from this directory**
 
 ```sh
-aoex acpc --catalogue /srv/demo/cat grade exam --answers /srv/demo/right.yaml --output json
+aoex acpc --catalogue /srv/demo/cat grade exam --answers /srv/demo/answers.yaml --output json
 ```
 
 Shows: `--catalogue`, `--output json`. Tested in [`certification-and-exams`](../../specs/test/cli/wf/certification-and-exams.yaml).
 
-**A call that is refused**
+**A call that ends with an error**
 
 ```sh
-aoex acpc --catalogue /srv/demo/cat grade exam --answers /srv/demo/wrong.yaml
+aoex acpc --catalogue /srv/demo/cat grade exam --answers /srv/demo/answers.yaml
 ```
 
-Shows: a call the command does not accept. Result: The text `wrong q1, q2`. Tested in [`certification-and-exams`](../../specs/test/cli/wf/certification-and-exams.yaml).
+Shows: a call that fails. Result: The text `wrong q1, q2`. Tested in [`certification-and-exams`](../../specs/test/cli/wf/certification-and-exams.yaml).
 
 ### acpc exam lab
 
 **Grade a practical exam task like a lab, by running its check command**
 
 ```sh
-aoex acpc exam lab '<exam>' '<task>'
+aoex acpc exam lab AOCP-OPR-EXAM ao124-restore-verify
 ```
 
-Checked against the command's parameters.
+Result: Each check of the task with its points, and passed or failed. Checked against the command's parameters.
 
-**The answer as JSON, for a script; The aoex to grade with**
+**The answer as JSON, for a script; run another build of aoex**
 
 ```sh
 aoex acpc exam lab AOCP-OPR-EXAM opr-backup-verify \
@@ -424,26 +426,18 @@ Shows: `--aoex`, `--lab-dir`, `--output json`. Tested in [`certification-and-exa
 **Grade a lab by running its check command**
 
 ```sh
-aoex acpc check lab '<id>'
+aoex acpc check lab aop121-find-the-run --lab-dir /srv/demo/lab --dry-run true
 ```
 
-Result: `--dry-run` prints the command and runs nothing. Checked against the command's parameters.
+Shows: `--lab-dir`, `--dry-run true`. Result: `--dry-run` prints the command and runs nothing. Tested in [`curriculum-and-labs`](../../specs/test/cli/wf/curriculum-and-labs.yaml).
 
-**The answer as JSON, for a script; The aoex to grade with**
+**The answer as JSON, for a script; run another build of aoex**
 
 ```sh
 aoex acpc check lab aop121-find-the-run --aoex /srv/demo/aoex --lab-dir /srv/demo/lab --output json
 ```
 
-Shows: `--aoex`, `--lab-dir`, `--output json`. Tested in [`curriculum-and-labs`](../../specs/test/cli/wf/curriculum-and-labs.yaml).
-
-**See what would happen, and change nothing**
-
-```sh
-aoex acpc check lab aop121-find-the-run --lab-dir /srv/demo/lab --dry-run true
-```
-
-Shows: `--dry-run true`. Result: What it would do; nothing is changed. Tested in [`curriculum-and-labs`](../../specs/test/cli/wf/curriculum-and-labs.yaml).
+Shows: `--aoex`, `--output json`. Tested in [`curriculum-and-labs`](../../specs/test/cli/wf/curriculum-and-labs.yaml).
 
 ### acpc check
 
@@ -455,7 +449,7 @@ aoex acpc --catalogue /srv/demo/cat check
 
 Shows: `--catalogue`. Result: Errors exit 1; warnings are listed. Tested in [`catalogue-check`](../../specs/test/cli/wf/catalogue-check.yaml).
 
-**A directory of fleet checkouts**
+**With a directory of fleet checkouts**
 
 ```sh
 aoex acpc --catalogue /srv/demo/cat check --fleet-root /srv/demo/fleet
@@ -487,7 +481,7 @@ aoex acpc \
   --task-passed t1
 ```
 
-Shows: `--catalogue`, `--holder`, `--partner`, `--certification`, `--sheet`. Tested in [`certificate-register`](../../specs/test/cli/wf/certificate-register.yaml).
+Shows: `--catalogue`, `--holder`, `--partner`, `--certification`, `--sheet`. Result: The certificate with its id and the day it ends. Refused when the exam was not passed. Tested in [`certificate-register`](../../specs/test/cli/wf/certificate-register.yaml).
 
 **See what would happen, and change nothing**
 
@@ -516,7 +510,7 @@ aoex acpc create certificate \
 
 Shows: `--output json`. Checked against the command's parameters.
 
-**A call that is refused**
+**A call that ends with an error**
 
 ```sh
 aoex acpc \
@@ -526,17 +520,17 @@ aoex acpc \
   --sheet /srv/demo/opr.yaml
 ```
 
-Shows: a call the command does not accept. Result: The text `t1 not passed`. Tested in [`certificate-register`](../../specs/test/cli/wf/certificate-register.yaml).
+Shows: a call that fails. Result: The text `t1 not passed`. Tested in [`certificate-register`](../../specs/test/cli/wf/certificate-register.yaml).
 
 ### acpc draw exam
 
 **Draw a paper: the questions the seed picks from every pool, with their choices**
 
 ```sh
-aoex acpc draw exam '<exam>' --seed 7
+aoex acpc draw exam AOCP-OPR-EXAM --seed 7
 ```
 
-Checked against the command's parameters.
+Result: The questions with their choices, never the answers; the same seed gives the same paper. Checked against the command's parameters.
 
 **The answer as JSON, for a script**
 
@@ -556,15 +550,7 @@ Shows: `--output json`. Tested in [`certification-and-exams`](../../specs/test/c
 aoex acpc --catalogue /srv/demo/cat export badge T-OPR-0001 --out /srv/demo/ann.json
 ```
 
-Shows: `--catalogue`, `--out`. Tested in [`certificate-register`](../../specs/test/cli/wf/certificate-register.yaml).
-
-**The signing key**
-
-```sh
-aoex acpc --catalogue /srv/demo/cat export badge T-OPR-0001 --key region --out /srv/demo/ann.jwt
-```
-
-Shows: `--key`. Tested in [`certificate-register`](../../specs/test/cli/wf/certificate-register.yaml).
+Shows: `--catalogue`, `--out`. Result: The certificate as an Open Badges 3.0 credential in the file. Tested in [`certificate-register`](../../specs/test/cli/wf/certificate-register.yaml).
 
 ## Decide
 
@@ -573,10 +559,10 @@ Shows: `--key`. Tested in [`certificate-register`](../../specs/test/cli/wf/certi
 **Revoke a certificate**
 
 ```sh
-aoex acpc revoke certificate AOCP-OPR-0001 --reason 'planned maintenance'
+aoex acpc revoke certificate T-OPR-0001 --reason 'planned maintenance'
 ```
 
-Checked against the command's parameters.
+Result: The certificate stays in the register, marked revoked with the day and the reason. Checked against the command's parameters.
 
 **Read the catalogue from this directory**
 
